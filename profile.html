@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Variant Esports</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root { 
+            --primary-color: #ff0057; --dark-bg: #0d0d0d; --card-bg: #1a1a1a; 
+            --light-text: #eee; --grey-text: #aaa; --border-color: #333; 
+            --font-heading: 'Russo One', sans-serif; --font-body: 'Poppins', sans-serif; 
+            --coin-color: #ffd700;
+        }
+        body { background-color: var(--dark-bg); color: var(--light-text); font-family: var(--font-body); margin: 0; }
+        .container { max-width: 800px; margin: 40px auto; padding: 20px; }
+        
+        .profile-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .profile-avatar { font-size: 80px; color: var(--primary-color); margin-bottom: 20px; }
+        .profile-info h1 { font-family: var(--font-heading); font-size: 2.5rem; margin: 0 0 10px 0; }
+        .profile-info .stat-item { font-family: var(--font-heading); font-size: 1.5rem; color: var(--coin-color); margin-bottom: 20px; }
+        .profile-info .stat-item i { margin-right: 8px; }
+        .profile-bio { color: var(--grey-text); font-style: italic; max-width: 60ch; margin: 0 auto; }
+
+        .profile-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px 30px;
+        }
+        .profile-section h2 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+        .placeholder-text { color: var(--grey-text); text-align: center; padding: 20px 0; }
+        
+        /* --- NEW: Tournament History List Styles --- */
+        .history-list { list-style-type: none; padding: 0; }
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .history-item:last-child { border-bottom: none; }
+        .history-item-title { font-weight: bold; font-size: 1.1rem; }
+        .history-item-date { color: var(--grey-text); font-size: 0.9rem; }
+        .history-item a { color: var(--primary-color); text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div id="profile-card" class="profile-card" style="display: none;">
+            <div class="profile-avatar"><i class="fas fa-user-circle"></i></div>
+            <div class="profile-info">
+                <h1 id="profile-name">Loading...</h1>
+                <div class="stat-item"><i class="fas fa-coins"></i><span id="profile-coins">...</span></div>
+                <p id="profile-bio" class="profile-bio"></p>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h2>Tournament History</h2>
+            <div id="tournament-history">
+                <p class="placeholder-text">Loading history...</p>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { db } from "./firebase.js";
+        import { doc, getDoc, collection, query, where, getDocs, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const profileNameEl = document.getElementById('profile-name');
+        const profileCoinsEl = document.getElementById('profile-coins');
+        const profileBioEl = document.getElementById('profile-bio');
+        const profileCard = document.getElementById('profile-card');
+        const historyContainer = document.getElementById('tournament-history');
+
+        async function loadUserProfile() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const userId = urlParams.get('uid');
+
+            if (!userId) {
+                document.querySelector('main').innerHTML = "<h1>Error: No user specified.</h1>";
+                return;
+            }
+
+            try {
+                // Fetch user data
+                const userDocRef = doc(db, "users", userId);
+                const docSnap = await getDoc(userDocRef);
+
+                if (docSnap.exists()) {
+                    const userData = docSnap.data();
+                    document.title = `${userData.name || 'User'} - Profile`;
+                    profileNameEl.textContent = userData.name || 'Anonymous';
+                    profileCoinsEl.textContent = userData.coins || 0;
+                    profileBioEl.textContent = userData.bio || 'This user has not set a bio.';
+                    profileCard.style.display = 'block';
+
+                    // --- NEW: Load tournament history after loading profile ---
+                    loadTournamentHistory(userId);
+                } else {
+                    document.querySelector('main').innerHTML = `<h1>Error: User not found.</h1>`;
+                }
+            } catch (error) {
+                console.error("Error loading profile:", error);
+            }
+        }
+
+        async function loadTournamentHistory(userId) {
+            try {
+                // Query for tournaments where the user was the leader
+                const leaderQuery = query(collection(db, "team_registrations"), where("leaderId", "==", userId));
+                // Query for tournaments where the user was a member
+                const memberQuery = query(collection(db, "team_registrations"), where("members", "array-contains", userId));
+
+                const [leaderSnapshot, memberSnapshot] = await Promise.all([
+                    getDocs(leaderQuery),
+                    getDocs(memberQuery)
+                ]);
+
+                const registrations = new Map(); // Use a Map to avoid duplicates
+                leaderSnapshot.forEach(doc => registrations.set(doc.id, doc.data()));
+                memberSnapshot.forEach(doc => registrations.set(doc.id, doc.data()));
+
+                if (registrations.size === 0) {
+                    historyContainer.innerHTML = `<p class="placeholder-text">This user has not participated in any tournaments yet.</p>`;
+                    return;
+                }
+
+                // Fetch details for each unique tournament
+                const tournamentPromises = Array.from(registrations.values()).map(reg => 
+                    getDoc(doc(db, "tournaments", reg.tournamentId))
+                );
+                const tournamentDocs = await Promise.all(tournamentPromises);
+
+                historyContainer.innerHTML = '<ul class="history-list"></ul>';
+                const historyList = historyContainer.querySelector('ul');
+
+                tournamentDocs.forEach(tournamentDoc => {
+                    if (tournamentDoc.exists()) {
+                        const tournament = tournamentDoc.data();
+                        const listItem = document.createElement('li');
+                        listItem.className = 'history-item';
+                        listItem.innerHTML = `
+                            <div>
+                                <div class="history-item-title">${tournament.title}</div>
+                                <div class="history-item-date">${new Date(tournament.date).toLocaleDateString()}</div>
+                            </div>
+                            <a href="tournament.html?id=${tournamentDoc.id}">View</a>
+                        `;
+                        historyList.appendChild(listItem);
+                    }
+                });
+            } catch (error) {
+                console.error("Error loading tournament history:", error);
+                historyContainer.innerHTML = `<p class="placeholder-text" style="color: #ff4d4d;">Could not load tournament history.</p>`;
+            }
+        }
+
+        loadUserProfile();
+    </script>
+</body>
+</html>

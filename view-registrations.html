@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Registrations - Variant Esports</title>
+    
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MVS8VR4ZH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9MVS8VR4ZH');
+</script>
+
+    <!-- Ad Scripts -->
+    <meta name='admaven-placement' content=BqjaGrdnF>
+    <meta name="monetag" content="78ab5a50fa8707f7194a5f52189707a4">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927748770903920" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --primary-color: #ff0057; --primary-hover: #e6004c; --dark-bg: #0d0d0d;
+            --header-bg: rgba(17, 17, 17, 0.85); --card-bg: #1a1a1a; --light-text: #eee;
+            --grey-text: #aaa; --border-color: #333; --font-heading: 'Russo One', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+        body { background-color: var(--dark-bg); color: var(--light-text); font-family: var(--font-body); margin: 0; padding: 0; }
+        
+        /* --- Shared UI Components --- */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background-color: var(--header-bg); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo img { height: 40px; cursor: pointer; }
+              .menu-btn {
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+            cursor: pointer;
+            }
+            .menu-btn:active, .menu-btn:focus {
+            background: #cc0450;
+            }
+        .sidebar { position: fixed; top: 0; left: -100%; width: 250px; height: 100%; background: #111; padding-top: 60px; transition: left 0.3s ease-in-out; z-index: 1001; }
+        .sidebar a { padding: 15px 25px; color: #fff; text-decoration: none; border-bottom: 1px solid #333; display: block; }
+        .sidebar a:hover { background: var(--primary-color); }
+        .sidebar.active { left: 0; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; }
+        
+        /* --- Page Specific Styles --- */
+        .main-container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        h1, h2, h3 { font-family: var(--font-heading); }
+        h1 { font-size: 2.5rem; text-align: center; margin-bottom: 30px; }
+        h3 { font-size: 1.5rem; color: var(--grey-text); margin-top: 25px; margin-bottom: 10px; }
+        .card { background-color: var(--card-bg); padding: 25px; border-radius: 12px; margin-bottom: 30px; border: 1px solid var(--border-color); }
+        .card h2 { margin-top: 0; font-size: 1.8rem; color: var(--primary-color); }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; border: 1px solid var(--border-color); text-align: left; vertical-align: middle; }
+        th { background-color: #222; font-weight: 600; }
+        
+        .btn { padding: 8px 18px; font-size: 0.9rem; font-weight: 600; border: none; border-radius: 6px; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-block; margin-top: 15px; }
+        .btn-primary { background-color: var(--primary-color); color: white; }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+
+        footer { text-align: center; padding: 30px; margin-top: 40px; border-top: 1px solid var(--border-color); color: var(--grey-text); }
+        footer nav a { margin: 0 10px; color: var(--grey-text); text-decoration: none; transition: color 0.3s ease; }
+         #fixed-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 1000;
+}
+/* --- Preloader: Controller Assemble Animation --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader-container {
+    position: relative;
+    width: 150px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-controller {
+    font-size: 80px;
+    color: var(--light-text);
+    animation: pulse-controller 2s infinite ease-in-out 1.2s; /* Pulse starts after dots arrive */
+}
+
+.loader-dot {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0;
+    animation: move-to-controller 1.2s infinite ease-in-out;
+}
+
+.loader-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.loader-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes move-to-controller {
+    0% {
+        transform: translateX(-80px) scale(0.5);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    75% {
+        transform: translateX(0px) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0px) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse-controller {
+    0%, 100% {
+        transform: scale(1);
+        color: var(--light-text);
+    }
+    50% {
+        transform: scale(1.1);
+        color: var(--primary-color);
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+            <div class="logo" onclick="window.location.href='index.html'">
+                <img src="images/variant-logo.png" alt="Variant Esports Logo" />
+            </div>
+        </div>
+    </header>
+
+    <div id="sidebar" class="sidebar">
+                <span class="close-btn" id="closeSidebar">&times;</span>
+        <div id="sidebar-auth-links"></div>
+        <a href="index.html">Tournaments</a>
+        <a href="communities.html">Community</a>
+        <a href="games.html">Games</a>
+        <a href="brackets.html">Brackets</a>
+        <a href="buy-coins.html">Buy Coins</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="about.html">About</a>
+    </div>
+
+    <div class="card" style="margin-bottom: 20px; padding: 15px;">
+    <div style="position: relative; display: flex; align-items: center;">
+        <i class="fas fa-search" style="position: absolute; left: 15px; color: var(--grey-text);"></i>
+        <input type="text" id="tournamentSearch" placeholder="Search Tournament Name (e.g., BGMI)..." 
+            style="width: 100%; padding: 12px 12px 12px 40px; border-radius: 8px; border: 1px solid var(--border-color); background: #111; color: #fff; font-size: 1rem;">
+    </div>
+</div>
+
+<div id="registrations-container">
+    <p>Loading tournament registrations...</p>
+</div>
+    
+
+    <main class="main-container">
+        <h1>View Registrations</h1>
+        <div id="registrations-container">
+            <p>Loading tournament registrations...</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Variant Esports. All rights reserved.</p>
+        <nav>
+            <a href="index.html">Tournaments</a> | <a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a> | <a href="about.html">About</a>
+        </nav>
+    </footer>
+
+    <script type="module">
+        import { auth, db } from "./firebase.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { collection, getDocs, query, where, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const container = document.getElementById("registrations-container");
+        const sidebar = document.getElementById("sidebar");
+        const menuBtn = document.getElementById("menuBtn");
+        const closeSidebar = document.getElementById("closeSidebar");
+
+        menuBtn.addEventListener("click", () => sidebar.classList.add("active"));
+        closeSidebar.addEventListener("click", () => sidebar.classList.remove("active"));
+        document.querySelectorAll("#sidebar a").forEach(link => {
+            link.addEventListener("click", () => sidebar.classList.remove("active"));
+        });
+
+function downloadTableAsCSV(tableId, filename) {
+    const table = document.getElementById(tableId);
+    if (!table) return;
+
+    let csv = [];
+    let rows = table.querySelectorAll("tr");
+    
+    // Helper to store values from rowspans to fill next lines
+    let lastGroupValues = {}; 
+
+    for (let i = 0; i < rows.length; i++) {
+        let rowData = [];
+        let cols = rows[i].querySelectorAll("th, td");
+        let currentCellIndex = 0;
+
+        // Header mapping (adjust if you add more columns)
+        // 0: Sl, 1: Team, 2: IGN, 3: UID, 4: Phone, 5: Status
+        const totalCols = 6; 
+
+        for (let targetCol = 0; targetCol < totalCols; targetCol++) {
+            let cell = rows[i].cells[currentCellIndex];
+
+            // If the cell has a rowspan, store it for subsequent rows
+            if (cell && cell.rowSpan > 1) {
+                let val = cell.innerText.replace(/"/g, '""');
+                rowData.push(`"${val}"`);
+                lastGroupValues[targetCol] = { val: val, count: cell.rowSpan - 1 };
+                currentCellIndex++;
+            } 
+            // If this column is being filled by a previous rowspan
+            else if (lastGroupValues[targetCol] && lastGroupValues[targetCol].count > 0) {
+                rowData.push(`"${lastGroupValues[targetCol].val}"`);
+                lastGroupValues[targetCol].count--;
+            }
+            // Normal cell
+            else if (cell) {
+                let val = cell.innerText.replace(/"/g, '""');
+                rowData.push(`"${val}"`);
+                currentCellIndex++;
+            } else {
+                rowData.push("");
+            }
+        }
+        csv.push(rowData.join(","));
+    }
+
+    const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + encodeURI(csv.join("\n"));
+    const link = document.createElement("a");
+    link.setAttribute("href", csvContent);
+    link.setAttribute("download", filename);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+        window.downloadTableAsCSV = downloadTableAsCSV;
+
+        async function getUserName(uid) {
+            if (!uid) return "N/A";
+            const uSnap = await getDoc(doc(db, "users", uid));
+            return uSnap.exists() ? (uSnap.data().name || uSnap.data().email || uid) : uid;
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+        container.innerHTML = "<h1>Please login as admin.</h1>";
+        return;
+    }
+
+    const uSnap = await getDoc(doc(db, "users", user.uid));
+    if (!uSnap.exists() || !uSnap.data().isAdmin) {
+        container.innerHTML = "<h1>❌ Access Denied.</h1>";
+        return;
+    }
+
+    container.innerHTML = ""; 
+    const tSnap = await getDocs(collection(db, "tournaments"));
+    
+    for (const tDoc of tSnap.docs) {
+        const tData = tDoc.data();
+        const tId = tDoc.id;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+            <h2>${tData.title}</h2>
+            <h3>Team Registrations</h3>
+            <div style="overflow-x:auto;">
+                <table id="team-${tId}">
+                    <thead>
+                        <tr>
+                            <th>Sl.No</th>
+                            <th>Team Name</th>
+                            <th>Player IGN</th>
+                            <th>Game UID</th>
+                            <th>Leader Phone</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody><tr><td colspan="6">Loading...</td></tr></tbody>
+                </table>
+            </div>
+            <button class="btn btn-primary" onclick="downloadTableAsCSV('team-${tId}', '${tId}-teams.csv')">Download CSV</button>
+        `;
+        container.appendChild(card);
+
+        // Fetch team data
+        const teamQ = query(collection(db, "team_registrations"), where("tournamentId", "==", tId));
+        const teamSnap = await getDocs(teamQ);
+        const teamBody = card.querySelector(`#team-${tId} tbody`);
+        teamBody.innerHTML = "";
+
+        if (teamSnap.empty) {
+            teamBody.innerHTML = `<tr><td colspan="6">No teams registered yet.</td></tr>`;
+            continue;
+        }
+
+        let slNo = 1;
+        // --- Inside onAuthStateChanged loop for teamSnap.docs ---
+for (const tmDoc of teamSnap.docs) {
+    const tmData = tmDoc.data();
+    
+    // Get the array we saved during registration
+    const playerDetails = tmData.playerDetails || []; 
+    const rowSpan = playerDetails.length || 1;
+    const statusColor = tmData.status === 'confirmed' ? '#28a745' : '#ffc107';
+
+    if (playerDetails.length === 0) {
+        // Fallback for old registrations that don't have playerDetails
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="7">Old registration format - No Game IDs found.</td>`;
+        teamBody.appendChild(tr);
+        continue;
+    }
+
+    // --- Inside onAuthStateChanged loop where you build the table ---
+// Inside the team list loop
+
+// --- Inside your team list loop in view_registrations.html ---
+playerDetails.forEach((player, idx) => {
+    const tr = document.createElement("tr");
+    const statusColor = tmData.status === 'confirmed' ? '#28a745' : '#ffc107';
+    
+    // Create a copy button only for the Leader or all players as per your preference
+    const phoneDisplay = player.phone !== "N/A" 
+        ? `${player.phone} <button onclick="navigator.clipboard.writeText('${player.phone}'); alert('Phone Copied!')" style="padding:2px 5px; cursor:pointer; background:#444; border:none; color:white; border-radius:3px; font-size:0.7rem;"><i class="fas fa-copy"></i></button>`
+        : "N/A";
+
+    if (idx === 0) {
+        tr.innerHTML = `
+            <td rowspan="${rowSpan}">${slNo}</td>
+            <td rowspan="${rowSpan}"><strong>${tmData.teamName}</strong></td>
+            <td>${player.ign} (L)</td>
+            <td>${player.gameUid}</td>
+            <td>${phoneDisplay}</td> 
+            <td rowspan="${rowSpan}" style="color:${statusColor}"><strong>${tmData.status.toUpperCase()}</strong></td>
+        `;
+    } else {
+        tr.innerHTML = `
+            <td>${player.ign}</td>
+            <td>${player.gameUid}</td>
+            <td>${phoneDisplay}</td>
+        `;
+    }
+    teamBody.appendChild(tr);
+});
+    slNo++;
+}
+    }
+});
+
+// --- ADD THIS AT THE BOTTOM OF YOUR SCRIPT ---
+document.getElementById('tournamentSearch').addEventListener('input', (e) => {
+    const searchTerm = e.target.value.toLowerCase();
+    const tournamentCards = document.querySelectorAll('.card');
+
+    tournamentCards.forEach(card => {
+        // We skip the first card because it's the search bar itself
+        if (card.querySelector('h2')) {
+            const title = card.querySelector('h2').textContent.toLowerCase();
+            if (title.includes(searchTerm)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        }
+    });
+});
+    </script>
+     <!-- banner ad -->
+     <div id="fixed-banner">
+  <script type="text/javascript">
+    atOptions = {
+      'key' : 'db71859f7c9a577a84024692db7e4a94',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+</script>
+<script>
+    window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        preloader.style.opacity = '0';
+        preloader.style.visibility = 'hidden';
+    });
+</script>
+</body>
+</html>
+

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Variant Esports</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ff0057; --primary-hover: #e6004c; --dark-bg: #0d0d0d;
+            --header-bg: rgba(17, 17, 17, 0.85); --card-bg: #1a1a1a; --light-text: #eee;
+            --grey-text: #aaa; --border-color: #333; --font-heading: 'Russo One', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+        body {
+            background-color: var(--dark-bg); color: var(--light-text); font-family: var(--font-body);
+            margin: 0; display: flex; flex-direction: column; min-height: 100vh;
+        }
+        main { flex-grow: 1; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background-color: var(--header-bg); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo img { height: 40px; cursor: pointer; }
+        .menu-btn { background: var(--primary-color); border: none; border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; cursor: pointer; }
+        .sidebar { position: fixed; top: 0; left: -100%; width: 250px; height: 100%; background: #111; padding-top: 60px; transition: left 0.3s ease-in-out; z-index: 1001; }
+        .sidebar.active { left: 0; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; }
+        footer { text-align: center; padding: 30px; margin-top: auto; border-top: 1px solid var(--border-color); color: var(--grey-text); }
+        .auth-container { max-width: 420px; margin: 60px auto; padding: 40px; background-color: var(--card-bg); border-radius: 12px; border: 1px solid var(--border-color); }
+        .auth-container h2 { font-family: var(--font-heading); text-align: center; margin-bottom: 30px; font-size: 2rem; }
+        .input-group { margin-bottom: 20px; }
+        .input-group input { width: 100%; padding: 12px 15px; background-color: #222; border: 1px solid var(--border-color); border-radius: 8px; color: var(--light-text); font-size: 1rem; box-sizing: border-box; }
+        .btn { width: 100%; padding: 12px; font-size: 1rem; font-weight: 600; background-color: var(--primary-color); color: white; border: none; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn:hover { background-color: var(--primary-hover); }
+        .google-btn { background-color: #4285F4; }
+        .google-btn:hover { background-color: #357ae8; }
+        #message { text-align: center; margin-top: 20px; font-weight: bold; padding: 10px; border-radius: 6px; }
+        #message.success { color: #155724; background-color: #d4edda; }
+        #message.error { color: #721c24; background-color: #f8d7da; }
+        .auth-switch { text-align: center; margin-top: 20px; color: var(--grey-text); }
+        .auth-switch a { color: var(--primary-color); text-decoration: none; font-weight: 600; }
+        .divider { text-align: center; color: var(--grey-text); margin: 20px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+            <div class="logo" onclick="window.location.href='index.html'">
+                <img src="images/variant-logo.png" alt="Variant Esports Logo" />
+            </div>
+        </div>
+    </header>
+    <div id="sidebar" class="sidebar">
+        <span class="close-btn" id="closeSidebar">&times;</span>
+        <div id="sidebar-auth-links"></div>
+        <a href="index.html">Tournaments</a>
+        <a href="games.html">Games</a>
+        <a href="brackets.html">Brackets</a>
+        <a href="buy-coins.html">Buy Coins</a>
+    </div>
+
+    <main>
+        <div class="auth-container">
+            <h2>Create Account</h2>
+            <button class="btn google-btn" id="googleSignInBtn"><i class="fab fa-google"></i> Sign up with Google</button>
+            <p class="divider">OR</p>
+            <div class="input-group">
+                <input type="text" id="name" placeholder="Full Name" required />
+            </div>
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Choose Username (Unique)" required />
+                <div id="username-status" style="font-size: 0.8rem; margin-top: 5px; font-weight: bold;"></div>
+            </div>
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email Address" required />
+            </div>
+            <div class="input-group">
+                 <input type="text" id="phone" placeholder="Phone Number" required />
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password (min. 6 characters)" required />
+            </div>
+            <div class="input-group">
+                <input type="password" id="confirm" placeholder="Confirm Password" required />
+            </div>
+            <div class="input-group">
+                <input type="text" id="referralCode" placeholder="Referral Code (Optional)">
+            </div>
+            <button class="btn" id="signupBtn">Sign Up with Email</button>
+            <p id="message"></p>
+            <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
+        </div>
+    </main>
+
+    <footer>
+        </footer>
+
+    <script type="module">
+        import { auth, db } from "./firebase.js";
+        import { createUserWithEmailAndPassword, updateProfile, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { doc, setDoc, serverTimestamp, addDoc, collection, getDoc, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        // --- Shared Sidebar & Auth Logic ---
+        const sidebar = document.getElementById("sidebar");
+        const menuBtn = document.getElementById("menuBtn");
+        const closeSidebar = document.getElementById("closeSidebar");
+        const sidebarAuthLinks = document.getElementById('sidebar-auth-links');
+
+        menuBtn.addEventListener("click", () => sidebar.classList.add("active"));
+        closeSidebar.addEventListener("click", () => sidebar.classList.remove("active"));
+        document.querySelectorAll("#sidebar a").forEach(link => {
+            link.addEventListener("click", () => sidebar.classList.remove("active"));
+        });
+
+        onAuthStateChanged(auth, (user) => {
+            sidebarAuthLinks.innerHTML = "";
+            if (user) {
+                 sidebarAuthLinks.innerHTML = `<a href="dashboard.html">Dashboard</a><a href="#" id="logoutLinkSidebar">Logout</a>`;
+                document.getElementById("logoutLinkSidebar").addEventListener("click", () => signOut(auth));
+            } else {
+                 sidebarAuthLinks.innerHTML = `<a href="signup.html">Sign Up</a><a href="login.html">Login</a>`;
+            }
+        });
+
+        // --- Page-Specific Signup Logic ---
+        const signupBtn = document.getElementById("signupBtn");
+        const googleSignInBtn = document.getElementById("googleSignInBtn");
+        const msg = document.getElementById("message");
+        
+        const handleGoogleSignIn = async () => {
+            const provider = new GoogleAuthProvider();
+            try {
+                const result = await signInWithPopup(auth, provider);
+                const user = result.user;
+                
+                const userDocRef = doc(db, "users", user.uid);
+                const userDoc = await getDoc(userDocRef);
+
+                if (!userDoc.exists()) {
+                    const referralCode = document.getElementById('referralCode').value.trim();
+                    // Auto-generate username from email for Google users
+                    const generatedUsername = user.email.split('@')[0].toLowerCase();
+
+                    await setDoc(userDocRef, {
+                        uid: user.uid,
+                        username: generatedUsername, // Added for Google users
+                        name: user.displayName,
+                        email: user.email,
+                        phone: user.phoneNumber || "",
+                        isAdmin: false,
+                        coins: 10,
+                        appliedReferralCode: referralCode || null,
+                        socialRewards: { youtube: false, instagram: false }
+                    });
+                    
+                    const welcomeNotification = {
+                        message: `Welcome, ${user.displayName}! You received 10 free coins!`,
+                        link: "wallet.html", timestamp: serverTimestamp(), isRead: false
+                    };
+                    await addDoc(collection(db, "users", user.uid, "user_notifications"), welcomeNotification);
+                }
+                
+                window.location.href = "index.html";
+
+            } catch (error) {
+                msg.textContent = error.message.replace('Firebase: ', '');
+                msg.className = "error";
+            }
+        };
+
+        // --- LIVE USERNAME CHECKER ---
+const usernameInput = document.getElementById("username");
+const usernameStatus = document.getElementById("username-status");
+let timeout = null;
+
+usernameInput.addEventListener("input", () => {
+    const username = usernameInput.value.trim().toLowerCase();
+    
+    // Clear previous status and timer
+    usernameStatus.textContent = "";
+    clearTimeout(timeout);
+
+    if (username.length < 3) {
+        usernameStatus.textContent = "Too short (min 3 characters)";
+        usernameStatus.style.color = "#aaa";
+        return;
+    }
+
+    // Wait 500ms after typing stops to check database
+    timeout = setTimeout(async () => {
+        usernameStatus.textContent = "Checking...";
+        usernameStatus.style.color = "#ffd700";
+
+        try {
+            const q = query(collection(db, "users"), where("username", "==", username));
+            const snapshot = await getDocs(q);
+
+            if (!snapshot.empty) {
+                usernameStatus.textContent = "❌ Username taken";
+                usernameStatus.style.color = "#ff0057";
+            } else {
+                usernameStatus.textContent = "✅ Username available";
+                usernameStatus.style.color = "#28a745";
+            }
+        } catch (error) {
+            console.error("Error checking username:", error);
+        }
+    }, 500);
+});
+
+        signupBtn.onclick = async () => {
+    // New variable for username
+    const username = document.getElementById("username").value.trim().toLowerCase(); 
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirm").value;
+    const referralCode = document.getElementById('referralCode').value.trim();
+
+    msg.className = ""; msg.textContent = "";
+
+            // Added 'username' to the validation check
+            if (!username || !name || !email || !phone || !password || !confirm) {
+                msg.textContent = "Please fill all fields."; msg.className = "error"; return;
+            }
+
+            if (password.length < 6) {
+                msg.textContent = "Password must be at least 6 characters."; msg.className = "error"; return;
+            }
+            if (password !== confirm) {
+                msg.textContent = "Passwords do not match."; msg.className = "error"; return;
+            }
+
+            try {
+
+                const q = query(collection(db, "users"), where("username", "==", username));
+                const usernameSnapshot = await getDocs(q);
+
+                if (!usernameSnapshot.empty) {
+                    msg.textContent = "❌ That username was just taken. Please try another.";
+                    msg.className = "error";
+                    return;
+                }
+
+                const userCred = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCred.user;
+
+                await updateProfile(user, { displayName: name });
+
+                await setDoc(doc(db, "users", user.uid), {
+                    uid: user.uid, 
+                    name,
+                    username, 
+                    email, 
+                    phone, 
+                    isAdmin: false, 
+                    coins: 10,
+                    appliedReferralCode: referralCode || null, // Saves the correct referral code
+                    socialRewards: { youtube: false, instagram: false }
+                });
+
+                const welcomeNotification = {
+                    message: `Welcome, ${name}! You received 10 free coins to get started!`,
+                    link: "wallet.html", timestamp: serverTimestamp(), isRead: false
+                };
+                await addDoc(collection(db, "users", user.uid, "user_notifications"), welcomeNotification);
+
+                msg.textContent = "Account created successfully! Redirecting...";
+                msg.className = "success";
+                setTimeout(() => { window.location.href = "index.html"; }, 2000);
+
+            } catch (err) {
+                msg.textContent = err.message.replace('Firebase: ', '');
+                msg.className = "error";
+            }
+        };
+        
+        googleSignInBtn.onclick = handleGoogleSignIn;
+    </script>
+</body>
+</html>

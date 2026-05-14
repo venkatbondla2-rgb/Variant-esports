@@ -1,0 +1,61 @@
+:root {
+    --main-bg: #0f0f0f;
+    --secondary-bg: #212121;
+    --border-color: #383838;
+    --text-primary: #ffffff;
+    --text-secondary: #aaaaaa;
+    --red-accent: #ff0000;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--main-bg);
+    color: var(--text-primary);
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: var(--main-bg);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-left, .header-center, .header-right { display: flex; align-items: center; gap: 20px; }
+.logo { display: flex; align-items: center; gap: 8px; font-size: 1.5rem; font-weight: bold; }
+.logo .fa-youtube { color: var(--red-accent); font-size: 2rem; }
+.header-center { flex-grow: 1; max-width: 600px; }
+.header-center input { flex-grow: 1; background-color: #121212; border: 1px solid var(--border-color); color: var(--text-primary); padding: 8px 12px; border-radius: 20px 0 0 20px; }
+.header-center button { background-color: var(--secondary-bg); border: 1px solid var(--border-color); border-left: none; color: var(--text-secondary); padding: 8px 15px; border-radius: 0 20px 20px 0; cursor: pointer; }
+.header-right i { font-size: 1.2rem; cursor: pointer; }
+#menu-btn { cursor: pointer; }
+
+.main-body { display: flex; }
+.sidebar {
+    width: 240px;
+    background-color: var(--main-bg);
+    padding-top: 20px;
+    height: calc(100vh - 60px);
+    position: sticky;
+    top: 60px;
+    transition: width 0.2s ease;
+}
+.sidebar-item { display: flex; align-items: center; gap: 20px; padding: 10px 20px; color: var(--text-primary); text-decoration: none; border-radius: 10px; }
+.sidebar-item:hover, .sidebar-item.active { background-color: var(--secondary-bg); }
+.sidebar-item i { width: 24px; text-align: center; }
+
+.video-grid {
+    flex-grow: 1;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+.video-card { cursor: pointer; }
+.video-card-thumbnail img { width: 100%; border-radius: 12px; }
+.video-card-details { display: flex; gap: 10px; margin-top: 10px; }
+.video-card-details i { font-size: 2.5rem; }
+.video-card-meta h3 { margin: 0 0 5px 0; font-size: 1rem; }
+.video-card-meta p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }

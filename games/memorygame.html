@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Memory Match - Variant Esports</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name='admaven-placement' content=BqjaGrdnF>
+  <meta name="monetag" content="78ab5a50fa8707f7194a5f52189707a4">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927748770903920" crossorigin="anonymous"></script>
+  <script type="module" src="../firebase.js"></script>
+  <style>
+    body {
+      background: #111; color: #eee; font-family: sans-serif;
+      margin: 0; min-height: 100vh; padding-top: 100px; overflow-y: auto;
+    }
+    h1 { color: #ff0057; margin: 0 0 10px; text-align: center; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 30px; background: #111; border-bottom: 1px solid #333;
+      width: 100%; position: fixed; top: 0; left: 0; z-index: 1001; box-sizing: border-box;
+    }
+    .logo img { height: 40px; cursor: pointer; }
+    .menu-btn { font-size: 24px; cursor: pointer; padding: 10px; color: #fff; }
+    .sidebar {
+      position: fixed; top: 0; left: -100%; width: 220px; height: 100%;
+      background: #111; padding-top: 60px; transition: 0.3s; z-index: 1002;
+    }
+    .sidebar.active { left: 0; }
+    .sidebar a {
+      display: block; padding: 12px 20px; border-bottom: 1px solid #333;
+      color: #fff; text-decoration: none;
+    }
+    .sidebar a:hover { background: #222; }
+    .close-btn { position: absolute; top: 15px; right: 15px; font-size: 22px; cursor: pointer; color: #fff; }
+    .container {
+      max-width: 500px; background: #1a1a1a; padding: 30px;
+      border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      text-align: center; margin: 20px auto 120px;
+    }
+    #game {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 10px;
+      justify-content: center;
+      margin: 20px auto;
+    }
+    .card {
+      width: 100%;
+      height: 0;
+      padding-bottom: 100%;
+      position: relative;
+      background: #333;
+      border-radius: 8px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.5s;
+    }
+    .card .content {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2rem;
+      backface-visibility: hidden;
+      transform: rotateY(180deg);
+    }
+    .card.flipped {
+      background: #ff0057;
+      color: #fff;
+      transform: rotateY(180deg);
+    }
+    #message { margin-top: 15px; font-size: 1.2rem; }
+    button {
+      margin-top: 20px; background: #3498db; color: #fff;
+      padding: 12px 20px; border: none; border-radius: 5px;
+      font-size: 1rem; cursor: pointer;
+    }
+    button:hover { background: #2980b9; }
+    footer {
+      position: relative; width: 100%; text-align: center;
+      padding: 15px; border-top: 1px solid #333; background: #0d0d0d;
+      color: #aaa; margin-top: 40px; box-sizing: border-box;
+    }
+    footer a { margin: 0 8px; color: #aaa; text-decoration: none; font-size: 14px; }
+     #fixed-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 1000;
+}
+
+  </style>
+</head>
+<body>
+  <div id="ad-lock-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:9999; display:none; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding: 20px;">
+    <h2 style="font-family: sans-serif; color:#ff0057; font-size: 2rem; font-weight: bold;">Unlock 24h Unlimited Play!</h2>
+    <p style="color:#eee; margin-bottom:20px; font-size: 1.1rem;">Watch a short ad to play Memory Match as much as you want for the next 24 hours.</p>
+    
+    <a href="https://omg10.com/4/9794818" target="_blank" id="unlock-btn" style="background:#ff0057; color:white; padding:15px 40px; text-decoration:none; border-radius:8px; font-weight:bold; font-size: 1.2rem; display: inline-block;">Watch Ad to Unlock</a>
+    
+    <div id="countdown-wrapper" style="display:none; margin-top:20px;">
+        <p style="color:#aaa;">Validating access... Please wait on the ad page.</p>
+        <h3 style="color:#ff0057; font-size: 2.5rem;" id="countdown-timer">30</h3>
+        <p style="color:#666;">Seconds remaining</p>
+    </div>
+</div>
+  <header>
+    <div style="display:flex; align-items:center; gap:15px;">
+      <div class="menu-btn" id="menuBtn">☰</div>
+      <div class="logo" onclick="window.location.href='../index.html'">
+        <img src="../images/variant-logo.png" alt="Variant Esports Logo" />
+      </div>
+    </div>
+  </header>
+
+  <div id="sidebar" class="sidebar">
+    <span class="close-btn" id="closeSidebar">×</span>
+    <a href="../dashboard.html">Dashboard</a>
+    <a href="../index.html">Tournaments</a>
+    <a href="../privacy.html">Privacy Policy</a>
+    <a href="../terms.html">Terms & Conditions</a>
+    <a href="../about.html">About</a>
+    <a href="../games.html">Games</a>
+  </div>
+
+  <main class="container">
+    <h1>Memory Match</h1>
+    <div id="stats">
+      <span id="moves">Moves: 0</span> | 
+      <span id="timer">Time: 0s</span>
+    </div>
+    <div id="game"></div>
+    <p id="message"></p>
+    <button onclick="initGame()">Restart Game</button>
+  </main>
+  
+  <footer>
+    <p>© 2025 Variant Esports. All rights reserved.</p>
+  </footer>
+
+  <script type="module">
+    import { auth, db } from "../firebase.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // --- 24-Hour Ad Access Logic ---
+    const LOCK_KEY = "variant_memory_access";
+    const adOverlay = document.getElementById('ad-lock-overlay');
+    const unlockBtn = document.getElementById('unlock-btn');
+    const countdownWrapper = document.getElementById('countdown-wrapper');
+    const countdownTimer = document.getElementById('countdown-timer');
+
+    function checkAccess() {
+        const lastAccess = localStorage.getItem(LOCK_KEY);
+        const now = new Date().getTime();
+        const twentyFourHours = 24 * 60 * 60 * 1000;
+
+        if (!lastAccess || (now - lastAccess > twentyFourHours)) {
+            adOverlay.style.display = "flex";
+        } else {
+            adOverlay.style.display = "none";
+        }
+    }
+
+    unlockBtn.onclick = () => {
+        unlockBtn.style.display = "none";
+        countdownWrapper.style.display = "block";
+
+        let timeLeft = 30;
+        const interval = setInterval(() => {
+            timeLeft--;
+            countdownTimer.innerText = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                localStorage.setItem(LOCK_KEY, new Date().getTime());
+                alert("Game Unlocked! Enjoy 24 hours of unlimited play.");
+                adOverlay.style.display = "none";
+                initGame(); // Start game after unlock
+            }
+        }, 1000);
+    };
+
+    let currentUser = null;
+    onAuthStateChanged(auth, (user) => { currentUser = user; });
+
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("menuBtn").onclick = () => sidebar.classList.add("active");
+    document.getElementById("closeSidebar").onclick = () => sidebar.classList.remove("active");
+
+    const game = document.getElementById("game");
+    const message = document.getElementById("message");
+    const cardsArray = ["🍕","🍔","🍟","🌭","🍩","🍿","🥤","🍦"];
+    let flippedCards = [];
+    let matchedCount = 0;
+    let lockBoard = false;
+    let moves = 0;
+    let timer = 0;
+    let timerInterval;
+
+    function shuffle(array) { return array.sort(() => 0.5 - Math.random()); }
+
+    function createCard(symbol) {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.dataset.symbol = symbol;
+        const content = document.createElement("div");
+        content.className = "content";
+        content.textContent = symbol;
+        card.appendChild(content);
+        card.onclick = flipCard;
+        return card;
+    }
+
+    function flipCard() {
+        if (lockBoard || this.classList.contains("flipped")) return;
+        this.classList.add("flipped");
+        flippedCards.push(this);
+        if (flippedCards.length === 2) checkForMatch();
+    }
+    
+    function checkForMatch() {
+        lockBoard = true;
+        const [card1, card2] = flippedCards;
+        moves++;
+        document.getElementById("moves").textContent = `Moves: ${moves}`;
+        
+        if (card1.dataset.symbol === card2.dataset.symbol) {
+            matchedCount += 2;
+            flippedCards = [];
+            lockBoard = false;
+            checkWin();
+        } else {
+            setTimeout(() => {
+                card1.classList.remove("flipped");
+                card2.classList.remove("flipped");
+                flippedCards = [];
+                lockBoard = false;
+            }, 1200);
+        }
+    }
+
+    function startTimer() {
+        timer = 0;
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => { 
+            timer++; 
+            document.getElementById("timer").textContent = `Time: ${timer}s`; 
+        }, 1000);
+    }
+    
+    function stopTimer() { clearInterval(timerInterval); }
+
+    async function checkWin() {
+        if (matchedCount === cardsArray.length * 2) {
+            stopTimer();
+            message.textContent = `🎉 You won in ${moves} moves and ${timer}s! Play again to beat your record!`;
+            // AWARD COINS FUNCTION HAS BEEN REMOVED
+        }
+    }
+
+    window.initGame = function() {
+        matchedCount = 0; flippedCards = []; lockBoard = false;
+        message.textContent = ""; game.innerHTML = ""; moves = 0;
+        document.getElementById("moves").textContent = "Moves: 0";
+        startTimer();
+        const shuffled = shuffle([...cardsArray, ...cardsArray]);
+        shuffled.forEach(symbol => game.appendChild(createCard(symbol)));
+    }
+
+    // Run access check on load
+    checkAccess();
+    initGame();
+</script>
+      <!-- banner ad -->
+     <div id="fixed-banner">
+  <script type="text/javascript">
+    atOptions = {
+      'key' : 'db71859f7c9a577a84024692db7e4a94',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script type="text/javascript" src="//www.highperformanceformat.com/db71859f7c9a577a84024692db7e4a94/invoke.js"></script>
+</div>
+</body>
+</html>

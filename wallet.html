@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wallet - Variant Esports</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root { 
+            --primary-color: #ff0057; 
+            --primary-hover: #e6004c; 
+            --dark-bg: #0d0d0d;
+            --header-bg: rgba(17, 17, 17, 0.85); 
+            --card-bg: #1a1a1a; 
+            --light-text: #eee; 
+            --grey-text: #aaa; 
+            --border-color: #333; 
+            --font-heading: 'Russo One', sans-serif; 
+            --font-body: 'Poppins', sans-serif; 
+            --coin-color: #ffd700; 
+            --income-color: #28a745; 
+            --expense-color: #ff4d4d;
+        }
+        body { 
+            background-color: var(--dark-bg); 
+            color: var(--light-text); 
+            font-family: var(--font-body); 
+            margin: 0; 
+        }
+        header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 15px 30px; 
+            background-color: var(--header-bg); 
+            border-bottom: 1px solid var(--border-color); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            backdrop-filter: blur(10px); 
+        }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo img { height: 40px; cursor: pointer; }
+        .menu-btn { background: var(--primary-color); border: none; border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; cursor: pointer; }
+        .sidebar { position: fixed; top: 0; left: -100%; width: 250px; height: 100%; background: #111; padding-top: 60px; transition: left 0.3s ease-in-out; z-index: 1001; }
+        .sidebar.active { left: 0; }
+        .sidebar a { padding: 15px 25px; color: #fff; text-decoration: none; border-bottom: 1px solid #333; display: block; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; }
+        .container { max-width: 800px; margin: 40px auto; padding: 20px; }
+        .wallet-card, .referral-card, .reward-card { 
+            margin-bottom: 40px; 
+            background: var(--card-bg); 
+            border-radius: 16px; 
+            padding: 30px; 
+            text-align: center; 
+            border: 1px solid var(--border-color); 
+        }
+        .wallet-card h1 { font-family: var(--font-heading); margin: 0; font-size: 1.5rem; color: var(--grey-text); }
+        .coin-balance { margin: 10px 0 25px; font-size: 4rem; color: var(--coin-color); font-family: var(--font-heading); display: flex; justify-content: center; align-items: center; gap: 15px; }
+        .btn { padding: 12px 25px; border-radius: 8px; text-decoration: none; color: white; font-weight: 600; border: none; cursor: pointer; }
+        .btn.buy { background: var(--primary-color); }
+        .referral-card h2, .reward-card h2 { font-family: var(--font-heading); font-size: 2rem; margin-top: 0; }
+        .referral-code-display { background: var(--dark-bg); border: 2px dashed var(--border-color); padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .referral-code-display span { 
+            font-family: var(--font-heading); 
+            font-size: 2.5rem; 
+            color: var(--primary-color); 
+            letter-spacing: 2px; 
+            word-break: break-all; 
+        }
+        .copy-btn { background: var(--primary-color); margin-top: 10px; }
+        .reward-card { background: linear-gradient(135deg, var(--primary-color), #8e2de2); }
+        .reward-card h2 { color: #fff; }
+        .reward-card p.subtitle { color: #eee; margin-bottom: 30px; }
+        .reward-task { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2); }
+        .reward-task:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .reward-input-group { display: flex; justify-content: center; gap: 10px; align-items: center; margin-top: 15px; }
+        .reward-input { background: rgba(0,0,0,0.2); border: 1px solid #fff; border-radius: 8px; padding: 10px 15px; color: #fff; font-size: 1rem; }
+        .reward-link-btn { width: 100%; box-sizing: border-box; display: inline-flex; justify-content: center; align-items: center; gap: 8px; }
+        .reward-btn { padding: 10px 20px; border-radius: 8px; color: white; font-weight: 600; border: 1px solid #fff; background: transparent; cursor: pointer; }
+        .claimed-text { color: #28a745; font-weight: bold; font-size: 1.1rem; }
+        .transaction-history h2 { font-family: var(--font-heading); font-size: 2rem; text-align: center; margin-bottom: 20px; }
+        .transaction-item { display: flex; align-items: center; gap: 15px; padding: 15px 0; border-bottom: 1px solid var(--border-color); }
+        .transaction-item:last-of-type { border-bottom: none; }
+        .transaction-icon { font-size: 1.8rem; }
+        .transaction-details { flex-grow: 1; }
+        .transaction-details p { margin: 0; }
+        .transaction-type { font-weight: bold; font-size: 1.1rem; }
+        .transaction-date { font-size: 0.9rem; color: var(--grey-text); }
+        .transaction-amount { font-size: 1.2rem; font-weight: bold; font-family: var(--font-heading); }
+        .income .transaction-icon, .income .transaction-amount { color: var(--income-color); }
+        .expense .transaction-icon, .expense .transaction-amount { color: var(--expense-color); }
+        .hidden { display: none; }
+         footer { text-align: center; padding: 30px; margin-top: 40px; border-top: 1px solid var(--border-color); color: var(--grey-text); }
+        footer nav a { margin: 0 10px; color: var(--grey-text); text-decoration: none; transition: color 0.3s ease; }
+        @media (max-width: 768px) {
+            .referral-code-display span { font-size: 1.8rem; }
+            .referral-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+            <div class="logo" onclick="window.location.href='index.html'"><img src="images/variant-logo.png" alt="Logo"></div>
+        </div>
+    </header>
+    <div id="sidebar" class="sidebar">
+        <span class="close-btn" id="closeSidebar">&times;</span>
+        
+        <div id="sidebar-auth-links"></div> 
+        
+        <a href="index.html">Tournaments</a>
+        <a href="communities.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="wallet.html">Wallet</a>
+        <a href="games.html">Games</a>
+        <a href="brackets.html">Brackets</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="about.html">About</a>
+    </div>
+    <main class="container">
+        <div class="wallet-card">
+            <h1>Your Balance</h1>
+            <div class="coin-balance"><i class="fas fa-coins"></i><span id="wallet-balance">0</span></div>
+        </div>
+
+        <div class="reward-card" style="background: linear-gradient(135deg, #28a745, #111); margin-top: 20px;">
+    <h2>Watch Ad & Earn</h2>
+    <p>Earn 5 coins per ad. Daily Limit: <span id="ad-limit-count">4</span> left</p>
+    
+    <div id="ad-action-area">
+        <a href="https://omg10.com/4/10715980" target="_blank" id="watchAdBtn" class="btn buy" style="background: #fff; color: #28a745; display: inline-block;">
+            <i class="fas fa-play-circle"></i> Watch Ad (30s)
+        </a>
+    </div>
+
+    <div id="ad-timer-area" style="display:none; margin-top:15px;">
+        <p style="color:#eee;">Verification in progress... Stay on the ad page.</p>
+        <h3 style="color:#ffd700; font-size: 2rem;" id="ad-countdown">30</h3>
+    </div>
+</div>
+
+        <div class="referral-card">
+            <h2>Refer & Earn</h2>
+            <p>Share your code with friends. When they sign up, you both get 25 coins!</p>
+            <div class="referral-code-display"><span id="referralCode">Loading...</span></div>
+            <button id="copyCodeBtn" class="btn copy-btn"><i class="fas fa-copy"></i> Copy Code</button>
+        </div>
+
+        <div id="reward-section" class="reward-card" style="display: none;">
+            <h2>Claim Your Welcome Bonus! </h2>
+            <p class="subtitle">Visit our social media to find the codes.</p>
+            <div id="youtube-reward-task" class="reward-task">
+                <a href="https://www.youtube.com/channel/UCnrAq3XMhiF4SXt8FgaserA" target="_blank" class="reward-btn reward-link-btn" id="youtubeLinkBtn">
+                    <i class="fab fa-youtube"></i> Subscribe & Get Code
+                </a>
+                <div class="reward-input-group hidden" id="youtubeInputGroup">
+                    <input type="text" id="youtubeCodeInput" class="reward-input" placeholder="YouTube Code">
+                    <button class="reward-btn" id="claimYoutubeBtn">Claim 10 coins</button>
+                </div>
+            </div>
+            <div id="insta-reward-task" class="reward-task">
+                <a href="https://instagram.com/variantesports_" target="_blank" class="reward-btn reward-link-btn" id="instaLinkBtn">
+                    <i class="fab fa-instagram"></i> Follow & Get Code
+                </a>
+                <div class="reward-input-group hidden" id="instaInputGroup">
+                    <input type="text" id="instaCodeInput" class="reward-input" placeholder="Instagram Code">
+                    <button class="reward-btn" id="claimInstaBtn">Claim 10 coins</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="transaction-history">
+            <h2>Transaction History</h2>
+            <div id="transaction-list" style="background: var(--card-bg); border-radius: 12px; padding: 0 20px;"></div>
+        </div>
+    </main>
+
+    <footer>
+        </footer>
+
+    <script type="module" src="firebase.js"></script>
+    <script type="module">
+        import { auth, db } from "./firebase.js";
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { doc, onSnapshot, updateDoc, collection, query, orderBy, runTransaction, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // --- ADMIN: SET YOUR SECRET CODES HERE ---
+        const YOUTUBE_REWARD_CODE = 'YT_VARIANT25';
+        const INSTA_REWARD_CODE = 'IG_VARIANT25';
+
+        // --- Watch Ad & Earn Logic ---
+const MAX_DAILY_ADS = 4;
+const AD_REWARD = 5;
+
+const watchAdBtn = document.getElementById('watchAdBtn');
+const adActionArea = document.getElementById('ad-action-area');
+const adTimerArea = document.getElementById('ad-timer-area');
+const adCountdown = document.getElementById('ad-countdown');
+const adLimitText = document.getElementById('ad-limit-count');
+
+function checkAdLimit() {
+    const today = new Date().toDateString();
+    const lastDate = localStorage.getItem("last_ad_date");
+
+    // Reset to 4 if it's a new day
+    if (lastDate !== today) {
+        localStorage.setItem("last_ad_date", today);
+        localStorage.setItem("daily_ad_limit", MAX_DAILY_ADS);
+    }
+
+    const remaining = parseInt(localStorage.getItem("daily_ad_limit") || MAX_DAILY_ADS);
+    adLimitText.textContent = remaining;
+
+    if (remaining <= 0) {
+        adActionArea.innerHTML = `<p style="color:#ff4d4d; font-weight:bold;"><i class="fas fa-clock"></i> Daily limit reached! Resetting tomorrow.</p>`;
+    }
+}
+
+watchAdBtn.onclick = () => {
+    const remaining = parseInt(localStorage.getItem("daily_ad_limit"));
+    if (remaining <= 0) return;
+
+    // Start 30s Countdown
+    adActionArea.style.display = 'none';
+    adTimerArea.style.display = 'block';
+
+    let timeLeft = 30;
+    const interval = setInterval(async () => {
+        timeLeft--;
+        adCountdown.innerText = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(interval);
+            await awardAdCoins();
+        }
+    }, 1000);
+};
+
+async function awardAdCoins() {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    try {
+        await runTransaction(db, async (transaction) => {
+            const userRef = doc(db, "users", user.uid);
+            const transRef = doc(collection(db, "users", user.uid, "transactions"));
+
+            transaction.update(userRef, { coins: increment(AD_REWARD) });
+            transaction.set(transRef, {
+                type: "Ad Reward Claimed",
+                amount: AD_REWARD,
+                timestamp: serverTimestamp()
+            });
+        });
+
+        // Reduce daily limit by 1
+        const currentLimit = parseInt(localStorage.getItem("daily_ad_limit"));
+        localStorage.setItem("daily_ad_limit", currentLimit - 1);
+
+        alert("Success! 5 coins added to your wallet.");
+        window.location.reload(); // Refresh to update balance
+    } catch (error) {
+        console.error("Reward failed:", error);
+        alert("Error! Please try again.");
+        adActionArea.style.display = 'block';
+        adTimerArea.style.display = 'none';
+    }
+}
+
+// Start the check when page loads
+checkAdLimit();
+
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                loadWalletData(user);
+            } else {
+                document.querySelector('main').innerHTML = "<h1 style='text-align:center;'>Please login to view your wallet.</h1>";
+            }
+        });
+
+        function loadWalletData(user) {
+            const userDocRef = doc(db, "users", user.uid);
+            let currentUserData = {};
+
+            // Main listener for user data
+            onSnapshot(userDocRef, (docSnap) => {
+                if (!docSnap.exists()) return;
+                currentUserData = docSnap.data();
+                
+                document.getElementById("wallet-balance").textContent = currentUserData.coins || 0;
+
+                const referralCodeEl = document.getElementById('referralCode');
+                if (currentUserData.referralCode) {
+                    referralCodeEl.textContent = currentUserData.referralCode;
+                } else {
+                    const newCode = `VARIANTE${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+                    updateDoc(userDocRef, { referralCode: newCode });
+                }
+                
+                setupSocialRewards(currentUserData, userDocRef);
+            });
+
+            // Transaction History Listener
+            const transactionListEl = document.getElementById("transaction-list");
+            const transactionsQuery = query(collection(db, "users", user.uid, "transactions"), orderBy("timestamp", "desc"));
+            onSnapshot(transactionsQuery, (snapshot) => {
+                transactionListEl.innerHTML = "";
+                if (snapshot.empty) {
+                    transactionListEl.innerHTML = "<p style='text-align:center; padding: 20px; color:var(--grey-text);'>No transactions yet.</p>";
+                    return;
+                }
+                snapshot.forEach((doc) => {
+                    const transaction = doc.data();
+                    const item = document.createElement("div");
+                    const isIncome = transaction.amount >= 0;
+                    const amountClass = isIncome ? 'income' : 'expense';
+                    const iconClass = isIncome ? 'fa-arrow-circle-down' : 'fa-arrow-circle-up'; // Changed for better visuals
+                    const amountPrefix = isIncome ? '+' : '';
+                    const formattedDate = transaction.timestamp?.toDate()?.toLocaleString() || 'Just now';
+                    item.className = `transaction-item ${amountClass}`;
+                    item.innerHTML = `<div class="transaction-icon"><i class="fas ${iconClass}"></i></div><div class="transaction-details"><p class="transaction-type">${transaction.type}</p><p class="transaction-date">${formattedDate}</p></div><div class="transaction-amount">${amountPrefix}${transaction.amount}</div>`;
+                    transactionListEl.appendChild(item);
+                });
+            });
+
+            // Copy Button event listener
+            document.getElementById('copyCodeBtn').onclick = () => {
+                const code = document.getElementById('referralCode').textContent;
+                if (code && code !== 'Loading...') {
+                    navigator.clipboard.writeText(code).then(() => {
+                        const copyBtn = document.getElementById('copyCodeBtn');
+                        copyBtn.textContent = 'Copied!';
+                        setTimeout(() => { copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Code'; }, 2000);
+                    });
+                }
+            };
+        }
+
+        function setupSocialRewards(userData, userDocRef) {
+            const rewardSection = document.getElementById('reward-section');
+            const youtubeTaskEl = document.getElementById('youtube-reward-task');
+            const instaTaskEl = document.getElementById('insta-reward-task');
+            
+            const hasClaimedYoutube = userData.socialRewards?.youtube;
+            const hasClaimedInsta = userData.socialRewards?.instagram;
+
+            if (hasClaimedYoutube) {
+                youtubeTaskEl.innerHTML = `<p class="claimed-text"><i class="fas fa-check-circle"></i> YouTube Reward Claimed</p>`;
+            } else {
+                const linkBtn = document.getElementById('youtubeLinkBtn');
+                const inputGroup = document.getElementById('youtubeInputGroup');
+                const claimBtn = document.getElementById('claimYoutubeBtn');
+                if(linkBtn) linkBtn.addEventListener('click', () => { inputGroup.classList.remove('hidden'); linkBtn.style.display = 'none'; }, { once: true });
+                if(claimBtn) claimBtn.onclick = () => {
+                    const code = document.getElementById('youtubeCodeInput').value.trim().toUpperCase();
+                    if (code === YOUTUBE_REWARD_CODE.toUpperCase()) claimReward('youtube', 10, userDocRef);
+                    else alert("Invalid YouTube code.");
+                };
+            }
+
+            if (hasClaimedInsta) {
+                instaTaskEl.innerHTML = `<p class="claimed-text"><i class="fas fa-check-circle"></i> Instagram Reward Claimed</p>`;
+            } else {
+                const linkBtn = document.getElementById('instaLinkBtn');
+                const inputGroup = document.getElementById('instaInputGroup');
+                const claimBtn = document.getElementById('claimInstaBtn');
+                if(linkBtn) linkBtn.addEventListener('click', () => { inputGroup.classList.remove('hidden'); linkBtn.style.display = 'none'; }, { once: true });
+                if(claimBtn) claimBtn.onclick = () => {
+                    const code = document.getElementById('instaCodeInput').value.trim().toUpperCase();
+                    if (code === INSTA_REWARD_CODE.toUpperCase()) claimReward('instagram', 10, userDocRef);
+                    else alert("Invalid Instagram code.");
+                };
+            }
+            
+            if (!hasClaimedYoutube || !hasClaimedInsta) {
+                rewardSection.style.display = 'block';
+            } else {
+                rewardSection.style.display = 'none';
+            }
+        }
+
+        async function claimReward(rewardType, amount, userDocRef) {
+            try {
+                await runTransaction(db, async (transaction) => {
+                    transaction.update(userDocRef, { 
+                        [`socialRewards.${rewardType}`]: true, 
+                        coins: increment(amount) 
+                    });
+                    const newTransactionRef = doc(collection(db, "users", userDocRef.id, "transactions"));
+                    transaction.set(newTransactionRef, {
+                        type: `Social Bonus: ${rewardType.charAt(0).toUpperCase() + rewardType.slice(1)}`,
+                        amount: amount,
+                        timestamp: serverTimestamp()
+                    });
+                });
+                alert(`Success! ${amount} coins have been added to your wallet.`);
+            } catch (error) { 
+                console.error(`Error claiming ${rewardType} reward:`, error); 
+                alert("An error occurred. Please try again.");
+            }
+        }
+    </script>
+</body>
+</html>

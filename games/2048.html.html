@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>2048 Mobile - Variant Esports</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #faf8ef;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            user-select: none;
+            touch-action: none;
+        }
+        h1 { color: #776e65; font-size: 3em; margin: 0; }
+        #game-container { position: relative; display: flex; flex-direction: column; align-items: center; }
+        #score { font-size: 1.5em; font-weight: bold; color: #776e65; margin: 10px 0; }
+        #game-board {
+            display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 8px;
+            width: 90vmin; height: 90vmin; max-width: 400px; max-height: 400px;
+            background-color: #bbada0; padding: 8px; border-radius: 6px;
+        }
+        .cell {
+            width: auto; height: auto; background-color: #cdc1b4; border-radius: 3px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.8em; font-weight: bold; color: #776e65;
+        }
+        /* Tile Styling */
+        .tile-2 { background-color: #eee4da; } .tile-4 { background-color: #ede0c8; }
+        .tile-8 { background-color: #f2b179; color: #f9f6f2; } .tile-16 { background-color: #f59563; color: #f9f6f2; }
+        .tile-32 { background-color: #f67c5f; color: #f9f6f2; } .tile-64 { background-color: #f65e3b; color: #f9f6f2; }
+        .tile-128 { background-color: #edcf72; color: #f9f6f2; } .tile-256 { background-color: #edcc61; color: #f9f6f2; }
+        .tile-512 { background-color: #edc850; color: #f9f6f2; } .tile-1024 { background-color: #edc53f; color: #f9f6f2; }
+        .tile-2048 { background-color: #edc22e; color: #f9f6f2; }
+        
+        /* --- NEW: On-Screen Controls --- */
+        #controls-container {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 60px);
+            grid-template-rows: repeat(3, 60px);
+            gap: 5px;
+        }
+        .control-btn {
+            background-color: #8f7a66; color: #f9f6f2;
+            border: none; border-radius: 5px; font-size: 2em;
+            cursor: pointer;
+        }
+        #up-btn { grid-column: 2; grid-row: 1; }
+        #left-btn { grid-column: 1; grid-row: 2; }
+        #right-btn { grid-column: 3; grid-row: 2; }
+        #down-btn { grid-column: 2; grid-row: 3; }
+
+        /* --- NEW: Game Over Overlay --- */
+        #game-over-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(238, 228, 218, 0.73);
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #776e65;
+        }
+        #restart-button {
+            margin-top: 20px; padding: 10px 20px; font-size: 0.8em;
+            font-weight: bold; color: #f9f6f2; background-color: #8f7a66;
+            border: none; border-radius: 5px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>2048</h1>
+    <div id="game-container">
+        <div id="score">Score: 0</div>
+        <div id="game-board">
+            <div id="game-over-overlay">
+                <p id="game-over-text"></p>
+                <button id="restart-button">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="controls-container">
+        <button id="up-btn" class="control-btn">&uarr;</button>
+        <button id="left-btn" class="control-btn">&larr;</button>
+        <button id="right-btn" class="control-btn">&rarr;</button>
+        <button id="down-btn" class="control-btn">&darr;</button>
+    </div>
+
+    <script type="module" src="../firebase.js"></script>
+    <script type="module">
+        import { auth, db } from "../firebase.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { doc, runTransaction, collection, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // --- Firebase User ---
+        let currentUser = null;
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+        });
+
+        // --- Game Elements ---
+        const gameBoard = document.getElementById('game-board');
+        const scoreDisplay = document.getElementById('score');
+        const restartButton = document.getElementById('restart-button');
+        const gameOverOverlay = document.getElementById('game-over-overlay');
+        const gameOverText = document.getElementById('game-over-text');
+        
+        let board = [], score = 0, isGameOver = false;
+        const boardSize = 4;
+
+        function setupBoard() {
+            score = 0;
+            board = Array(boardSize * boardSize).fill(null);
+            isGameOver = false;
+            gameOverOverlay.style.display = 'none';
+            
+            gameBoard.innerHTML = ''; // Clear board before repopulating
+            for (let i = 0; i < boardSize * boardSize; i++) {
+                const cell = document.createElement('div');
+                cell.classList.add('cell');
+                gameBoard.appendChild(cell);
+            }
+            gameBoard.appendChild(gameOverOverlay); // Re-add the overlay
+            
+            addRandomTile();
+            addRandomTile();
+            updateBoard();
+        }
+
+        // --- NEW: Firebase Coin Awarding System ---
+        async function awardCoins(finalScore) {
+            if (!currentUser) return "Login to earn coins!";
+            if (finalScore < 2048) return "Score 2048+ to earn coins.";
+
+            const coinsToAward = Math.floor(finalScore / 1000); // 1 coin per 1000 points
+            if (coinsToAward < 1) return "Score 2048+ to earn coins.";
+
+            try {
+                await runTransaction(db, async (transaction) => {
+                    const userRef = doc(db, "users", currentUser.uid);
+                    transaction.update(userRef, { coins: increment(coinsToAward) });
+                    const transactionRef = doc(collection(db, "users", currentUser.uid, "transactions"));
+                    transaction.set(transactionRef, {
+                        type: "Game Reward: 2048",
+                        amount: coinsToAward,
+                        timestamp: serverTimestamp()
+                    });
+                });
+                return `You earned ${coinsToAward} coin(s)!`;
+            } catch (error) {
+                console.error("Firebase coin award failed:", error);
+                return "Error awarding coins.";
+            }
+        }
+
+        async function checkGameOver() {
+            // Check for empty cells
+            if (board.some(cell => cell === null)) return;
+            // Check for possible merges
+            for (let i = 0; i < boardSize; i++) {
+                for (let j = 0; j < boardSize; j++) {
+                    const current = board[i * boardSize + j];
+                    if (j < boardSize - 1 && current === board[i * boardSize + (j + 1)]) return;
+                    if (i < boardSize - 1 && current === board[(i + 1) * boardSize + j]) return;
+                }
+            }
+            
+            isGameOver = true;
+            const awardMessage = await awardCoins(score);
+            gameOverText.innerHTML = `Game Over!<br>Final Score: ${score}<br><small>${awardMessage}</small>`;
+            gameOverOverlay.style.display = 'flex';
+        }
+
+        // --- NEW: Refactored Move Handler ---
+        function handleMove(direction) {
+            if (isGameOver) return;
+            const moved = slideTiles(direction);
+            if (moved) {
+                setTimeout(() => {
+                    addRandomTile();
+                    updateBoard();
+                    checkGameOver();
+                }, 100); // Short delay for animation
+            }
+        }
+        
+        // --- Core Game Logic (addRandomTile, updateBoard, slideTiles) ---
+        // These functions remain the same as your original file.
+        function addRandomTile() { /* ... */ }
+        function updateBoard() { /* ... */ }
+        function slideTiles(direction) { /* ... */ }
+        addRandomTile = function() { const emptyCells = board.map((val, i) => (val === null ? i : null)).filter(val => val !== null); if (emptyCells.length > 0) { const randomIndex = emptyCells[Math.floor(Math.random() * emptyCells.length)]; board[randomIndex] = Math.random() < 0.9 ? 2 : 4; }};
+        updateBoard = function() { const cells = gameBoard.querySelectorAll('.cell'); cells.forEach((cell, i) => { cell.textContent = board[i] !== null ? board[i] : ''; cell.className = 'cell'; if (board[i] !== null) cell.classList.add(`tile-${board[i]}`); }); scoreDisplay.textContent = `Score: ${score}`; };
+        slideTiles = function(direction) { let moved=false; const originalBoard=[...board]; for(let i=0; i<boardSize; i++) { let rowOrCol=[]; for(let j=0; j<boardSize; j++) { let index; if(direction==='left') index=i*boardSize+j; if(direction==='right') index=i*boardSize+(boardSize-1-j); if(direction==='up') index=j*boardSize+i; if(direction==='down') index=(boardSize-1-j)*boardSize+i; if(board[index]!==null) rowOrCol.push(board[index]); } let mergedRow=[]; for(let k=0; k<rowOrCol.length; k++) { if(k<rowOrCol.length-1 && rowOrCol[k]===rowOrCol[k+1]) { const newValue=rowOrCol[k]*2; mergedRow.push(newValue); score+=newValue; k++; } else { mergedRow.push(rowOrCol[k]); } } while(mergedRow.length < boardSize) mergedRow.push(null); if(direction==='right' || direction==='down') mergedRow.reverse(); for(let j=0; j<boardSize; j++) { let index; if(direction==='left'||direction==='right') index=i*boardSize+j; else index=j*boardSize+i; if(board[index]!==mergedRow[j]) moved=true; board[index]=mergedRow[j]; } } return moved; };
+
+        // --- Event Listeners ---
+        restartButton.addEventListener('click', setupBoard);
+        
+        // On-Screen Buttons
+        document.getElementById('up-btn').addEventListener('click', () => handleMove('up'));
+        document.getElementById('down-btn').addEventListener('click', () => handleMove('down'));
+        document.getElementById('left-btn').addEventListener('click', () => handleMove('left'));
+        document.getElementById('right-btn').addEventListener('click', () => handleMove('right'));
+        
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            switch (e.key) {
+                case 'ArrowUp': handleMove('up'); break;
+                case 'ArrowDown': handleMove('down'); break;
+                case 'ArrowLeft': handleMove('left'); break;
+                case 'ArrowRight': handleMove('right'); break;
+            }
+        });
+        
+        // Touch controls
+        let touchStartX, touchStartY;
+        gameBoard.addEventListener('touchstart', (e) => { if(isGameOver) return; touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }, { passive: true });
+        gameBoard.addEventListener('touchend', (e) => {
+            if(isGameOver) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > Math.abs(dy)) {
+                if (dx > 20) handleMove('right'); else if (dx < -20) handleMove('left');
+            } else {
+                if (dy > 20) handleMove('down'); else if (dy < -20) handleMove('up');
+            }
+        });
+
+        // --- Start Game ---
+        setupBoard();
+    </script>
+</body>
+</html>

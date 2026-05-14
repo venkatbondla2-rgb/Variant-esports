@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Higher or Lower - Variant Esports</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root { --primary: #ff0057; --bg: #0d0d0d; --card: #1a1a1a; }
+        body { background: var(--bg); color: #eee; font-family: 'Poppins', sans-serif; text-align: center; margin: 0; padding-top: 80px; }
+        
+        .container { max-width: 400px; margin: 0 auto; background: var(--card); padding: 30px; border-radius: 16px; border: 1px solid #333; }
+        h1 { color: var(--primary); font-family: 'Russo One', sans-serif; }
+        
+        .stats { display: flex; justify-content: space-between; margin-bottom: 20px; color: #aaa; font-weight: bold; }
+        .stats span { color: var(--primary); }
+
+        input { width: 80%; padding: 15px; background: #222; border: 1px solid #444; color: white; border-radius: 8px; font-size: 1.5rem; text-align: center; margin-bottom: 20px; }
+        
+        .btn { background: var(--primary); color: white; border: none; padding: 15px 30px; border-radius: 8px; cursor: pointer; font-size: 1.2rem; font-weight: bold; width: 100%; margin-bottom: 10px; }
+        
+        #hint { font-size: 1.2rem; margin: 20px 0; min-height: 30px; font-weight: bold; }
+        .history { text-align: left; background: #111; padding: 10px; border-radius: 8px; font-size: 0.9rem; color: #888; max-height: 100px; overflow-y: auto; }
+
+        /* Ad-Lock Overlay */
+        #ad-lock-overlay {
+            position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.98); 
+            z-index:9999; display:none; flex-direction:column; justify-content:center; align-items:center; padding: 20px;
+        }
+
+        header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+  background:#111;
+  border-bottom:1px solid #333;
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1001;
+  box-sizing:border-box;
+}
+
+.logo img { height:40px; cursor:pointer; }
+
+.menu-btn {
+  font-size:24px;
+  cursor:pointer;
+  padding:10px;
+  color:#fff;
+}
+
+.sidebar {
+  position:fixed;
+  top:0;
+  left:-100%;
+  width:220px;
+  height:100%;
+  background:#111;
+  padding-top:60px;
+  transition:0.3s;
+  z-index:1002;
+}
+
+.sidebar.active { left:0; }
+
+.sidebar a {
+  display:block;
+  padding:12px 20px;
+  border-bottom:1px solid #333;
+  color:#fff;
+  text-decoration:none;
+}
+
+.sidebar a:hover { background:#222; }
+
+.close-btn {
+  position:absolute;
+  top:15px;
+  right:15px;
+  font-size:22px;
+  cursor:pointer;
+  color:#fff;
+}
+
+#fixed-banner{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+text-align:center;
+z-index:1000;
+}
+body{
+padding-top:100px;
+}
+    </style>
+</head>
+<body>
+
+    <header>
+  <div style="display:flex; align-items:center; gap:15px;">
+    <div class="menu-btn" id="menuBtn">☰</div>
+    <div class="logo" onclick="window.location.href='../index.html'">
+      <img src="../images/variant-logo.png" alt="Variant Esports Logo" />
+    </div>
+  </div>
+</header>
+
+<div id="sidebar" class="sidebar">
+  <span class="close-btn" id="closeSidebar">×</span>
+  <a href="../dashboard.html">Dashboard</a>
+  <a href="../index.html">Tournaments</a>
+  <a href="../privacy.html">Privacy Policy</a>
+  <a href="../terms.html">Terms & Conditions</a>
+  <a href="../about.html">About</a>
+  <a href="../games.html">Games</a>
+</div>
+
+    <div id="ad-lock-overlay">
+        <h2 style="color:var(--primary);">Unlock Game for 24h!</h2>
+        <p>Watch a 30s ad for unlimited play today.</p>
+        <a href="https://omg10.com/4/9794818" target="_blank" id="unlock-btn" style="background:var(--primary); color:white; padding:15px 40px; text-decoration:none; border-radius:8px; font-weight:bold;">Watch Ad to Unlock</a>
+        <div id="countdown-wrapper" style="display:none; margin-top:20px;">
+            <p>Verifying access...</p>
+            <h3 id="countdown-timer" style="font-size: 3rem; color:var(--primary);">30</h3>
+        </div>
+    </div>
+
+    <main class="container">
+        <h1>Higher or Lower</h1>
+        <div class="stats">
+            <div>Guesses: <span id="count">0</span></div>
+            <div>Best: <span id="best">--</span></div>
+        </div>
+
+        <p>Guess a number between 1 and 100</p>
+        <input type="number" id="guessInput" placeholder="??" min="1" max="100">
+        <button class="btn" onclick="checkGuess()">SUBMIT GUESS</button>
+        
+        <div id="hint">Good Luck!</div>
+        
+        <div class="history" id="history">History: </div>
+        <button style="background:#333; margin-top: 20px;" class="btn" onclick="resetGame()">RESTART</button>
+    </main>
+
+    <script>
+        let secretNumber;
+        let guessCount = 0;
+        let bestScore = localStorage.getItem("best_hl") || "--";
+        document.getElementById('best').innerText = bestScore;
+
+        // Ad Logic
+        const LOCK_KEY = "variant_hl_access";
+        function checkAccess() {
+            const last = localStorage.getItem(LOCK_KEY);
+            if (!last || (new Date().getTime() - last > 86400000)) {
+                document.getElementById('ad-lock-overlay').style.display = "flex";
+            }
+        }
+
+        document.getElementById('unlock-btn').onclick = function() {
+            this.style.display = "none";
+            document.getElementById('countdown-wrapper').style.display = "block";
+            let sec = 30;
+            const timer = setInterval(() => {
+                sec--;
+                document.getElementById('countdown-timer').innerText = sec;
+                if(sec <= 0) {
+                    clearInterval(timer);
+                    localStorage.setItem(LOCK_KEY, new Date().getTime());
+                    document.getElementById('ad-lock-overlay').style.display = "none";
+                }
+            }, 1000);
+        };
+
+        function resetGame() {
+            secretNumber = Math.floor(Math.random() * 100) + 1;
+            guessCount = 0;
+            document.getElementById('count').innerText = 0;
+            document.getElementById('hint').innerText = "New game started! Guess 1-100";
+            document.getElementById('hint').style.color = "#eee";
+            document.getElementById('history').innerText = "History: ";
+            document.getElementById('guessInput').value = "";
+        }
+
+        function checkGuess() {
+            const input = document.getElementById('guessInput');
+            const guess = parseInt(input.value);
+            const hint = document.getElementById('hint');
+            const history = document.getElementById('history');
+
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                alert("Please enter a valid number between 1 and 100.");
+                return;
+            }
+
+            guessCount++;
+            document.getElementById('count').innerText = guessCount;
+            history.innerText += ` ${guess},`;
+
+            if (guess === secretNumber) {
+                hint.innerText = `CORRECT! It was ${secretNumber}!`;
+                hint.style.color = "#28a745";
+                saveBestScore(guessCount);
+            } else if (guess > secretNumber) {
+                hint.innerText = "LOWER! Try again.";
+                hint.style.color = "#ff4d4d";
+            } else {
+                hint.innerText = "HIGHER! Try again.";
+                hint.style.color = "#3498db";
+            }
+            input.value = "";
+            input.focus();
+        }
+
+        function saveBestScore(score) {
+            if (bestScore === "--" || score < bestScore) {
+                localStorage.setItem("best_hl", score);
+                document.getElementById('best').innerText = score;
+                alert("New Best Attempt! You guessed it in " + score + " tries.");
+            }
+        }
+
+        resetGame();
+        checkAccess();
+        const sidebar = document.getElementById("sidebar");
+document.getElementById("menuBtn").onclick = () => sidebar.classList.add("active");
+document.getElementById("closeSidebar").onclick = () => sidebar.classList.remove("active");
+    </script>
+    <footer>
+  <p>© 2025 Variant Esports. All rights reserved.</p>
+</footer>
+<div id="fixed-banner">
+  <script type="text/javascript">
+    atOptions = {
+      'key' : 'db71859f7c9a577a84024692db7e4a94',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script type="text/javascript" src="//www.highperformanceformat.com/db71859f7c9a577a84024692db7e4a94/invoke.js"></script>
+</div>
+</body>
+</html>

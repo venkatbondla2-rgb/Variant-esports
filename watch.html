@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watching Video...</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@mux/mux-player"></script>
+    <style>
+        .watch-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        mux-player {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 12px;
+        }
+        .video-info {
+            margin-top: 20px;
+        }
+        .video-info h1 {
+            font-size: 1.8rem;
+            margin: 0 0 10px;
+        }
+        .video-info p {
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        </header>
+    <div class="main-body">
+        <nav class="sidebar">
+            </nav>
+
+        <main class="watch-container">
+            <mux-player id="videoPlayer" stream-type="on-demand" playback-id=""></mux-player>
+            <div class="video-info">
+                <h1 id="videoTitle">Loading...</h1>
+                <p id="videoChannel"></p>
+                <p id="videoDescription"></p>
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        import { db } from './firebase.js';
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const videoPlayer = document.getElementById('videoPlayer');
+        const videoTitleEl = document.getElementById('videoTitle');
+        const videoChannelEl = document.getElementById('videoChannel');
+        const videoDescriptionEl = document.getElementById('videoDescription');
+
+        async function loadVideo() {
+            // Get the video ID from the URL (e.g., watch.html?v=DOCUMENT_ID)
+            const urlParams = new URLSearchParams(window.location.search);
+            const videoId = urlParams.get('v');
+
+            if (!videoId) {
+                document.querySelector('main').innerHTML = "<h1>Error: No video specified.</h1>";
+                return;
+            }
+
+            const videoDocRef = doc(db, "videos", videoId);
+            const docSnap = await getDoc(videoDocRef);
+
+            if (docSnap.exists()) {
+                const videoData = docSnap.data();
+                
+                // Update the page content
+                document.title = videoData.title;
+                videoTitleEl.textContent = videoData.title;
+                videoChannelEl.textContent = `From: ${videoData.channelName}`;
+                videoDescriptionEl.textContent = videoData.description;
+
+                // Set the playback ID for Mux Player
+                if (videoData.muxPlaybackId) {
+                    videoPlayer.setAttribute('playback-id', videoData.muxPlaybackId);
+                } else {
+                    document.querySelector('main').innerHTML = "<h1>This video is still processing. Please check back later.</h1>";
+                }
+            } else {
+                document.querySelector('main').innerHTML = "<h1>Error: Video not found.</h1>";
+            }
+        }
+
+        loadVideo();
+    </script>
+</body>
+</html>

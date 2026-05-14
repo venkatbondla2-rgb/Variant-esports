@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Brackets</title>
+    
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MVS8VR4ZH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9MVS8VR4ZH');
+
+</script>
+
+    <!-- Ad Scripts -->
+    <meta name='admaven-placement' content=BqjaGrdnF>
+    <meta name="monetag" content="78ab5a50fa8707f7194a5f52189707a4">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927748770903920" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --primary-color: #ff0057; --primary-hover: #e6004c; --dark-bg: #0d0d0d;
+            --header-bg: rgba(17, 17, 17, 0.85); --card-bg: #1a1a1a; --light-text: #eee;
+            --grey-text: #aaa; --border-color: #333; --font-heading: 'Russo One', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+        body { background-color: var(--dark-bg); color: var(--light-text); font-family: var(--font-body); margin: 0; }
+        
+        /* --- Header, Sidebar, Footer (Consistent UI) --- */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background-color: var(--header-bg); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+        .header-left, .auth-buttons { display: flex; align-items: center; gap: 15px; }
+        .logo img { height: 40px; cursor: pointer; }
+      .menu-btn {
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+            cursor: pointer;
+            }
+            .menu-btn:active, .menu-btn:focus {
+            background: #cc0450;
+            }
+         .sidebar { position: fixed; top: 0; left: -100%; width: 250px; height: 100%; background: #111; padding-top: 60px; transition: left 0.3s ease-in-out; z-index: 1001; display: flex; flex-direction: column; }
+        .sidebar a { padding: 15px 25px; color: #fff; text-decoration: none; border-bottom: 1px solid #333; display: block; }
+        .sidebar a:hover { background: var(--primary-color); }
+        .sidebar.active { left: 0; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; }
+        .btn { padding: 10px 20px; background-color: #222; color: white; border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; }
+        .btn:hover { background-color: #444; transform: translateY(-2px); }
+        footer { text-align: center; padding: 30px; margin-top: 40px; border-top: 1px solid var(--border-color); color: var(--grey-text); }
+        footer nav a { margin: 0 10px; color: var(--grey-text); text-decoration: none; transition: color 0.3s ease; }
+        footer nav a:hover { color: var(--primary-color); }
+        .social-links { display: flex; justify-content: center; gap: 25px; margin-top: 10px; }
+        .social-icon { color: white; font-size: 24px; text-decoration: none; transition: all 0.3s ease; }
+        .social-icon:hover { transform: scale(1.2); color: var(--primary-color); }
+
+        /* --- Page Specific Styles --- */
+        main { padding: 30px; text-align: center; }
+        h1 { font-family: var(--font-heading); font-size: 2.5rem; margin-bottom: 30px;}
+        #bracketSelect { padding: 12px 20px; border-radius: 8px; background: #222; color: #fff; border: 1px solid var(--border-color); font-size: 1rem; margin-bottom: 30px; font-family: var(--font-body); }
+        
+        /* Single Elimination Bracket */
+        .bracket-container { display: flex; overflow-x: auto; padding: 20px; justify-content: flex-start; background-color: rgba(0,0,0,0.2); border-radius: 12px; }
+        .bracket-grid { display: flex; flex-wrap: nowrap; gap: 40px; }
+        .bracket-round { display: flex; flex-direction: column; justify-content: space-around; min-width: 280px; }
+        .match-card { background: var(--card-bg); padding: 15px; border-radius: 8px; margin-bottom: 25px; border: 1px solid var(--border-color); text-align: left; }
+        .match-card h4 { margin: 0 0 10px; color: var(--grey-text); font-size: 0.9rem; font-weight: 400; }
+        .team-entry { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #444; }
+        .team-entry:last-child { border-bottom: none; }
+        .team-name { font-weight: 600; }
+        .team-name.winner { color: #0f0; }
+        .score { font-weight: bold; font-family: var(--font-heading); }
+
+        /* Battle Royale Table */
+        .battle-royale-container { max-width: 100%; overflow-x: auto; margin-top: 20px; }
+        .battle-royale-table { width: 100%; border-collapse: collapse; background-color: var(--card-bg); border-radius: 12px; overflow: hidden; }
+        .battle-royale-table th, .battle-royale-table td { padding: 15px; border: 1px solid var(--border-color); }
+        .battle-royale-table th { background-color: #222; font-family: var(--font-heading); color: var(--primary-color); }
+        .battle-royale-table td:first-child, .battle-royale-table td:nth-child(2) { text-align: left; }
+        .battle-royale-table tr:nth-child(even) { background-color: rgba(0,0,0,0.2); }
+
+        @keyframes slideUpFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .leaderboard-row { animation: slideUpFadeIn 0.5s ease-out forwards; animation-delay: var(--delay, 0s); }
+ #fixed-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 1000;
+}
+/* --- Preloader: Controller Assemble Animation --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader-container {
+    position: relative;
+    width: 150px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-controller {
+    font-size: 80px;
+    color: var(--light-text);
+    animation: pulse-controller 2s infinite ease-in-out 1.2s; /* Pulse starts after dots arrive */
+}
+
+.loader-dot {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0;
+    animation: move-to-controller 1.2s infinite ease-in-out;
+}
+
+.loader-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.loader-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+ #fixed-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 1000;
+}
+
+@keyframes move-to-controller {
+    0% {
+        transform: translateX(-80px) scale(0.5);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    75% {
+        transform: translateX(0px) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0px) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse-controller {
+    0%, 100% {
+        transform: scale(1);
+        color: var(--light-text);
+    }
+    50% {
+        transform: scale(1.1);
+        color: var(--primary-color);
+    }
+}
+
+/* Schedule Badge Styling */
+.match-schedule {
+    font-size: 0.75rem;
+    color: var(--primary-color);
+    background: rgba(255, 0, 87, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid rgba(255, 0, 87, 0.2);
+}
+.match-schedule i {
+    margin-right: 5px;
+}
+.live-badge {
+    background: #28a745;
+    color: white;
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+    text-transform: uppercase;
+    animation: pulse-live 1.5s infinite;
+}
+
+@keyframes pulse-live {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+            <div class="logo" onclick="window.location.href='index.html'">
+                <img src="images/variant-logo.png" alt="Variant Esports Logo" />
+            </div>
+        </div>
+        <div class="auth-buttons" id="authButtons">
+            <!-- Auth buttons injected by JS -->
+        </div>
+    </header>
+
+   <div id="sidebar" class="sidebar">
+        <span class="close-btn" id="closeSidebar">&times;</span>
+        
+        <div id="sidebar-auth-links"></div> 
+        
+        <a href="index.html">Tournaments</a>
+        <a href="communities.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="wallet.html">Wallet</a>
+        <a href="games.html">Games</a>
+        <a href="brackets.html">Brackets</a>
+        <a href="buy-coins.html">Buy Coins</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="about.html">About</a>
+    </div>
+
+    <main>
+        <h1 id="tournament-title">Tournament Brackets</h1>
+        <select id="bracketSelect">
+            <option value="">Select a Tournament</option>
+        </select>
+        <div id="bracket-display">
+            <p>Select a tournament to view its bracket, or check the URL for a specific tournament ID.</p>
+        </div>
+    </main>
+    
+    <footer >
+        <p>&copy; 2025 Variant Esports. All rights reserved.</p>
+        <nav>
+            <a href="index.html">Tournaments</a> | <a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a> | <a href="about.html">About</a>
+        </nav>
+        <div class="social-links">
+            <a href="https://instagram.com/variantesports_" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/channel/UCnrAq3XMhiF4SXt8FgaserA" target="_blank" class="social-icon"><i class="fab fa-youtube"></i></a>
+            <a href="https://twitter.com/variantesportz" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="https://discord.gg/PhbZc5MhSJ" target="_blank" class="social-icon"><i class="fab fa-discord"></i></a>
+        </div>
+    </footer>
+
+    <script type="module" src="firebase.js"></script>
+    <script type="module">
+        import { auth, db } from "./firebase.js";
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { doc, getDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        
+        // --- DOM Elements ---
+        const sidebar = document.getElementById("sidebar");
+        const menuBtn = document.getElementById("menuBtn");
+        const closeSidebar = document.getElementById("closeSidebar");
+        const authButtons = document.getElementById("authButtons");
+        const sidebarAuthContent = document.getElementById("sidebarAuthContent");
+        const bracketDisplay = document.getElementById("bracket-display");
+        const bracketSelect = document.getElementById("bracketSelect");
+        
+        let allBrackets = [];
+        let allTournaments = {};
+
+        // --- Sidebar & Auth UI Logic ---
+        menuBtn.addEventListener("click", () => sidebar.classList.add("active"));
+        closeSidebar.addEventListener("click", () => sidebar.classList.remove("active"));
+        
+        onAuthStateChanged(auth, (user) => {
+            authButtons.innerHTML = "";
+            let sidebarCoreLinks = `
+                <a href="index.html">Tournaments</a><a href="games.html">Games</a><a href="brackets.html">Brackets</a>
+                <a href="wallet.html">Wallet</a><a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a><a href="about.html">About</a>`;
+
+            if (user) {
+                const dashboardBtn = document.createElement("button");
+                dashboardBtn.className = "btn";
+                dashboardBtn.textContent = "Dashboard";
+                dashboardBtn.onclick = async () => {
+                    const userDoc = await getDoc(doc(db, "users", user.uid));
+                    window.location.href = (userDoc.exists() && userDoc.data().isAdmin) ? 'admin-dashboard.html' : 'dashboard.html';
+                };
+                authButtons.appendChild(dashboardBtn);
+                
+                sidebarAuthContent.innerHTML = `<a href="dashboard.html">Dashboard</a>${sidebarCoreLinks}<a href="#" id="logoutLinkSidebar">Logout</a>`;
+                document.getElementById("logoutLinkSidebar").addEventListener("click", () => signOut(auth));
+            } else {
+                authButtons.innerHTML = `
+                    <button class="btn" onclick="window.location.href='signup.html'">Sign Up</button>
+                    <button class="btn" onclick="window.location.href='login.html'">Login</button>`;
+                sidebarAuthContent.innerHTML = `<a href="login.html">Login</a><a href="signup.html">Sign Up</a>${sidebarCoreLinks}`;
+            }
+        });
+
+        // --- Bracket Loading & Rendering Logic ---
+        async function initializeBrackets() {
+            const tourneySnapshot = await getDocs(collection(db, "tournaments"));
+            tourneySnapshot.forEach(doc => {
+                allTournaments[doc.id] = doc.data().title;
+            });
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const tournamentIdFromUrl = urlParams.get('id');
+
+            if (tournamentIdFromUrl) {
+                bracketSelect.style.display = 'none';
+                onSnapshot(doc(db, "brackets", tournamentIdFromUrl), (docSnap) => {
+                    const tournamentTitle = allTournaments[docSnap.id] || "Tournament Brackets";
+                    document.title = tournamentTitle;
+                    document.querySelector('main h1').textContent = tournamentTitle;
+
+                    if (docSnap.exists()) {
+                        renderBracket(docSnap.data());
+                    } else {
+                        bracketDisplay.innerHTML = `<p>No bracket found for this tournament.</p>`;
+                    }
+                });
+            } else {
+                bracketSelect.style.display = 'block';
+                onSnapshot(collection(db, "brackets"), (snapshot) => {
+                    allBrackets = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                    renderTournamentSelect();
+                    // Re-render if a tournament was already selected
+                    const selectedId = bracketSelect.value;
+                    if (selectedId) {
+                        const selectedBracket = allBrackets.find(b => b.id === selectedId);
+                        if (selectedBracket) renderBracket(selectedBracket);
+                    }
+                });
+            }
+        }
+
+        bracketSelect.addEventListener('change', (e) => {
+            const selectedBracket = allBrackets.find(b => b.id === e.target.value);
+            if (selectedBracket) {
+                renderBracket(selectedBracket);
+            } else {
+                bracketDisplay.innerHTML = `<p>Select a tournament to view the bracket.</p>`;
+            }
+        });
+
+        function renderTournamentSelect() {
+            if (allBrackets.length === 0) {
+                bracketSelect.style.display = 'none';
+                bracketDisplay.innerHTML = `<p>No brackets have been created yet.</p>`;
+            } else {
+                bracketSelect.style.display = 'block';
+                let options = '<option value="">Select a Tournament</option>';
+                allBrackets.forEach(b => {
+                    options += `<option value="${b.id}">${allTournaments[b.id] || b.id}</option>`;
+                });
+                bracketSelect.innerHTML = options;
+            }
+        }
+
+        function renderBracket(bracketData) {
+            if (!bracketData) {
+                bracketDisplay.innerHTML = `<p>Bracket data is unavailable.</p>`;
+                return;
+            }
+            
+            const tournamentTitle = allTournaments[bracketData.tournamentId] || "Tournament Brackets";
+            document.querySelector('main h1').textContent = tournamentTitle;
+
+            // Always render the primary bracket type first
+            if (bracketData.type === "battle-royale") {
+                renderBattleRoyaleBracket(bracketData);
+            } else { // Single Elimination
+                renderSingleEliminationBracket(bracketData);
+            }
+            
+            // --- NEW ---
+            // After rendering the main bracket, check if a finalsBracket exists and render it
+            if (bracketData.finalsBracket) {
+                // Add a title for the finals section
+                const finalsTitle = document.createElement('h2');
+                finalsTitle.textContent = "Finals Bracket";
+                finalsTitle.style.fontFamily = "var(--font-heading)";
+                finalsTitle.style.marginTop = "40px";
+                bracketDisplay.appendChild(finalsTitle);
+                
+                // Render the finals bracket using the existing function
+                // Note: We pass bracketData.finalsBracket which contains the match data
+                const finalsHtml = renderSingleEliminationBracket(bracketData.finalsBracket, true);
+                bracketDisplay.innerHTML += finalsHtml;
+            }
+        }
+        function renderBattleRoyaleBracket(bracketData) {
+            const { participants, rounds } = bracketData;
+            const completedRounds = (rounds && rounds.length > 0) ? rounds.length : 0;
+
+            if (!participants || participants.length === 0) {
+                 bracketDisplay.innerHTML = `<p>Battle Royale participants are unavailable.</p>`;
+                 return;
+            }
+            if (completedRounds === 0) {
+                bracketDisplay.innerHTML = `<p>The tournament is yet to begin. Scores will be updated soon!</p>`;
+                return;
+            }
+            
+            const leaderboardData = participants.map(p => {
+                let totalScore = 0;
+                const roundScores = [];
+                for(let i = 1; i <= completedRounds; i++){
+                    const round = rounds.find(r => r.roundNumber === i);
+                    const score = (round && round.scores && round.scores[p] !== undefined) ? round.scores[p] : 0;
+                    roundScores.push(score);
+                    totalScore += score;
+                }
+                return { name: p, scores: roundScores, total: totalScore };
+            }).sort((a,b) => b.total - a.total);
+
+            let html = `<div class="battle-royale-container"><table class="battle-royale-table"><thead><tr><th>Rank</th><th>Participant</th>`;
+            for(let i=1; i<=completedRounds; i++){ html += `<th>R${i}</th>`; }
+            html += `<th>Total</th></tr></thead><tbody>`;
+
+            leaderboardData.forEach((player, index) => {
+                html += `<tr class="leaderboard-row" style="--delay: ${index * 0.1}s;"><td>${index + 1}</td><td>${player.name}</td>`;
+                player.scores.forEach(score => { html += `<td>${score}</td>`; });
+                html += `<td><strong>${player.total}</strong></td></tr>`;
+            });
+            html += `</tbody></table></div>`;
+            bracketDisplay.innerHTML = html;
+        }
+
+         // Add a 'returnHtml' parameter. If true, it returns the HTML string instead of setting innerHTML.
+        function renderSingleEliminationBracket(bracketData, returnHtml = false) {
+    if (!bracketData.matches) {
+        const errorHtml = `<p>Bracket data is unavailable.</p>`;
+        if (returnHtml) return errorHtml;
+        bracketDisplay.innerHTML = errorHtml;
+        return;
+    }
+
+    const matchesByRound = bracketData.matches.reduce((acc, match) => {
+        const round = match.round || 1;
+        acc[round] = acc[round] || [];
+        acc[round].push(match);
+        return acc;
+    }, {});
+
+    const totalRounds = Object.keys(matchesByRound).length;
+    let bracketHtml = `<div class="bracket-container"><div class="bracket-grid">`;
+
+    for (let round = 1; round <= totalRounds; round++) {
+        if (!matchesByRound[round]) continue;
+        bracketHtml += `<div class="bracket-round">`;
+        
+        // --- Inside renderSingleEliminationBracket loop ---
+matchesByRound[round].forEach(match => {
+    const team1Winner = (match.winner === match.team1 && match.winner !== null) ? 'winner' : '';
+    const team2Winner = (match.winner === match.team2 && match.winner !== null) ? 'winner' : '';
+
+    // --- Dynamic Live Check ---
+    let scheduleHtml = "";
+    let liveBadge = "";
+    
+    if (match.matchDate && match.matchTime) {
+        const now = new Date();
+        const matchDateTime = new Date(`${match.matchDate}T${match.matchTime}`);
+        
+        // If match time is within the last 1 hour and hasn't finished (no winner yet)
+        const isCurrentlyLive = (now >= matchDateTime) && 
+                                (now - matchDateTime < 3600000) && 
+                                !match.winner;
+
+        if (isCurrentlyLive) {
+            liveBadge = `<span class="live-badge">● LIVE</span>`;
+        }
+
+        scheduleHtml = `
+            <div class="match-schedule">
+                <span><i class="far fa-calendar-alt"></i> ${match.matchDate}</span>
+                <span><i class="far fa-clock"></i> ${match.matchTime}</span>
+            </div>`;
+    }
+
+    bracketHtml += `
+        <div class="match-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h4 style="margin:0;">Match ${match.id}</h4>
+                ${liveBadge} </div>
+            
+            ${scheduleHtml}
+
+            <div class="team-entry">
+                <span class="team-name ${team1Winner}">${match.team1 || 'TBD'}</span>
+                <span class="score">${match.score1 || '0'}</span>
+            </div>
+            <div class="team-entry">
+                <span class="team-name ${team2Winner}">${match.team2 || 'TBD'}</span>
+                <span class="score">${match.score2 || '0'}</span>
+            </div>
+        </div>`;
+});
+
+    bracketHtml += `</div>`;
+    }
+    bracketHtml += `</div></div>`;
+    
+    if (returnHtml) {
+        return bracketHtml;
+    } else {
+        bracketDisplay.innerHTML = bracketHtml;
+    }
+}
+        // --- Initial Load ---
+        initializeBrackets();
+    </script>
+     <!-- banner ad -->
+     <div id="fixed-banner">
+  <script type="text/javascript">
+    atOptions = {
+      'key' : 'db71859f7c9a577a84024692db7e4a94',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+</script>
+<script>
+    window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        preloader.style.opacity = '0';
+        preloader.style.visibility = 'hidden';
+    });
+</script>
+<div class="fixed-bottom-ad">
+    
+    <script type="text/javascript">
+        atOptions = {
+            'key' : 'db71859f7c9a577a84024692db7e4a94',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+        };
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/db71859f7c9a577a84024692db7e4a94/invoke.js"></script>
+
+</div>
+</body>
+</html>
+

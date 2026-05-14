@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - Variant Esports</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root { 
+            --primary-color: #ff0057; --dark-bg: #0d0d0d; --card-bg: #1a1a1a; 
+            --light-text: #eee; --grey-text: #aaa; --border-color: #333; 
+            --font-heading: 'Russo One', sans-serif; --font-body: 'Poppins', sans-serif; 
+            --coin-color: #ffd700;
+            --rank-gold: #FFD700; --rank-silver: #C0C0C0; --rank-bronze: #CD7F32;
+        }
+        body { background-color: var(--dark-bg); color: var(--light-text); font-family: var(--font-body); margin: 0; }
+        .container { max-width: 900px; margin: 40px auto; padding: 20px; }
+        h1 { font-family: var(--font-heading); color: var(--primary-color); text-align: center; font-size: 3rem; margin-bottom: 30px; }
+        
+        .leaderboard-table { width: 100%; border-collapse: collapse; background-color: var(--card-bg); border-radius: 12px; overflow: hidden; }
+        .leaderboard-table th, .leaderboard-table td { padding: 15px 20px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        .leaderboard-table thead { background-color: #222; }
+        .leaderboard-table th { font-family: var(--font-heading); font-size: 1.1rem; color: var(--grey-text); }
+        .leaderboard-table tbody tr:last-child td { border-bottom: none; }
+        .leaderboard-table tbody tr:hover { background-color: #252525; }
+        
+        .rank { font-family: var(--font-heading); font-size: 1.5rem; text-align: center; width: 50px; }
+        .rank-1 { color: var(--rank-gold); }
+        .rank-2 { color: var(--rank-silver); }
+        .rank-3 { color: var(--rank-bronze); }
+        
+        .player-cell { display: flex; align-items: center; gap: 15px; }
+        .player-cell i { font-size: 1.8rem; color: var(--grey-text); }
+        .player-name a { color: var(--light-text); text-decoration: none; font-weight: bold; }
+        .player-name a:hover { color: var(--primary-color); }
+
+        .player-coins { font-family: var(--font-heading); color: var(--coin-color); text-align: right; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>Leaderboard</h1>
+        <table class="leaderboard-table">
+            <thead>
+                <tr>
+                    <th class="rank">Rank</th>
+                    <th>Player</th>
+                    <th class="player-coins">Coins</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+                <tr><td colspan="3" style="text-align: center; padding: 40px;">Loading...</td></tr>
+            </tbody>
+        </table>
+    </main>
+    <script type="module">
+        import { db } from "./firebase.js";
+// This is the only line you need to change. We are just adding 'where'.
+import { collection, query, orderBy, limit, getDocs, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        const leaderboardBody = document.getElementById('leaderboard-body');
+
+        async function loadLeaderboard() {
+            try {
+ const usersQuery = query(
+                collection(db, "users"), 
+                where("isAdmin", "!=", true), // This line excludes admins
+                orderBy("isAdmin", "asc"), // This orderBy is required by Firestore for the filter
+                orderBy("coins", "desc"), 
+                limit(100)
+            );
+                const querySnapshot = await getDocs(usersQuery);
+                
+                leaderboardBody.innerHTML = ""; 
+
+                if (querySnapshot.empty) {
+                    leaderboardBody.innerHTML = `<tr><td colspan="3" style="text-align: center;">No users found.</td></tr>`;
+                    return;
+                }
+
+                let rank = 1; // Use a manual counter for rank
+                querySnapshot.forEach((doc) => {
+                    const user = doc.data();
+                    const row = document.createElement('tr');
+                    
+                    row.classList.add(`rank-${rank}`);
+
+                    row.innerHTML = `
+                        <td class="rank">${rank}</td>
+                        <td class="player-cell">
+                            <i class="fas fa-user-circle"></i>
+                            <div class="player-name">
+                                <a href="profile.html?uid=${doc.id}">${user.name || 'Anonymous'}</a>
+                            </div>
+                        </td>
+                        <td class="player-coins">
+                           <i class="fas fa-coins"></i> ${user.coins || 0}
+                        </td>
+                    `;
+                    leaderboardBody.appendChild(row);
+                    rank++; // Increment rank for the next user
+                });
+
+            } catch (error) {
+                console.error("Error loading leaderboard:", error);
+            }
+        }
+        loadLeaderboard();
+    </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Communities - Variant Esports</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MVS8VR4ZH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9MVS8VR4ZH');
+</script>
+    <style>
+        :root {
+            --primary-color: #ff0057; --dark-bg: #0d0d0d; --card-bg: #1a1a1a;
+            --light-text: #eee; --grey-text: #aaa; --border-color: #333;
+            --font-heading: 'Russo One', sans-serif; --font-body: 'Poppins', sans-serif;
+        }
+        body { background-color: var(--dark-bg); color: var(--light-text); font-family: var(--font-body); margin: 0; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background-color: rgba(17, 17, 17, 0.85); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo img { height: 40px; cursor: pointer; }
+      .menu-btn {
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+            cursor: pointer;
+            }
+            .menu-btn:active, .menu-btn:focus {
+            background: #cc0450;
+            }
+                    .sidebar { position: fixed; top: 0; left: -100%; width: 250px; height: 100%; background: #111; padding-top: 60px; transition: left 0.3s ease-in-out; z-index: 1001; }
+        .sidebar a { padding: 15px 25px; color: #fff; text-decoration: none; border-bottom: 1px solid #333; display: block; }
+        .sidebar a:hover { background: var(--primary-color); }
+        .sidebar.active { left: 0; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; }
+        .main-container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        h1 { font-family: var(--font-heading); font-size: 2.5rem; text-align: center; margin-bottom: 30px; }
+        .community-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        .community-card { background-color: var(--card-bg); border-radius: 12px; overflow: hidden; text-decoration: none; color: var(--light-text); border: 1px solid var(--border-color); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .community-card:hover { transform: translateY(-5px); box-shadow: 0 0 20px rgba(255, 0, 87, 0.4); }
+        .community-card img { width: 100%; height: 160px; object-fit: cover; }
+        .community-info { padding: 20px; }
+        .community-title { font-family: var(--font-heading); font-size: 1.5rem; margin: 0; }
+        .community-game { color: var(--grey-text); margin-top: 5px; }
+        .member-count { font-weight: bold; margin-top: 15px; color: var(--primary-color); display: flex; align-items: center; gap: 8px; }
+             #fixed-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 1000;
+}
+
+</style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+            <div class="logo" onclick="window.location.href='index.html'">
+                <img src="images/variant-logo.png" alt="Variant Esports Logo" />
+            </div>
+        </div>
+    </header>
+
+    <div id="sidebar" class="sidebar">
+        <span class="close-btn" id="closeSidebar">&times;</span>
+        
+        <div id="sidebar-auth-links"></div> 
+        
+        <a href="index.html">Tournaments</a>
+        <a href="communities.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="wallet.html">Wallet</a>
+        <a href="games.html">Games</a>
+        <a href="brackets.html">Brackets</a>
+        <a href="buy-coins.html">Buy Coins</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="about.html">About</a>
+    </div>
+    <main class="main-container">
+        <h1 id="page-title">My Communities</h1>
+        <div id="community-list" class="community-grid">
+            <p>Loading communities...</p>
+        </div>
+    </main>
+    <script type="module">
+        import { auth, db } from "./firebase.js";
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { collection, query, where, getDocs, orderBy, getDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const communityListEl = document.getElementById('community-list');
+        const pageTitleEl = document.getElementById('page-title');
+        const sidebar = document.getElementById("sidebar");
+        const menuBtn = document.getElementById("menuBtn");
+        const closeSidebar = document.getElementById("closeSidebar");
+        const sidebarAuthLinks = document.getElementById('sidebar-auth-links');
+
+        menuBtn.addEventListener("click", () => sidebar.classList.add("active"));
+        closeSidebar.addEventListener("click", () => sidebar.classList.remove("active"));
+        
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                sidebarAuthLinks.innerHTML = `<a href="dashboard.html">Dashboard</a><a href="#" id="logoutLinkSidebar">Logout</a>`;
+                document.getElementById("logoutLinkSidebar").addEventListener("click", () => signOut(auth));
+                
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                const isAdmin = userDoc.exists() && userDoc.data().isAdmin;
+                
+                let q;
+                if (isAdmin) {
+                    pageTitleEl.textContent = "All Communities (Admin View)";
+                    q = query(collection(db, "communities"), orderBy("createdAt", "desc"));
+                } else {
+                    pageTitleEl.textContent = "My Communities";
+                    q = query(collection(db, "communities"), where("members", "array-contains", user.uid), orderBy("createdAt", "desc"));
+                }
+                
+                const querySnapshot = await getDocs(q);
+                
+                if (querySnapshot.empty) {
+                    communityListEl.innerHTML = "<p>You haven't joined any tournament communities yet. Register for a tournament to get started!</p>";
+                    return;
+                }
+
+                communityListEl.innerHTML = "";
+                querySnapshot.forEach((doc) => {
+                    const community = doc.data();
+                    const memberCount = community.members ? community.members.length : 0;
+                    const card = document.createElement('a');
+                    card.href = `community-details.html?id=${doc.id}`;
+                    card.className = 'community-card';
+                    card.innerHTML = `
+                        <img src="${community.poster || 'https://placehold.co/600x400/1a1a1a/eee?text=No+Poster'}" alt="${community.tournamentTitle}">
+                        <div class="community-info">
+                            <h2 class="community-title">${community.tournamentTitle}</h2>
+                            <p class="community-game">${community.game}</p>
+                            <p class="member-count"><i class="fas fa-users"></i> ${memberCount} Members</p>
+                        </div>
+                    `;
+                    communityListEl.appendChild(card);
+                });
+
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+        <!-- banner ad -->
+     <div id="fixed-banner">
+  <script type="text/javascript">
+    atOptions = {
+      'key' : 'db71859f7c9a577a84024692db7e4a94',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script type="text/javascript" src="//www.highperformanceformat.com/db71859f7c9a577a84024692db7e4a94/invoke.js"></script>
+</div>
+</body>
+</html>
+

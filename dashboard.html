@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Variant Esports</title>
+    
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MVS8VR4ZH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9MVS8VR4ZH');
+</script>
+
+    <meta name='admaven-placement' content=BqjaGrdnF>
+    <meta name="monetag" content="78ab5a50fa8707f7194a5f52189707a4">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927748770903920" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --primary-color: #ff0057; --primary-hover: #e6004c; --dark-bg: #0d0d0d;
+            --header-bg: rgba(17, 17, 17, 0.85); --card-bg: #1a1a1a; --light-text: #eee;
+            --grey-text: #aaa; --border-color: #333; --font-heading: 'Russo One', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+        body { background-color: var(--dark-bg); color: var(--light-text); font-family: var(--font-body); margin: 0; }
+        
+        /* --- Shared UI Components --- */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background-color: var(--header-bg); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo img { height: 40px; cursor: pointer; }
+              .menu-btn {
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+            cursor: pointer;
+            }
+            .menu-btn:active, .menu-btn:focus {
+            background: #cc0450;
+            }
+        .sidebar { position: fixed; top: 0; left: -100%; width: 250px; height: 100%; background: #111; padding-top: 60px; transition: left 0.3s ease-in-out; z-index: 1001; }
+        .sidebar a { padding: 15px 25px; color: #fff; text-decoration: none; border-bottom: 1px solid #333; display: block; }
+        .sidebar a:hover { background: var(--primary-color); }
+        .sidebar.active { left: 0; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; }
+        footer { text-align: center; padding: 30px; margin-top: 40px; border-top: 1px solid var(--border-color); color: var(--grey-text); }
+        footer nav a { margin: 0 10px; color: var(--grey-text); text-decoration: none; transition: color 0.3s ease; }
+        footer nav a:hover { color: var(--primary-color); }
+        .social-links { display: flex; justify-content: center; gap: 25px; margin-top: 10px; }
+        .social-icon { color: white; font-size: 24px; text-decoration: none; transition: color 0.3s ease, transform 0.3s ease; }
+        .social-icon:hover { transform: scale(1.2); color: var(--primary-color); }
+
+        /* --- Page Specific Styles --- */
+        .main-container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        h1, h2 { font-family: var(--font-heading); }
+        h1 { font-size: 2.5rem; text-align: center; margin-bottom: 30px; }
+        .card { background-color: var(--card-bg); padding: 25px; border-radius: 12px; margin-bottom: 30px; border: 1px solid var(--border-color); }
+        .card h2 { margin-top: 0; font-size: 1.8rem; color: var(--primary-color); display: flex; justify-content: space-between; align-items: center; }
+        
+        .profile-banner { width: 100%; height: 200px; background-color: #333; border-radius: 8px; overflow: hidden; margin-bottom: -60px; position: relative; }
+        .profile-banner img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .profile-header { display: flex; align-items: center; gap: 20px; position: relative; padding-left: 20px; }
+        .profile-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--dark-bg); flex-shrink: 0; }
+        .profile-info { display: flex; flex-direction: column; justify-content: center; min-width: 0; /* Helps flexbox shrink */ }
+        .profile-info #user-name { font-family: var(--font-heading); font-size: 1.8rem; color: var(--light-text); margin: 0; }
+        .profile-info p { margin: 2px 0; font-size: 0.9rem; color: var(--grey-text); }
+        .profile-info p span { word-break: break-all; } /* This prevents long emails from overflowing */
+        .profile-info strong { color: var(--light-text); font-weight: 600; }
+
+        .btn { padding: 10px 20px; font-size: 0.9rem; font-weight: 600; border: none; border-radius: 6px; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-block; }
+        .btn-primary { background-color: var(--primary-color); color: white; }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+        .btn-secondary { background-color: #444; color: white; }
+        .btn-secondary:hover { background-color: #555; }
+        
+        #edit-profile-form { display: none; margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 20px; }
+        label { display: block; margin: 15px 0 8px; font-weight: 600; color: var(--grey-text); }
+        textarea { width: 100%; padding: 12px; background-color: #222; border: 1px solid var(--border-color); border-radius: 8px; color: var(--light-text); font-size: 1rem; box-sizing: border-box; font-family: var(--font-body); }
+        .image-selector-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; margin-bottom: 15px; background-color: #333; padding: 10px; border-radius: 8px; }
+        .selectable-img { width: 100%; height: 80px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 3px solid transparent; transition: border-color 0.2s; }
+        .selectable-img:hover { border-color: #555; }
+        .selectable-img.selected { border-color: var(--primary-color); }
+        
+        .tournament-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border-color); cursor: pointer; transition: background-color 0.2s; }
+        .tournament-item:hover { background-color: rgba(255,255,255,0.05); }
+        .tournament-item:last-child { border-bottom: none; }
+        .status-tag { padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; color: white; }
+        .status-upcoming { background-color: #3a86ff; }
+        .status-ongoing { background-color: #06d6a0; }
+        .status-completed { background-color: #8d99ae; }
+
+        @media (max-width: 768px) {
+            .profile-banner { margin-bottom: -50px; }
+            .profile-photo { width: 100px; height: 100px; }
+            .profile-info #user-name { font-size: 1.4rem; }
+            .profile-info p { font-size: 0.8rem; }
+        }
+         #fixed-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 1000;
+} 
+
+/* --- Preloader: Controller Assemble Animation --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader-container {
+    position: relative;
+    width: 150px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-controller {
+    font-size: 80px;
+    color: var(--light-text);
+    animation: pulse-controller 2s infinite ease-in-out 1.2s; /* Pulse starts after dots arrive */
+}
+
+.loader-dot {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0;
+    animation: move-to-controller 1.2s infinite ease-in-out;
+}
+
+.loader-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.loader-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes move-to-controller {
+    0% {
+        transform: translateX(-80px) scale(0.5);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    75% {
+        transform: translateX(0px) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0px) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse-controller {
+    0%, 100% {
+        transform: scale(1);
+        color: var(--light-text);
+    }
+    50% {
+        transform: scale(1.1);
+        color: var(--primary-color);
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+            <div class="logo" onclick="window.location.href='index.html'">
+                <img src="images/variant-logo.png" alt="Variant Esports Logo" />
+            </div>
+        </div>
+    </header>
+
+    <div id="sidebar" class="sidebar">
+        <span class="close-btn" id="closeSidebar">&times;</span>
+        
+        <div id="sidebar-auth-links"></div> 
+        
+        <a href="index.html">Tournaments</a>
+        <a href="communities.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="wallet.html">Wallet</a>
+        <a href="games.html">Games</a>
+        <a href="brackets.html">Brackets</a>
+        <a href="buy-coins.html">Buy Coins</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="about.html">About</a>
+    </div>
+
+    <main class="main-container">
+        <h1>My Dashboard</h1>
+
+        <div class="card">
+            <h2>Profile Info <button id="edit-profile-btn" class="btn btn-primary">Edit Profile</button></h2>
+            
+            <div class="profile-banner">
+                <img id="user-banner" src="" alt="Profile Banner">
+            </div>
+            <div class="profile-header">
+                <img id="user-photo" src="" alt="Profile Photo" class="profile-photo">
+                <div class="profile-info">
+                    <h3 id="user-name">Loading...</h3>
+                    <p><strong>Email:</strong> <span id="user-email">Loading...</span></p>
+                    <p><strong>Phone:</strong> <span id="user-phone">Loading...</span></p>
+                </div>
+            </div>
+            <p style="margin-top: 20px;"><strong>Bio:</strong> <span id="user-bio">No bio set.</span></p>
+
+            <div id="edit-profile-form">
+                <label>Choose a Profile Photo:</label>
+                <div id="avatar-selector" class="image-selector-grid"></div>
+
+                <label>Choose a Banner:</label>
+                <div id="banner-selector" class="image-selector-grid"></div>
+                
+                <label for="bioInput">Bio:</label>
+                <textarea id="bioInput" rows="3" placeholder="Tell us about yourself..."></textarea>
+                
+                <div style="margin-top: 20px;">
+                    <button id="save-profile-btn" class="btn btn-primary">Save Changes</button>
+                    <button id="cancel-edit-btn" class="btn btn-secondary" style="margin-left: 10px;">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Registered Tournaments</h2>
+            <div id="registered-list"><p>Loading your tournaments...</p></div>
+        </div>
+
+        <div class="card">
+            <h2>Past Tournaments</h2>
+            <div id="past-list"><p>No past tournaments found.</p></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Variant Esports. All rights reserved.</p>
+        <nav>
+            <a href="index.html">Tournaments</a> | <a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a> | <a href="about.html">About</a>
+        </nav>
+        <div class="social-links">
+            <a href="https://instagram.com/variantesports_" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/channel/UCnrAq3XMhiF4SXt8FgaserA" target="_blank" class="social-icon"><i class="fab fa-youtube"></i></a>
+            <a href="https://twitter.com/variantesportz" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="https://discord.gg/PhbZc5MhSJ" target="_blank" class="social-icon"><i class="fab fa-discord"></i></a>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { auth, db } from "./firebase.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { doc, getDoc, collection, getDocs, query, where, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const userNameEl = document.getElementById("user-name");
+        const userEmailEl = document.getElementById("user-email");
+        const userPhoneEl = document.getElementById("user-phone");
+        const regListEl = document.getElementById("registered-list");
+        const pastListEl = document.getElementById("past-list");
+        const userPhotoEl = document.getElementById("user-photo");
+        const userBannerEl = document.getElementById("user-banner");
+        const userBioEl = document.getElementById("user-bio");
+        
+        const editBtn = document.getElementById("edit-profile-btn");
+        const editForm = document.getElementById("edit-profile-form");
+        const saveBtn = document.getElementById("save-profile-btn");
+        const cancelBtn = document.getElementById("cancel-edit-btn");
+        const bioInput = document.getElementById("bioInput");
+        const avatarSelector = document.getElementById("avatar-selector");
+        const bannerSelector = document.getElementById("banner-selector");
+
+        const sidebar = document.getElementById("sidebar");
+        const menuBtn = document.getElementById("menuBtn");
+        const closeSidebar = document.getElementById("closeSidebar");
+
+        menuBtn.addEventListener("click", () => sidebar.classList.add("active"));
+        closeSidebar.addEventListener("click", () => sidebar.classList.remove("active"));
+        document.querySelectorAll("#sidebar a").forEach(link => {
+            link.addEventListener("click", () => sidebar.classList.remove("active"));
+        });
+
+        const predefinedAvatars = [
+            'https://t4.ftcdn.net/jpg/14/22/36/61/240_F_1422366143_d1td5EblMdUy2eH97O8YfTpxHDvkyRxa.jpg',
+            'https://t3.ftcdn.net/jpg/14/22/36/68/240_F_1422366808_qyTyvCr1lMyxEGFvsXUjm5QE8QrqSO6a.jpg',
+            'https://t3.ftcdn.net/jpg/05/88/10/14/240_F_588101444_WFWK4AM4rVWtTsJ5crBZocL6rGAyZxrT.jpg',
+            'https://t3.ftcdn.net/jpg/05/60/52/60/240_F_560526093_qq1F9pRypUGLmLa9arXWBA5M3Ozbmb2d.jpg',
+            'https://t4.ftcdn.net/jpg/13/18/19/11/240_F_1318191165_diOqSRS7ASCcFBHuDblouuqzZVDw2pwF.jpg'
+        ];
+        const predefinedBanners = [
+            'https://t4.ftcdn.net/jpg/03/70/34/37/240_F_370343704_F7vjbFeIDKalJGA23orWUEDsJlPVvQw1.jpg',
+            'https://t3.ftcdn.net/jpg/04/49/63/46/240_F_449634614_qaU1jmSVwZ16UfZP0nWdu2nObvyNB9iT.jpg',
+            'https://t4.ftcdn.net/jpg/07/35/61/55/240_F_735615521_YoLusgFLBbA9r5MoMaqcRFePMIbuak4E.jpg',
+            'https://t4.ftcdn.net/jpg/04/90/14/91/240_F_490149130_0ROxJGK5B6CKbcQJPbh7kwh8yEcwnsTJ.jpg',
+            'https://t3.ftcdn.net/jpg/07/58/91/04/240_F_758910428_l1tJZnGHzCjGZc01tAGIOOwjzBSP26Og.jpg' 
+        ];
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+          
+            const uRef = doc(db, "users", user.uid);
+            const uSnap = await getDoc(uRef);
+
+            if (!uSnap.exists()) {
+                document.body.innerHTML = "<p style='color:orange'>⚠ Your user profile data was not found. Please contact support.</p>";
+                return;
+            }
+
+            if (uSnap.data().isAdmin === true) {
+                window.location.href = "admin-dashboard.html";
+                return;
+            }
+          
+            const userData = uSnap.data();
+            userNameEl.textContent = userData?.name || user.displayName || "Unknown";
+            userEmailEl.textContent = userData?.email || user.email;
+            userPhoneEl.textContent = userData?.phone || "N/A";
+            userPhotoEl.src = userData?.photoURL || predefinedAvatars[2];
+            userBannerEl.src = userData?.bannerURL || predefinedBanners[2];
+            userBioEl.textContent = userData?.bio || "No bio added yet.";
+          
+            try {
+                const teamRegQuery = query(collection(db, "team_registrations"), where("leaderId", "==", user.uid));
+                const memberRegQuery = query(collection(db, "team_registrations"), where("members", "array-contains", user.uid));
+                const soloRegQuery = query(collection(db, "solo_registrations"), where("userId", "==", user.uid));
+
+                const [teamRegs, memberRegs, soloRegs] = await Promise.all([
+                    getDocs(teamRegQuery), getDocs(memberRegQuery), getDocs(soloRegQuery)
+                ]);
+
+                const allRegTournamentIds = new Set();
+                [...teamRegs.docs, ...memberRegs.docs, ...soloRegs.docs].forEach(reg => {
+                    const data = reg.data();
+                    if(data.tournamentId) {
+                        allRegTournamentIds.add(data.tournamentId);
+                    }
+                });
+                
+                regListEl.innerHTML = "";
+                pastListEl.innerHTML = "";
+                let foundRegistered = false;
+                let foundPast = false;
+
+                if (allRegTournamentIds.size > 0) {
+                    for (const tId of allRegTournamentIds) {
+                        const tSnap = await getDoc(doc(db, "tournaments", tId));
+                        if (tSnap.exists()) {
+                            const tData = tSnap.data();
+                            const tournamentHTML = `
+                                <div class="tournament-item" onclick="window.location.href='tournament.html?id=${tId}'">
+                                    <div>
+                                        <strong>${tData.title}</strong> (${tData.game})
+                                    </div>
+                                    <span class="status-tag status-${(tData.status || 'upcoming').toLowerCase()}">${tData.status || 'Upcoming'}</span>
+                                </div>`;
+                            if (tData.status === 'completed') {
+                                pastListEl.innerHTML += tournamentHTML;
+                                foundPast = true;
+                            } else {
+                                regListEl.innerHTML += tournamentHTML;
+                                foundRegistered = true;
+                            }
+                        }
+                    }
+                }
+                
+                if (!foundRegistered) regListEl.innerHTML = "<p>You haven't registered for any upcoming tournaments.</p>";
+                if (!foundPast) pastListEl.innerHTML = "<p>No past tournaments found.</p>";
+            } catch (error) {
+                console.error("Error fetching tournament registrations:", error);
+                regListEl.innerHTML = "<p style='color: #ff4d4d; font-weight: bold;'>Could not load tournaments. A required Firestore index is likely missing. Please check the browser console for an error message.</p>";
+            }
+
+            let selectedAvatarUrl = userData.photoURL || predefinedAvatars[2];
+            let selectedBannerUrl = userData.bannerURL || predefinedBanners[2];
+
+            function populateSelector(container, urls, currentSelection, onSelect) {
+                container.innerHTML = '';
+                urls.forEach(url => {
+                    const img = document.createElement('img');
+                    img.src = url;
+                    img.classList.add('selectable-img');
+                    if (url === currentSelection) img.classList.add('selected');
+                    img.onclick = () => {
+                        container.querySelectorAll('.selectable-img').forEach(el => el.classList.remove('selected'));
+                        img.classList.add('selected');
+                        onSelect(url);
+                    };
+                    container.appendChild(img);
+                });
+            }
+
+            editBtn.addEventListener("click", () => {
+                if (editForm.style.display === "none" || editForm.style.display === "") {
+                    populateSelector(avatarSelector, predefinedAvatars, selectedAvatarUrl, (url) => selectedAvatarUrl = url);
+                    populateSelector(bannerSelector, predefinedBanners, selectedBannerUrl, (url) => selectedBannerUrl = url);
+                    editForm.style.display = "block";
+                    bioInput.value = userData?.bio || "";
+                    editBtn.textContent = "Close Edit";
+                } else {
+                    editForm.style.display = "none";
+                    editBtn.textContent = "Edit Profile";
+                }
+            });
+
+            cancelBtn.addEventListener("click", () => {
+                editForm.style.display = "none";
+                editBtn.textContent = "Edit Profile";
+            });
+
+            saveBtn.addEventListener("click", async () => {
+                saveBtn.disabled = true;
+                saveBtn.textContent = "Saving...";
+                try {
+                    const bio = bioInput.value.trim();
+                    await updateDoc(uRef, {
+                        photoURL: selectedAvatarUrl,
+                        bannerURL: selectedBannerUrl,
+                        bio
+                    });
+
+                    userPhotoEl.src = selectedAvatarUrl;
+                    userBannerEl.src = selectedBannerUrl;
+                    userBioEl.textContent = bio || "No bio added yet.";
+                    
+                    userData.photoURL = selectedAvatarUrl;
+                    userData.bannerURL = selectedBannerUrl;
+                    userData.bio = bio;
+
+                    alert("Profile updated successfully!");
+                    editForm.style.display = "none";
+                    editBtn.textContent = "Edit Profile";
+                } catch (error) {
+                    console.error("Error updating profile: ", error);
+                    alert("Failed to update profile: " + error.message);
+                } finally {
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = "Save Changes";
+                }
+            });
+        });
+    </script>
+    <script>
+    window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        preloader.style.opacity = '0';
+        preloader.style.visibility = 'hidden';
+    });
+</script>
+<!-- banner ad -->
+     <div id="fixed-banner">
+  <script type="text/javascript">
+    atOptions = {
+      'key' : 'db71859f7c9a577a84024692db7e4a94',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+</script>
+</div>
+</body>
+</html>

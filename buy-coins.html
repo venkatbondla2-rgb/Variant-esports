@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Coins - Variant Esports</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9MVS8VR4ZH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9MVS8VR4ZH');
+</script>
+    <meta name='admaven-placement' content=BqjaGrdnF>
+    <meta name="monetag" content="78ab5a50fa8707f7194a5f52189707a4">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927748770903920" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --primary-color: #ff0057; --primary-hover: #e6004c; --dark-bg: #0d0d0d;
+            --header-bg: rgba(17, 17, 17, 0.85); --card-bg: #1a1a1a; --light-text: #eee;
+            --grey-text: #aaa; --border-color: #333; --font-heading: 'Russo One', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+        body { background-color: var(--dark-bg); color: var(--light-text); font-family: var(--font-body); margin: 0; line-height: 1.7; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background-color: var(--header-bg); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .logo img { height: 40px; cursor: pointer; }
+      .menu-btn {
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+            cursor: pointer;
+            }
+            .menu-btn:active, .menu-btn:focus {
+            background: #cc0450;
+            }
+                    .sidebar { position: fixed; top: 0; left: -100%; width: 250px; height: 100%; background: #111; padding-top: 60px; transition: left 0.3s ease-in-out; z-index: 1001; display: flex; flex-direction: column; }
+        .sidebar a { padding: 15px 25px; color: #fff; text-decoration: none; border-bottom: 1px solid #333; transition: background 0.2s; }
+        .sidebar a:hover { background: var(--primary-color); }
+        .sidebar.active { left: 0; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; }
+        footer { text-align: center; padding: 30px; margin-top: 40px; border-top: 1px solid var(--border-color); color: var(--grey-text); }
+        .main-container { max-width: 1000px; margin: 40px auto; padding: 20px; text-align: center; }
+        .main-container h1 { font-family: var(--font-heading); font-size: 3rem; color: var(--primary-color); margin-bottom: 20px; }
+        .balance-display { background: var(--card-bg); padding: 20px 30px; border-radius: 12px; margin-bottom: 40px; display: inline-block; border: 1px solid var(--border-color); }
+        .balance-display h2 { margin: 0; font-size: 1.2rem; color: var(--grey-text); font-weight: 400; }
+        .balance-display p { margin: 5px 0 0 0; font-family: var(--font-heading); font-size: 2.5rem; color: var(--light-text); }
+        .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
+        .package-card { background: var(--card-bg); padding: 30px; border-radius: 16px; border: 1px solid var(--border-color); transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; justify-content: space-between;}
+        .package-card:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+        .package-card .coins { font-family: var(--font-heading); font-size: 2rem; color: var(--primary-color); margin: 0 0 10px 0; }
+        .package-card .price { font-size: 1.5rem; font-weight: 600; margin: 0 0 25px 0; }
+        .buy-btn { background: var(--primary-color); color: white; padding: 12px 30px; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 600; transition: background 0.2s; }
+        .buy-btn:hover { background: var(--primary-hover); }
+        .login-prompt { color: var(--grey-text); font-size: 1.2rem; }
+        .login-prompt a { color: var(--primary-color); font-weight: bold; text-decoration: none; }
+        
+        /* Modal Styles */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 2000; }
+        .modal-content { background: var(--card-bg); padding: 30px; border-radius: 12px; width: 90%; max-width: 400px; text-align: left; }
+        .modal-content h2 { font-family: var(--font-heading); color: var(--primary-color); margin-top: 0; }
+        .modal-content #qr-code-img { max-width: 100%; border-radius: 8px; margin: 15px 0; }
+        .modal-content input { width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 6px; border: 1px solid var(--border-color); background: #222; color: var(--light-text); }
+        .modal-close { float: right; font-size: 24px; cursor: pointer; }
+
+        /* History Styles */
+        .history-table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+        .history-table th, .history-table td { padding: 12px; border: 1px solid var(--border-color); }
+        .history-table th { background: #222; }
+        .status-pending { color: #ffc107; }
+        .status-approved { color: #28a745; }
+        .status-rejected { color: #dc3545; }
+
+        /* --- Preloader: Controller Assemble Animation --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader-container {
+    position: relative;
+    width: 150px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-controller {
+    font-size: 80px;
+    color: var(--light-text);
+    animation: pulse-controller 2s infinite ease-in-out 1.2s; /* Pulse starts after dots arrive */
+}
+
+.loader-dot {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0;
+    animation: move-to-controller 1.2s infinite ease-in-out;
+}
+
+.loader-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.loader-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes move-to-controller {
+    0% {
+        transform: translateX(-80px) scale(0.5);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    75% {
+        transform: translateX(0px) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0px) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse-controller {
+    0%, 100% {
+        transform: scale(1);
+        color: var(--light-text);
+    }
+    50% {
+        transform: scale(1.1);
+        color: var(--primary-color);
+    }
+}
+.modal-overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.7); display: none; 
+            justify-content: center; align-items: center; z-index: 2000;
+        }
+        .modal-content { 
+            background: var(--card-bg); padding: 30px; border-radius: 12px; 
+            width: 90%; max-width: 400px; text-align: left;
+            /* --- FIX for Scrolling --- */
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        /* New UPI display style for the modal */
+        .modal-upi-display {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #111; padding: 10px 15px; border-radius: 8px;
+            margin: 15px 0;
+        }
+        .modal-upi-display span { font-weight: bold; color: var(--primary-color); }
+        .modal-upi-display button { width: auto; padding: 8px 12px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+            <div class="logo" onclick="window.location.href='index.html'">
+                <img src="images/variant-logo.png" alt="Variant Esports Logo" />
+            </div>
+        </div>
+    </header>
+
+    <div id="sidebar" class="sidebar">
+        <span class="close-btn" id="closeSidebar">&times;</span>
+        
+        <div id="sidebar-auth-links"></div> 
+        
+        <a href="index.html">Tournaments</a>
+        <a href="communities.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="wallet.html">Wallet</a>
+        <a href="games.html">Games</a>
+        <a href="brackets.html">Brackets</a>
+        <a href="buy-coins.html">Buy Coins</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="about.html">About</a>
+    </div>
+
+    <main>
+        <div class="main-container">
+            <h1>Buy Coins</h1>
+            <div id="user-wallet" style="display: none;">
+                <div class="balance-display">
+                    <h2>Your Current Balance</h2>
+                    <p id="coin-balance">0</p>
+                </div>
+            </div>
+            
+            
+            <div id="main-content"></div>
+            
+            <div id="payment-history" style="display:none; margin-top: 50px;">
+                <h2>My Payment History</h2>
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Coins</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-list"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    
+    <div id="payment-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" id="modal-close-btn">&times;</span>
+            <h2 id="modal-title"></h2>
+            <p>Scan the QR code or copy the UPI ID to pay, then enter the transaction details.</p>
+            <img id="qr-code-img" src="" alt="Scan to Pay">
+            
+            <div class="modal-upi-display">
+                <span id="modal-upi-id">upi@example</span>
+                <button id="copy-upi-btn" class="buy-btn">Copy</button>
+            </div>
+            
+            <label for="utr-input">UTR / Transaction ID</label>
+            <input type="text" id="utr-input" placeholder="Enter 12-digit UTR number" required>
+            
+            <button id="submit-payment-btn" class="buy-btn" style="width: 100%; margin-top: 10px;">Submit for Review</button>
+        </div>
+    </div>
+
+    <script type="module" src="firebase.js"></script>
+    <script type="module">
+        import { auth, db } from "./firebase.js";
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { doc, onSnapshot, getDoc, addDoc, collection, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const sidebar = document.getElementById("sidebar");
+        const menuBtn = document.getElementById("menuBtn");
+        const closeSidebar = document.getElementById("closeSidebar");
+        const mainContentEl = document.getElementById('main-content');
+        const coinBalanceEl = document.getElementById('coin-balance');
+        const userWalletDiv = document.getElementById('user-wallet');
+        
+        const modal = document.getElementById('payment-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const qrCodeImg = document.getElementById('qr-code-img');
+        const utrInput = document.getElementById('utr-input');
+        // transactionLinkInput REMOVED
+        const submitPaymentBtn = document.getElementById('submit-payment-btn');
+        const closeBtn = document.getElementById('modal-close-btn');
+        const paymentHistoryDiv = document.getElementById('payment-history');
+        const historyListEl = document.getElementById('history-list');
+
+        // NEW Elements for UPI Copy
+        const copyUpiBtn = document.getElementById('copy-upi-btn');
+        const upiIdText = document.getElementById('modal-upi-id');
+
+        let currentUser = null;
+        let paymentSettings = {}; // Renamed from qrCodes
+
+        menuBtn.addEventListener("click", () => sidebar.classList.add("active"));
+        closeSidebar.addEventListener("click", () => sidebar.classList.remove("active"));
+        
+        // NEW Copy Button Logic
+        copyUpiBtn.addEventListener('click', () => {
+            if (!upiIdText.textContent || upiIdText.textContent === 'UPI not set') return;
+            navigator.clipboard.writeText(upiIdText.textContent).then(() => {
+                copyUpiBtn.textContent = 'Copied!';
+                setTimeout(() => { copyUpiBtn.textContent = 'Copy'; }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy UPI ID.');
+            });
+        });
+
+        onAuthStateChanged(auth, async (user) => {
+            const sidebarAuthLinks = document.getElementById('sidebar-auth-links');
+            if (user) {
+                currentUser = user;
+                sidebarAuthLinks.innerHTML = `<a href="dashboard.html">Dashboard</a><a href="#" id="logoutLinkSidebar">Logout</a>`;
+                document.getElementById("logoutLinkSidebar").addEventListener("click", (e) => { e.preventDefault(); signOut(auth); });
+
+                onSnapshot(doc(db, "users", user.uid), (docSnap) => {
+                    if (docSnap.exists()) coinBalanceEl.textContent = docSnap.data().coins || 0;
+                    userWalletDiv.style.display = 'block';
+                });
+
+                await loadPaymentSettings(); // Renamed
+                renderPackages();
+                loadPaymentHistory(user.uid);
+                paymentHistoryDiv.style.display = 'block';
+
+            } else {
+                currentUser = null;
+                sidebarAuthLinks.innerHTML = `<a href="signup.html">Sign Up</a><a href="login.html">Login</a>`;
+                userWalletDiv.style.display = 'none';
+                paymentHistoryDiv.style.display = 'none';
+                renderLoginPrompt();
+            }
+        });
+
+        // Renamed from loadQrCodes
+        async function loadPaymentSettings() {
+            const docRef = doc(db, "app_settings", "payment_qrcodes");
+            const docSnap = await getDoc(docRef);
+            if (docSnap.exists()) {
+                paymentSettings = docSnap.data(); // Renamed
+            } else {
+                console.log("Payment settings not found!"); // Updated log
+            }
+        }
+
+        function renderPackages() {
+            const packages = [
+                { coins: 100, price: 25 },
+                { coins: 500, price: 120 },
+                { coins: 1000, price: 240 },
+                { coins: 2000, price: 450 }
+            ];
+
+            let html = '<div class="packages-grid">';
+            packages.forEach(p => {
+                html += `
+                    <div class="package-card">
+                        <div>
+                           <h3 class="coins">${p.coins} Coins</h3>
+                           <p class="price">₹${p.price}</p>
+                        </div>
+                        <button class="buy-btn" data-coins="${p.coins}" data-price="${p.price}">Buy Now</button>
+                    </div>`;
+            });
+            html += '</div>';
+            mainContentEl.innerHTML = html;
+
+            document.querySelectorAll('.buy-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const price = e.target.dataset.price;
+                    const coins = e.target.dataset.coins;
+                    openPaymentModal(price, coins);
+                });
+            });
+        }
+
+        function openPaymentModal(price, coins) {
+            modalTitle.textContent = `Pay ₹${price} for ${coins} Coins`;
+            // Updated to use new paymentSettings keys
+            qrCodeImg.src = paymentSettings['qr_' + price] || 'https://placehold.co/300x300/1a1a1a/fff?text=QR+Not+Set';
+            upiIdText.textContent = paymentSettings['upi_' + price] || 'UPI not set';
+            copyUpiBtn.textContent = 'Copy'; // Reset button text
+            utrInput.value = '';
+            // transactionLinkInput.value = ''; // REMOVED
+            modal.style.display = 'flex';
+            submitPaymentBtn.dataset.price = price;
+            submitPaymentBtn.dataset.coins = coins;
+        }
+        
+        closeBtn.onclick = () => modal.style.display = 'none';
+        window.onclick = (event) => {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        submitPaymentBtn.addEventListener('click', async () => {
+            const price = submitPaymentBtn.dataset.price;
+            const coins = submitPaymentBtn.dataset.coins;
+            const utr = utrInput.value.trim();
+            // const transactionLink = transactionLinkInput.value.trim(); // REMOVED
+
+            // Updated validation
+            if (!utr) {
+                alert("Please provide the UTR/Transaction ID.");
+                return;
+            }
+            if (utr.length !== 12 || !/^\d+$/.test(utr)) {
+                alert("Please enter a valid 12-digit UTR number.");
+                return;
+            }
+
+            submitPaymentBtn.disabled = true;
+            submitPaymentBtn.textContent = "Submitting...";
+
+            try {
+                const userDoc = await getDoc(doc(db, "users", currentUser.uid));
+
+                // Updated document to add (transactionLink removed)
+                await addDoc(collection(db, "payment_tickets"), {
+                    userId: currentUser.uid,
+                    userName: userDoc.exists() ? userDoc.data().name : 'Unknown',
+                    amount: Number(price),
+                    coins: Number(coins),
+                    utr: utr,
+                    // transactionLink: transactionLink, // REMOVED
+                    status: 'pending',
+                    timestamp: new Date()
+                });
+                
+                alert("Payment submitted for review!");
+                modal.style.display = 'none';
+
+            } catch (error) {
+                console.error("Error submitting payment:", error);
+                alert("There was an error submitting your payment. Please try again.");
+            } finally {
+                submitPaymentBtn.disabled = false;
+                submitPaymentBtn.textContent = "Submit for Review";
+            }
+        });
+
+        function loadPaymentHistory(userId) {
+            const q = query(collection(db, "payment_tickets"), where("userId", "==", userId), orderBy("timestamp", "desc"));
+            onSnapshot(q, (snapshot) => {
+                if (snapshot.empty) {
+                    historyListEl.innerHTML = `<tr><td colspan="4">No payment history found.</td></tr>`;
+                    return;
+                }
+                historyListEl.innerHTML = "";
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    const date = data.timestamp.toDate().toLocaleDateString();
+                    const statusClass = `status-${data.status}`;
+                    historyListEl.innerHTML += `
+                        <tr>
+                            <td>${date}</td>
+                            <td>${data.coins}</td>
+                            <td>₹${data.amount}</td>
+                            <td class="${statusClass}">${data.status.charAt(0).toUpperCase() + data.status.slice(1)}</td>
+                        </tr>
+                    `;
+                });
+            });
+        }
+
+        function renderLoginPrompt() {
+            mainContentEl.innerHTML = `<p class="login-prompt">Please <a href="login.html">Login</a> or <a href="signup.html">Sign Up</a> to buy coins.</p>`;
+        }
+    </script>
+    <script>
+    window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        preloader.style.opacity = '0';
+        preloader.style.visibility = 'hidden';
+    });
+</script>
+</body>
+</html>

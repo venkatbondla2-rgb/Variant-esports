@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Arena - Variant IPL Auction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #ff0057;
+            --accent: #00ff87;
+            --dark-bg: #050505;
+            --card-bg: #121212;
+            --font-heading: 'Russo One', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #fff;
+            font-family: var(--font-body);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Arena Layout --- */
+        .arena-container {
+            display: grid;
+            grid-template-columns: 280px 1fr 280px;
+            gap: 20px;
+            padding: 20px;
+            flex: 1;
+        }
+
+        /* --- Sidebar panels --- */
+        .sidebar {
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid #333;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h3 {
+            font-family: var(--font-heading);
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        /* --- Main Stage (Center) --- */
+        .main-stage {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 40px rgba(255, 0, 87, 0.15);
+        }
+
+        /* --- Timer Styling --- */
+        .timer-container {
+            width: 130px;
+            height: 130px;
+            border: 8px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .timer-warning { border-color: #ffcc00; box-shadow: 0 0 20px #ffcc00; color: #ffcc00; }
+        .timer-critical { border-color: #ff4d4d; box-shadow: 0 0 20px #ff4d4d; color: #ff4d4d; animation: shake 0.2s infinite; }
+
+        @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(2px); } 50% { transform: translateX(-2px); } 75% { transform: translateX(2px); } 100% { transform: translateX(0); } }
+
+        /* --- Player Info --- */
+        #playerSet { color: var(--primary); letter-spacing: 4px; font-weight: bold; font-size: 0.8rem; margin-bottom: 5px; }
+        #dispName { font-size: 3.5rem; font-family: var(--font-heading); margin: 0; text-transform: uppercase; line-height: 1; }
+        #dispRole { color: #aaa; letter-spacing: 2px; margin-top: 5px; }
+        #dispBid { font-size: 4rem; color: var(--accent); font-weight: 800; margin: 25px 0; }
+
+        /* --- Bidding Controls --- */
+        .control-bar {
+            background: #000;
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        .bid-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 18px 80px;
+            font-size: 2rem;
+            border-radius: 50px;
+            font-family: var(--font-heading);
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 10px 20px rgba(255, 0, 87, 0.4);
+        }
+
+        .bid-btn:active { transform: scale(0.95); }
+        .bid-btn:disabled { background: #333; box-shadow: none; opacity: 0.5; cursor: not-allowed; }
+
+        /* --- List items --- */
+        .item-row { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #222; font-size: 0.85rem; }
+        .item-val { color: var(--accent); font-weight: bold; }
+        .sold-tag { background: var(--accent); color: #000; padding: 2px 6px; border-radius: 4px; font-weight: 900; }
+
+    </style>
+</head>
+<body>
+<div class="arena-container">
+    <div class="sidebar">
+        <h3 id="roomInfoDisplay">ROOM: -</h3>
+        <p style="text-align:center; font-size:0.7rem; color:#aaa; margin-top:-10px;">FRANCHISE PURSE</p>
+        <div id="purseList">
+            </div>
+    </div>
+
+    <div class="main-stage">
+        <div id="playerSet">SET 1: MARQUEE</div>
+        <div class="timer-container" id="timerDisplay">15</div>
+        <h1 id="dispName">WAITING...</h1>
+        <p id="dispRole">INITIALIZING ARENA</p>
+        <div id="dispBid">₹ 0.00 Cr</div>
+        <p style="color:#777">Current Highest Bidder: <span id="dispBidder" style="color:#fff; font-weight:bold;">NONE</span></p>
+    </div>
+
+    <div class="sidebar">
+        <h3>SOLD HISTORY</h3>
+        <div id="soldList">
+            </div>
+    </div>
+</div>
+
+<script type="module">
+    import { auth, db } from "./firebase.js";
+    import { 
+        doc, onSnapshot, runTransaction, updateDoc, collection, 
+        query, where, orderBy, limit, getDocs, getDoc, addDoc, serverTimestamp 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const params = new URLSearchParams(window.location.search);
+    const roomId = params.get('id');
+    const myTeam = params.get('team');
+    
+    if(!roomId || !myTeam) window.location.href = "auction-lobby.html";
+    document.getElementById('myTeamName').innerText = myTeam;
+    document.getElementById('roomInfoDisplay').innerText = `ROOM: ${roomId}`;
+
+    const roomRef = doc(db, "auction_rooms", roomId);
+    let localTimer = null;
+    let isTransitioning = false;
+    let lastPlayerId = null;
+
+    // 1. MAIN ROOM LISTENER
+    onSnapshot(roomRef, async (snap) => {
+        const data = snap.data();
+        if(!data) return;
+
+        // Sync Budgets/Purse for all teams
+        if (data.budgets) updatePurseUI(data.budgets);
+
+        // Sync Bidding Info
+        document.getElementById('dispBid').innerText = `₹ ${data.currentBid.toFixed(2)} Cr`;
+        document.getElementById('dispBidder').innerText = data.highestBidder || "NO BIDS";
+        
+        // --- FETCH PLAYER DETAILS ---
+        if (data.currentPlayerId && data.currentPlayerId !== lastPlayerId) {
+            lastPlayerId = data.currentPlayerId;
+            const pDoc = await getDoc(doc(db, "auction_players", data.currentPlayerId));
+            if (pDoc.exists()) {
+                const p = pDoc.data();
+                document.getElementById('dispName').innerText = p.name;
+                document.getElementById('dispRole').innerText = p.role.toUpperCase();
+                document.getElementById('playerSet').innerText = `SET ${p.setId || 1}: ${p.set ? p.set.toUpperCase() : 'PLAYERS'}`;
+            }
+        }
+
+        // Sync Timer
+        syncTimer(data.timerEnd);
+
+        // --- AUTOMATION: ONLY HOST HANDLES NEXT PLAYER ---
+        if (auth.currentUser.uid === data.hostId) {
+            if (Date.now() >= data.timerEnd && data.status === "active") {
+                handleAutoSold(data);
+            }
+        }
+    });
+
+    // 2. SOLD HISTORY LISTENER (Sub-collection)
+    const soldQuery = query(collection(db, "auction_rooms", roomId, "sold_history"), orderBy("timestamp", "desc"));
+    onSnapshot(soldQuery, (snap) => {
+        const soldList = document.getElementById('soldList');
+        soldList.innerHTML = "";
+        snap.forEach(doc => {
+            const s = doc.data();
+            const row = document.createElement('div');
+            row.className = 'item-row';
+            row.innerHTML = `
+                <div style="display:flex; flex-direction:column;">
+                    <span style="font-weight:bold;">${s.playerName}</span>
+                    <span style="font-size:0.7rem; color:var(--accent);">${s.team}</span>
+                </div>
+                <span class="item-val">₹${s.price.toFixed(2)}Cr</span>
+            `;
+            soldList.appendChild(row);
+        });
+    });
+
+    // 3. AUTO-SOLD ENGINE (Host Side Only)
+    async function handleAutoSold(roomData) {
+        await updateDoc(roomRef, { status: "sold_transition" });
+
+        // Logic to move current player to sold history if there's a bidder
+        if (roomData.highestBidder) {
+            const finalPrice = roomData.currentBid;
+            const winningTeam = roomData.highestBidder;
+            
+            // Deduct Purse
+            const currentPurse = roomData.budgets[winningTeam];
+            await updateDoc(roomRef, {
+                [`budgets.${winningTeam}`]: parseFloat((currentPurse - finalPrice).toFixed(2))
+            });
+
+            // Save to Sold Collection
+            await addDoc(collection(db, "auction_rooms", roomId, "sold_history"), {
+                playerName: document.getElementById('dispName').innerText,
+                price: finalPrice,
+                team: winningTeam,
+                timestamp: serverTimestamp()
+            });
+        }
+
+        // Move to Next Player
+        const q = query(collection(db, "auction_players"), where("status", "==", "unsold"), orderBy("setId"), limit(1));
+        const nextSnap = await getDocs(q);
+
+        if(!nextSnap.empty) {
+            const nextP = nextSnap.docs[0].data();
+            await updateDoc(roomRef, {
+                currentPlayerId: nextSnap.docs[0].id,
+                currentBid: nextP.basePrice,
+                highestBidder: null,
+                timerEnd: Date.now() + 15000, 
+                status: "active"
+            });
+        }
+    }
+
+    // UI Helper: Update Franchise Purse Sidebar
+    function updatePurseUI(budgets) {
+        const purseList = document.getElementById('purseList');
+        purseList.innerHTML = "";
+        Object.entries(budgets).forEach(([team, amount]) => {
+            const row = document.createElement('div');
+            row.className = 'item-row';
+            row.innerHTML = `<span>${team}</span><span class="item-val">₹${amount.toFixed(2)}Cr</span>`;
+            purseList.appendChild(row);
+        });
+    }
+
+    // 3. Automation Engine (Host side)
+   async function handleAutoSold(roomData) {
+    const roomRef = doc(db, "auction_rooms", roomId);
+    await updateDoc(roomRef, { status: "transitioning" });
+
+    // --- NEW: DEDUCT PURSE LOGIC ---
+    if (roomData.highestBidder && roomData.currentBid > 0) {
+        const winningTeam = roomData.highestBidder;
+        const finalPrice = roomData.currentBid;
+        const currentPurse = roomData.budgets[winningTeam];
+        
+        // Deduct the money from the specific team
+        await updateDoc(roomRef, {
+            [`budgets.${winningTeam}`]: parseFloat((currentPurse - finalPrice).toFixed(2))
+        });
+
+        // Optional: Save to a separate 'sold_players' collection for history
+        await addDoc(collection(db, "auction_rooms", roomId, "sold_history"), {
+            playerName: document.getElementById('dispName').innerText,
+            price: finalPrice,
+            team: winningTeam,
+            timestamp: serverTimestamp()
+        });
+    }
+
+    // Find next player
+    const q = query(collection(db, "auction_players"), where("status", "==", "unsold"), orderBy("setId"), limit(1));
+    const nextSnap = await getDocs(q);
+
+    if(!nextSnap.empty) {
+        const nextP = nextSnap.docs[0].data();
+        await updateDoc(roomRef, {
+            currentPlayerId: nextSnap.docs[0].id,
+            currentBid: nextP.basePrice,
+            highestBidder: null,
+            timerEnd: Date.now() + 15000,
+            status: "active"
+        });
+    }
+}
+
+    // 4. Secure Bidding Function
+    document.getElementById('bidBtn').onclick = async () => {
+    const roomSnap = await getDoc(roomRef);
+    const data = roomSnap.data();
+    const myBudget = data.budgets[myTeam];
+    const nextBid = data.currentBid + (data.currentBid < 10 ? 0.20 : 0.50);
+
+    if (nextBid > myBudget) {
+        alert("Insufficient Budget! You cannot afford this bid.");
+        return;
+    }
+        try {
+            await runTransaction(db, async (transaction) => {
+                const s = await transaction.get(roomRef);
+                const current = s.data().currentBid;
+                
+                // Real-time logic: If under 10 Cr, increment by 20L. Above 10 Cr, by 50L.
+                const inc = current < 10 ? 0.20 : 0.50;
+                
+                transaction.update(roomRef, {
+                    currentBid: current + inc,
+                    highestBidder: myTeam,
+                    timerEnd: Date.now() + 10000 // Reset timer to 10s on every bid
+                });
+            });
+        } catch (e) {
+            console.error("Bid Contention: ", e);
+        }
+    };
+
+    // 5. Visual Timer Logic
+    function syncTimer(endTime) {
+        if(localTimer) clearInterval(localTimer);
+        const timerEl = document.getElementById('timerDisplay');
+
+        localTimer = setInterval(() => {
+            const timeLeft = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+            timerEl.innerText = timeLeft;
+
+            // Visual feedback based on time left
+            timerEl.className = "timer-container";
+            if(timeLeft <= 5) timerEl.classList.add('timer-warning');
+            if(timeLeft <= 2) timerEl.classList.add('timer-critical');
+
+            if(timeLeft === 0) clearInterval(localTimer);
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>

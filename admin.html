@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name='admaven-placement' content=BqjaGrdnF>
+<meta name="monetag" content="78ab5a50fa8707f7194a5f52189707a4">
+  <title>Admin - Add Tournament</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MVS8VR4ZH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9MVS8VR4ZH');
+</script>
+  <script type="module" src="firebase.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927748770903920"
+     crossorigin="anonymous"></script>
+  <style>
+    body { background-color: #0d0d0d; color: white; font-family: Arial, sans-serif; margin: 0; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background-color: #111; border-bottom: 1px solid #333; }
+    .logo { display: flex; align-items: center; cursor: pointer; }
+    .logo img { height: 40px; }
+    main { max-width: 600px; margin: 40px auto; background: #1a1a1a; padding: 30px; border-radius: 10px; }
+    h2 { text-align: center; margin-bottom: 20px; }
+    input, textarea { width: 100%; margin-bottom: 15px; padding: 12px; border: none; border-radius: 5px; font-size: 16px; }
+    textarea { resize: vertical; height: 100px; }
+    .btn { width: 100%; padding: 12px; font-size: 16px; background-color: #222; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    .btn:hover { background-color: #444; }
+    #message { text-align: center; font-weight: bold; margin-top: 10px; }
+    #message.success { color: #0f0; } #message.error { color: #f33; }
+    .small { font-size: 12px; color: #aaa; margin-top: -10px; margin-bottom: 10px; }
+    /* Sidebar */
+    .menu-btn { font-size:24px; cursor:pointer; padding:10px; color:#fff; }
+    .sidebar {
+      position:fixed;
+      top:0; left:-250px;
+      width:220px; height:100%;
+      background:#111; color:#fff;
+      padding-top:60px;
+      transition:0.3s; z-index:1000;
+    }
+    .sidebar a {
+      display:block;
+      padding:12px 20px;
+      color:#fff;
+      text-decoration:none;
+      border-bottom:1px solid #333;
+    }
+    .sidebar a:hover { background:#222; }
+    .sidebar.active { left:0; }
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column; /* stack menu/logo and auth buttons */
+    align-items: flex-start;
+  }
+  .auth-buttons {
+    margin-top: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tournament-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .card {
+    width: 95%; /* cards fill screen on mobile */
+  }
+  .sidebar {
+    width: 75%; /* sidebar smaller on phones */
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" onclick="window.location.href='index.html'">
+      <img src="images/variant-logo.png" alt="Variant Logo" />
+    </div>
+  </header>
+<!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+    <span class="close-btn" id="closeSidebar">×</span>
+    <div id="sidebar-auth-links">
+      </div>
+    <a href="index.html">Tournaments</a>
+    <a href="games.html">Games</a>
+    <a href="brackets.html">Brackets</a>
+    <a href="earn-coins.html">Earn Coins</a>
+    <a href="privacy.html">Privacy Policy</a> 
+    <a href="terms.html">Terms & Conditions</a>
+    <a href="about.html">About</a>
+  </div>
+
+<script type="module">
+  import { auth, db } from "./firebase.js";
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const dashboardLink = document.getElementById("dashboardLink");
+
+  // Sidebar toggle
+  function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("active");
+  }
+  window.toggleMenu = toggleMenu; // make it global for onclick
+
+  // Detect user role
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      dashboardLink.href = "login.html";
+      dashboardLink.textContent = "Dashboard (Login First)";
+      return;
+    }
+    const snap = await getDoc(doc(db, "users", user.uid));
+    if (snap.exists() && snap.data().isAdmin) {
+      dashboardLink.href = "admin-dashboard.html";
+      dashboardLink.textContent = "Admin Dashboard";
+    } else {
+      dashboardLink.href = "dashboard.html";
+      dashboardLink.textContent = "User Dashboard";
+    }
+  });
+</script>
+
+  <main>
+    <h2>Add New Tournament</h2>
+    <input type="text" id="title" placeholder="Tournament Title" />
+    <input type="text" id="game" placeholder="Game Name" />
+    <input type="text" id="prize" placeholder="Prize Pool (₹)" />
+    <input type="text" id="poster" placeholder="Poster Image URL (or upload below)" />
+    <input type="datetime-local" id="date" />
+    <div class="small">Tip: Choose date/time in your local timezone.</div>
+    <input type="file" id="posterFile" accept="image/*" />
+    <textarea id="description" placeholder="Tournament Description..."></textarea>
+    <button class="btn" id="addBtn">Add Tournament</button>
+    <p id="message"></p>
+  </main>
+
+  <script type="module">
+    import { auth, db, storage } from "./firebase.js";
+    import { collection, addDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    const addBtn = document.getElementById("addBtn");
+    const msg = document.getElementById("message");
+
+    // Admin check
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) { window.location.href = "login.html"; return; }
+      const snap = await getDoc(doc(db, "users", user.uid));
+      const data = snap.data();
+      if (!data?.isAdmin) { alert("Access denied. Admins only."); window.location.href = "index.html"; }
+    });
+
+    async function maybeUploadPoster(file) {
+      if (!file) return null;
+      const path = `posters/${Date.now()}_${file.name}`;
+      const r = ref(storage, path);
+      await uploadBytes(r, file);
+      return await getDownloadURL(r);
+    }
+
+    addBtn.onclick = async () => {
+      const title = document.getElementById("title").value.trim();
+      const game = document.getElementById("game").value.trim();
+      const prize = document.getElementById("prize").value.trim();
+      const posterUrl = document.getElementById("poster").value.trim();
+      const dateVal = document.getElementById("date").value;
+      const posterFile = document.getElementById("posterFile").files[0];
+      const description = document.getElementById("description").value.trim();
+
+      msg.className = ""; msg.textContent = "";
+
+      if (!title || !game || !prize || !description) {
+        msg.textContent = "❌ Please fill all fields."; msg.classList.add("error"); return;
+      }
+      if (isNaN(Number(prize.replace(/[^0-9.]/g,'')))) {
+        msg.textContent = "❌ Prize must be a number."; msg.classList.add("error"); return;
+      }
+
+      try {
+        let finalPoster = posterUrl;
+        if (!finalPoster && posterFile) {
+          finalPoster = await maybeUploadPoster(posterFile);
+        }
+        if (!finalPoster) { msg.textContent = "❌ Provide a poster URL or upload a file."; msg.classList.add("error"); return; }
+
+        await addDoc(collection(db, "tournaments"), {
+          title, game, prize, poster: finalPoster, description, date: dateVal || ""
+        });
+
+        msg.textContent = "✅ Tournament added successfully!"; msg.classList.add("success");
+        ["title","game","prize","poster","description","date"].forEach(id => document.getElementById(id).value = "");
+        document.getElementById("posterFile").value = "";
+      } catch (err) {
+        msg.textContent = "❌ Error: " + err.message; msg.classList.add("error");
+      }
+    };
+  </script>
+
+  <footer style="text-align:center; padding:20px; background:#000; color:#aaa; margin-top:40px;">
+  <p>
+    <a href="terms.html" style="color:#ff0057; margin:0 10px;">Terms & Conditions</a> | 
+    <a href="privacy.html" style="color:#ff0057; margin:0 10px;">Privacy Policy</a>
+  </p>
+  <p>© 2025 Variant Esports</p>
+</footer>
+<footer style="background:#111; text-align:center; padding:20px; margin-top:40px;">
+  <p style="color:#aaa; margin-bottom:10px;">Follow us on</p>
+  <div style="display:flex; justify-content:center; gap:20px;">
+    <a href="https://instagram.com/variantesports_" target="_blank" style="color:white; font-size:24px; text-decoration:none;">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://youtube.com/yourpage" target="_blank" style="color:white; font-size:24px; text-decoration:none;">
+      <i class="fab fa-youtube"></i>
+    </a>
+    <a href="https://twitter.com/variantesportz" target="_blank" style="color:white; font-size:24px; text-decoration:none;">
+      <i class="fab fa-twitter"></i>
+    </a>
+    <a href="https://discord.gg/yourpage" target="_blank" style="color:white; font-size:24px; text-decoration:none;">
+      <i class="fab fa-discord"></i>
+    </a>
+  </div>
+</footer>
+
+<!-- Add this in <head> once -->
+<script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+</body>
+</html>

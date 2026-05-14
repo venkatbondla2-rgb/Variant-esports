@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927748770903920"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name='admaven-placement' content=BqjaGrdnF>
+  <meta name="monetag" content="78ab5a50fa8707f7194a5f52189707a4">
+
+  <title>Solo Registrations - Variant Esports</title>
+  <script type="module" src="firebase.js"></script>
+  <style>
+    body { background-color: #0d0d0d; color: white; font-family: Arial, sans-serif; margin: 0; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background-color: #111; border-bottom: 1px solid #333; }
+    .logo { display: flex; align-items: center; cursor: pointer; }
+    .logo img { height: 40px; }
+    main { max-width: 1000px; margin: 30px auto; padding: 20px; }
+    h2 { text-align: center; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; background: #1a1a1a; border: 1px solid #333; }
+    th, td { padding: 12px; border-bottom: 1px solid #333; text-align: left; }
+    th { background-color: #222; }
+    /* Sidebar */
+    .menu-btn { font-size:24px; cursor:pointer; padding:10px; color:#fff; }
+    .sidebar {
+      position:fixed;
+      top:0; left:-100%;
+      width:220px; height:100%;
+      background:#111; color:#fff;
+      padding-top:60px;
+      transition:0.3s; z-index:1000;
+    }
+    .sidebar a {
+      display:block;
+      padding:12px 20px;
+      color:#fff;
+      text-decoration:none;
+      border-bottom:1px solid #333;
+    }
+    .sidebar a:hover { background:#222; }
+    .sidebar.active { left:0; }
+  .close-btn {
+      position:absolute;
+      top:15px; right:15px;
+      font-size:22px; cursor:pointer; color:#fff;
+    }
+    /* Mobile responsive styles */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column; /* stack menu/logo and auth buttons */
+    align-items: flex-start;
+  }
+  .auth-buttons {
+    margin-top: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tournament-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .card {
+    width: 95%; /* cards fill screen on mobile */
+  }
+  .sidebar {
+    width: 75%; /* sidebar smaller on phones */
+  }
+}
+
+    /* ✅ Unified Footer */
+  footer {
+      background:#0d0d0d; text-align:center; padding:20px; margin-top:40px; border-top:1px solid #333;
+    }
+    footer a { margin:0 10px; color:#aaa; font-size:14px; }
+    footer a:hover { color:#ff0057; text-shadow:0 0 8px #ff4747; }
+  </style>
+</head>
+<body>
+  <header>
+ <div style="display:flex; align-items:center; gap:15px;">
+      <div class="menu-btn" id="menuBtn">☰</div>
+      <div class="logo" onclick="window.location.href='index.html'">
+        <img src="images/variant-logo.png" alt="Variant Esports Logo" />
+      </div>
+    </div>
+  </header>
+<!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+    <span class="close-btn" id="closeSidebar">×</span>
+    <div id="sidebar-auth-links">
+      </div>
+    <a href="index.html">Tournaments</a>
+    <a href="games.html">Games</a>
+    <a href="brackets.html">Brackets</a>
+    <a href="earn-coins.html">Earn Coins</a>
+    <a href="privacy.html">Privacy Policy</a> 
+    <a href="terms.html">Terms & Conditions</a>
+    <a href="about.html">About</a>
+  </div>
+<script type="module">
+  import { auth, db } from "./firebase.js";
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const dashboardLink = document.getElementById("dashboardLink");
+
+  
+  // Detect user role
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      dashboardLink.href = "login.html";
+      dashboardLink.textContent = "Dashboard (Login First)";
+      return;
+    }
+    const snap = await getDoc(doc(db, "users", user.uid));
+    if (snap.exists() && snap.data().isAdmin) {
+      dashboardLink.href = "admin-dashboard.html";
+      dashboardLink.textContent = "Admin Dashboard";
+    } else {
+      dashboardLink.href = "dashboard.html";
+      dashboardLink.textContent = "User Dashboard";
+    }
+  });
+</script>
+
+  <main>
+    <h2>Solo Registrations</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Tournament</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </main>
+
+  <script type="module">
+    import { db } from './firebase.js';
+    import { collection, getDocs, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    const body = document.getElementById("tableBody");
+
+    async function getTournamentLabel(id) {
+      try {
+        const snap = await getDoc(doc(db, "tournaments", id));
+        const d = snap.data();
+        return d ? `${d.title} (${d.game})` : id;
+      } catch { return id; }
+    }
+
+    async function loadSolo() {
+      const snap = await getDocs(collection(db, "solo_registrations"));
+      if (snap.empty) { body.innerHTML = "<tr><td colspan='4'>No registrations found.</td></tr>"; return; }
+
+      for (const d of snap.docs) {
+        const r = d.data();
+        const label = await getTournamentLabel(r.tournamentId);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${r.name}</td><td>${r.email}</td><td>${r.mobile}</td><td>${label}</td>`;
+        body.appendChild(tr);
+      }
+    }
+    loadSolo();
+  </script>
+  <!-- Sidebar toggle -->
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const menuBtn = document.getElementById("menuBtn");
+    const closeSidebar = document.getElementById("closeSidebar");
+
+    menuBtn.addEventListener("click", () => {
+      sidebar.classList.add("active");
+    });
+
+    closeSidebar.addEventListener("click", () => {
+      sidebar.classList.remove("active");
+    });
+
+    // Close sidebar when clicking any link
+    document.querySelectorAll("#sidebar a").forEach(link => {
+      link.addEventListener("click", () => sidebar.classList.remove("active"));
+    });
+  </script>
+<!-- ✅ Single Unified Footer -->
+  <footer>
+    <p>&copy; 2025 Variant Esports. All rights reserved.</p>
+    <p>
+      <a href="index.html">Tournaments</a> |
+      <a href="privacy.html">Privacy Policy</a> |
+      <a href="terms.html">Terms & Conditions</a> |
+      <a href="about.html">About</a>
+    </p>
+    <p style="color:#aaa; margin:15px 0 10px;">Follow us on</p>
+    <div style="display:flex; justify-content:center; gap:20px;">
+      <a href="https://instagram.com/variantesports_" target="_blank" style="color:white; font-size:24px;">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.youtube.com/channel/UCnrAq3XMhiF4SXt8FgaserA" target="_blank" style="color:white; font-size:24px;">
+        <i class="fab fa-youtube"></i>
+      </a>
+      <a href="https://twitter.com/variantesportz" target="_blank" style="color:white; font-size:24px;">
+        <i class="fab fa-twitter"></i>
+      </a>
+      <a href="https://discord.gg/PhbZc5MhSJ" target="_blank" style="color:white; font-size:24px;">
+        <i class="fab fa-discord"></i>
+      </a>
+    </div>
+  </footer>
+
+
+<!-- Add this in <head> once -->
+<script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+</body>
+</html>

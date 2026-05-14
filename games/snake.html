@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake Retro - Variant Esports</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root { --primary:#ff0057; --bg:#0d0d0d; --card:#1a1a1a; }
+
+body{
+background:var(--bg);
+color:#eee;
+font-family:sans-serif;
+margin:0;
+display:flex;
+flex-direction:column;
+min-height:100vh;
+padding-top:90px;
+}
+
+/* HEADER */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+background:#111;
+border-bottom:1px solid #333;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:1001;
+box-sizing:border-box;
+}
+
+.logo img{height:40px;cursor:pointer;}
+
+.menu-btn{
+font-size:24px;
+cursor:pointer;
+padding:10px;
+color:#fff;
+}
+
+/* SIDEBAR */
+.sidebar{
+position:fixed;
+top:0;
+left:-100%;
+width:220px;
+height:100%;
+background:#111;
+padding-top:60px;
+transition:0.3s;
+z-index:1002;
+}
+
+.sidebar.active{left:0;}
+
+.sidebar a{
+display:block;
+padding:12px 20px;
+border-bottom:1px solid #333;
+color:#fff;
+text-decoration:none;
+}
+
+.sidebar a:hover{background:#222;}
+
+.close-btn{
+position:absolute;
+top:15px;
+right:15px;
+font-size:22px;
+cursor:pointer;
+color:#fff;
+}
+
+/* GAME AREA */
+.stats{
+display:flex;
+justify-content:space-around;
+padding:10px;
+font-weight:bold;
+color:var(--primary);
+}
+
+#game-container{
+flex-grow:1;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:10px;
+}
+
+canvas{
+background:#000;
+border:2px solid #333;
+max-width:100%;
+box-shadow:0 0 20px rgba(255,0,87,0.2);
+}
+
+/* MOBILE CONTROLS */
+.controls{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+padding:20px;
+max-width:200px;
+margin:0 auto;
+}
+
+.ctrl-btn{
+background:#222;
+border:1px solid #444;
+color:white;
+padding:20px;
+border-radius:12px;
+font-size:1.5rem;
+}
+
+.ctrl-btn:active{background:var(--primary);}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:15px;
+border-top:1px solid #333;
+background:#0d0d0d;
+color:#aaa;
+}
+
+/* BANNER AD */
+#fixed-banner{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+text-align:center;
+z-index:1000;
+}
+
+/* AD LOCK */
+#ad-lock-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.98);
+z-index:9999;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<div style="display:flex;align-items:center;gap:15px;">
+<div class="menu-btn" id="menuBtn">☰</div>
+<div class="logo" onclick="window.location.href='../index.html'">
+<img src="../images/variant-logo.png">
+</div>
+</div>
+</header>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+<span class="close-btn" id="closeSidebar">×</span>
+<a href="../dashboard.html">Dashboard</a>
+<a href="../index.html">Tournaments</a>
+<a href="../privacy.html">Privacy Policy</a>
+<a href="../terms.html">Terms & Conditions</a>
+<a href="../about.html">About</a>
+<a href="../games.html">Games</a>
+</div>
+
+<!-- AD LOCK -->
+<div id="ad-lock-overlay">
+<h2 style="color:var(--primary);">Unlock Snake for 24h!</h2>
+<p>Watch a 30s ad for unlimited access.</p>
+
+<a href="https://omg10.com/4/9794818" target="_blank" id="unlock-btn"
+style="background:var(--primary);color:white;padding:15px 40px;text-decoration:none;border-radius:8px;font-weight:bold;">
+Watch Ad to Unlock
+</a>
+
+<div id="countdown-wrapper" style="display:none;margin-top:20px;">
+<p>Stay on ad page to verify...</p>
+<h3 id="countdown-timer" style="font-size:3rem;color:var(--primary);">30</h3>
+</div>
+</div>
+
+<!-- SCORE -->
+<div class="stats">
+<div>Score: <span id="current-score">0</span></div>
+<div>Best: <span id="high-score">0</span></div>
+</div>
+
+<!-- GAME -->
+<div id="game-container">
+<canvas id="snakeCanvas" width="400" height="400"></canvas>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+<div></div>
+<button class="ctrl-btn" onclick="changeDir('up')"><i class="fas fa-chevron-up"></i></button>
+<div></div>
+
+<button class="ctrl-btn" onclick="changeDir('left')"><i class="fas fa-chevron-left"></i></button>
+<button class="ctrl-btn" onclick="changeDir('down')"><i class="fas fa-chevron-down"></i></button>
+<button class="ctrl-btn" onclick="changeDir('right')"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2025 Variant Esports. All rights reserved.</p>
+</footer>
+
+<!-- BANNER AD -->
+<div id="fixed-banner">
+<script>
+atOptions={
+'key':'db71859f7c9a577a84024692db7e4a94',
+'format':'iframe',
+'height':50,
+'width':320,
+'params':{}
+};
+</script>
+<script src="//www.highperformanceformat.com/db71859f7c9a577a84024692db7e4a94/invoke.js"></script>
+</div>
+
+<script>
+
+const sidebar=document.getElementById("sidebar");
+document.getElementById("menuBtn").onclick=()=>sidebar.classList.add("active");
+document.getElementById("closeSidebar").onclick=()=>sidebar.classList.remove("active");
+
+const canvas=document.getElementById("snakeCanvas");
+const ctx=canvas.getContext("2d");
+const scoreEl=document.getElementById("current-score");
+const highEl=document.getElementById("high-score");
+
+const box=20;
+let score=0;
+let highScore=localStorage.getItem("snake_high")||0;
+highEl.innerText=highScore;
+
+let snake=[{x:9*box,y:10*box}];
+let food={x:Math.floor(Math.random()*19+1)*box,y:Math.floor(Math.random()*19+1)*box};
+let d;
+
+/* AD LOCK */
+const LOCK_KEY="variant_snake_access";
+
+function checkAccess(){
+const last=localStorage.getItem(LOCK_KEY);
+
+if(!last || (new Date().getTime()-last>86400000)){
+document.getElementById('ad-lock-overlay').style.display="flex";
+}
+}
+
+document.getElementById('unlock-btn').onclick=function(){
+this.style.display="none";
+document.getElementById('countdown-wrapper').style.display="block";
+
+let sec=30;
+
+const timer=setInterval(()=>{
+sec--;
+document.getElementById('countdown-timer').innerText=sec;
+
+if(sec<=0){
+clearInterval(timer);
+localStorage.setItem(LOCK_KEY,new Date().getTime());
+document.getElementById('ad-lock-overlay').style.display="none";
+}
+
+},1000);
+};
+
+/* CONTROLS */
+document.addEventListener("keydown",e=>{
+if(e.keyCode==37 && d!="RIGHT") d="LEFT";
+else if(e.keyCode==38 && d!="DOWN") d="UP";
+else if(e.keyCode==39 && d!="LEFT") d="RIGHT";
+else if(e.keyCode==40 && d!="UP") d="DOWN";
+});
+
+window.changeDir=(dir)=>{
+if(dir=="left" && d!="RIGHT") d="LEFT";
+if(dir=="up" && d!="DOWN") d="UP";
+if(dir=="right" && d!="LEFT") d="RIGHT";
+if(dir=="down" && d!="UP") d="DOWN";
+};
+
+/* GAME LOOP */
+function draw(){
+
+ctx.fillStyle="black";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+for(let i=0;i<snake.length;i++){
+ctx.fillStyle=(i==0)?"#ff0057":"white";
+ctx.fillRect(snake[i].x,snake[i].y,box,box);
+ctx.strokeStyle="black";
+ctx.strokeRect(snake[i].x,snake[i].y,box,box);
+}
+
+ctx.fillStyle="gold";
+ctx.fillRect(food.x,food.y,box,box);
+
+let snakeX=snake[0].x;
+let snakeY=snake[0].y;
+
+if(d=="LEFT") snakeX-=box;
+if(d=="UP") snakeY-=box;
+if(d=="RIGHT") snakeX+=box;
+if(d=="DOWN") snakeY+=box;
+
+if(snakeX==food.x && snakeY==food.y){
+score++;
+scoreEl.innerText=score;
+food={x:Math.floor(Math.random()*19+1)*box,y:Math.floor(Math.random()*19+1)*box};
+}else{
+snake.pop();
+}
+
+let newHead={x:snakeX,y:snakeY};
+
+if(snakeX<0 || snakeX>=canvas.width || snakeY<0 || snakeY>=canvas.height || collision(newHead,snake)){
+clearInterval(game);
+
+if(score>highScore){
+localStorage.setItem("snake_high",score);
+alert("New High Score: "+score);
+}else{
+alert("Game Over! Score: "+score);
+}
+
+location.reload();
+}
+
+snake.unshift(newHead);
+}
+
+function collision(head,array){
+for(let i=0;i<array.length;i++){
+if(head.x==array[i].x && head.y==array[i].y) return true;
+}
+return false;
+}
+
+let game=setInterval(draw,100);
+checkAccess();
+
+</script>
+
+</body>
+</html>

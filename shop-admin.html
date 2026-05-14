@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Management - Variant Esports</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fk-blue: #2874f0;
+            --fk-orange: #fb641b;
+            --bg-light: #f1f3f6;
+            --border: #dbdbdb;
+        }
+        body { background: var(--bg-light); font-family: 'Roboto', sans-serif; margin: 0; padding: 20px; color: #212121; }
+        
+        .admin-container { max-width: 900px; margin: 0 auto; display: none; }
+        .header-title { font-size: 24px; font-weight: 500; margin-bottom: 20px; color: var(--fk-blue); display: flex; align-items: center; gap: 10px; }
+        
+        /* Card Sections */
+        .section-card { background: #fff; padding: 25px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; border: 1px solid var(--border); }
+        h2 { font-size: 18px; margin-top: 0; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+
+        /* Form Styling */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 14px; margin-bottom: 5px; font-weight: 500; }
+        input, select { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 2px; box-sizing: border-box; outline: none; transition: border 0.3s; }
+        input:focus { border-color: var(--fk-blue); }
+
+        .flex-row { display: flex; gap: 15px; }
+        .flex-row > div { flex: 1; }
+
+        .btn-action { background: var(--fk-orange); color: white; border: none; padding: 12px 25px; font-weight: bold; cursor: pointer; border-radius: 2px; text-transform: uppercase; width: 100%; transition: opacity 0.3s; }
+        .btn-action:hover { opacity: 0.9; }
+        .btn-blue { background: var(--fk-blue); }
+
+        /* Status Pills */
+        .status-pill { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; background: #e3f2fd; color: var(--fk-blue); margin-top: 10px; }
+        .sale-active { background: #e8f5e9; color: #388e3c; }
+
+        /* Grid for existing items */
+        .product-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .p-item { background: #fff; border: 1px solid var(--border); padding: 10px; border-radius: 4px; text-align: center; }
+        .p-item img { height: 80px; object-fit: contain; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container" id="adminWrapper">
+        <div class="header-title"><i class="fas fa-user-shield"></i> Shop Management Panel</div>
+
+        <div class="section-card">
+            <h2><i class="fas fa-percentage"></i> Global Sale Settings (Amazon/Flipkart Style)</h2>
+            <div class="flex-row">
+                <div class="form-group">
+                    <label>Activate Sale</label>
+                    <select id="saleActive">
+                        <option value="false">Sale Inactive</option>
+                        <option value="true">Sale Active (Live Now)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Discount Percentage (%)</label>
+                    <input type="number" id="saleDiscount" placeholder="e.g. 25">
+                </div>
+                <div class="form-group">
+                    <label>Coin Value (1 Coin = ₹?)</label>
+                    <input type="number" step="0.1" id="coinValue" placeholder="e.g. 0.5">
+                </div>
+            </div>
+            <button class="btn-action btn-blue" onclick="window.updateSale()">Apply Global Settings</button>
+            <div id="currentSaleStatus" class="status-pill">Loading status...</div>
+        </div>
+
+        <div class="section-card">
+    <h2><i class="fas fa-wallet"></i> Payment Configuration</h2>
+    <div class="form-group">
+        <label>UPI ID (e.g. variant@upi)</label>
+        <input type="text" id="adminUPI" placeholder="Enter UPI ID">
+    </div>
+    <div class="form-group">
+        <label>Payment QR Image URL</label>
+        <input type="text" id="adminQR" placeholder="Paste QR Image URL here">
+    </div>
+    <button class="btn-action btn-blue" id="updatePaymentBtn">Update Payment Details</button>
+</div>
+
+        <div class="section-card">
+            <h2><i class="fas fa-plus-circle"></i> Add New Merch</h2>
+            <div class="form-group">
+                <label>Product Title</label>
+                <input type="text" id="pName" placeholder="e.g. Variant Official Jersey 2026">
+            </div>
+            <div class="flex-row">
+                <div class="form-group">
+                    <label>Base Price (₹)</label>
+                    <input type="number" id="pPrice" placeholder="e.g. 999">
+                </div>
+                <div class="form-group">
+                    <label>Product Category</label>
+                    <select id="pCategory">
+                        <option value="Jersey">Jersey</option>
+                        <option value="Gear">Gaming Gear</option>
+                        <option value="Keys">Keys/In-game</option>
+                        <option value="Audio">Audio</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Product Image Link (URL)</label>
+                <input type="text" id="pImage" placeholder="https://image-link.com/photo.jpg">
+            </div>
+            <button class="btn-action" onclick="window.addProduct()">Add Product to Store</button>
+        </div>
+
+        <div class="header-title" style="margin-top: 40px;"><i class="fas fa-boxes"></i> Current Inventory</div>
+        <div class="product-list" id="inventoryList">
+            </div>
+    </div>
+
+    <div class="section-card">
+    <h2><i class="fas fa-clipboard-list"></i> Pending Merch Orders</h2>
+    <table style="width:100%; text-align:left; color:#fff; border-collapse:collapse;">
+        <thead>
+            <tr style="color:var(--fk-blue);">
+                <th>Product</th>
+                <th>User</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="adminOrderList"></tbody>
+    </table>
+</div>
+
+<div class="section-card">
+    <h2><i class="fas fa-edit"></i> Edit Individual Product Offer</h2>
+    <div class="flex-row">
+        <select id="selectP" style="flex:2;"></select>
+        <input type="number" id="editDiscount" placeholder="Offer %" style="flex:1;">
+        <input type="number" id="editStock" placeholder="Stock Qty" style="flex:1;">
+    </div>
+    <button onclick="window.updateProductDetails()" class="btn-action btn-blue" style="margin-top:10px;">Update Specific Product</button>
+</div>
+
+<div class="section-card">
+    <h2><i class="fas fa-check-double"></i> Verify Payments (UTR Verification)</h2>
+    <div id="orderVerificationList"></div>
+</div>
+
+    <script type="module">
+        import { auth, db } from "./firebase.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { doc, getDoc, setDoc, updateDoc, collection, getDocs, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const adminWrapper = document.getElementById('adminWrapper');
+
+        // Security: Check if user has 'shop_admin' role
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                const uDoc = await getDoc(doc(db, "users", user.uid));
+                if (uDoc.exists() && uDoc.data().role === 'shop_admin') {
+                    adminWrapper.style.display = "block";
+                    loadCurrentConfig();
+                    loadInventory();
+                } else {
+                    alert("Unauthorized! Redirecting...");
+                    window.location.href = "shop.html";
+                }
+            } else {
+                window.location.href = "login.html";
+            }
+        });
+
+        // Load Sale Config
+        async function loadCurrentConfig() {
+            const snap = await getDoc(doc(db, "shop_config", "global"));
+            if (snap.exists()) {
+                const d = snap.data();
+                document.getElementById('saleActive').value = d.saleActive.toString();
+                document.getElementById('saleDiscount').value = d.discountPercentage;
+                document.getElementById('coinValue').value = d.coinValue;
+                
+                const status = document.getElementById('currentSaleStatus');
+                status.innerText = d.saleActive ? `Sale Live: ${d.discountPercentage}% OFF` : "No Sale Currently Active";
+                if(d.saleActive) status.classList.add('sale-active');
+                else status.classList.remove('sale-active');
+            }
+        }
+
+        // Update Sale Config
+        window.updateSale = async () => {
+            const active = document.getElementById('saleActive').value === "true";
+            const discount = Number(document.getElementById('saleDiscount').value);
+            const coinVal = Number(document.getElementById('coinValue').value);
+
+            try {
+                await setDoc(doc(db, "shop_config", "global"), {
+                    saleActive: active,
+                    discountPercentage: discount,
+                    coinValue: coinVal,
+                    lastUpdated: serverTimestamp()
+                }, { merge: true });
+                alert("Settings Updated! All prices refreshed.");
+                loadCurrentConfig();
+            } catch (e) { alert("Error: " + e.message); }
+        };
+
+        // Add Product
+        window.addProduct = async () => {
+            const name = document.getElementById('pName').value;
+            const price = Number(document.getElementById('pPrice').value);
+            const image = document.getElementById('pImage').value;
+            const category = document.getElementById('pCategory').value;
+
+            if(!name || !price || !image) return alert("Fill all fields!");
+
+            try {
+                await setDoc(doc(collection(db, "products")), {
+                    name, price, image, category, createdAt: serverTimestamp()
+                });
+                alert("Product Published!");
+                location.reload();
+            } catch (e) { alert(e.message); }
+        };
+
+        // Load Inventory
+        async function loadInventory() {
+            const invList = document.getElementById('inventoryList');
+            const snap = await getDocs(collection(db, "products"));
+            invList.innerHTML = "";
+            snap.forEach(d => {
+                const p = d.data();
+                invList.innerHTML += `
+                    <div class="p-item">
+                        <img src="${p.image}">
+                        <div style="font-weight:bold; font-size:12px; margin:5px 0;">${p.name}</div>
+                        <div style="color:var(--fk-blue); font-weight:bold;">₹${p.price}</div>
+                        <button onclick="window.deleteP('${d.id}')" style="background:none; border:none; color:red; cursor:pointer; font-size:12px; margin-top:5px;"><i class="fas fa-trash"></i> Remove</button>
+                    </div>
+                `;
+            });
+        }
+
+        window.deleteP = async (id) => {
+            if(confirm("Delete this product?")) {
+                await deleteDoc(doc(db, "products", id));
+                location.reload();
+            }
+        };
+
+        document.getElementById('updatePaymentBtn').onclick = async () => {
+        const upi = document.getElementById('adminUPI').value;
+        const qr = document.getElementById('adminQR').value;
+        
+        await updateDoc(doc(db, "shop_config", "global"), {
+            paymentUPI: upi,
+            paymentQR: qr
+        });
+        alert("Payment details updated successfully!");
+    };
+
+    async function loadIncomingOrders() {
+        const q = query(collection(db, "merch_orders"), where("status", "==", "pending"));
+        onSnapshot(q, (snap) => {
+            const list = document.getElementById('adminOrderList');
+            list.innerHTML = "";
+            snap.forEach(d => {
+                const o = d.data();
+                list.innerHTML += `
+                    <tr style="border-bottom:1px solid #333;">
+                        <td style="padding:10px;">${o.productName}</td>
+                        <td>${o.userName || 'User'}</td>
+                        <td>
+                            <button onclick="window.updateOrderStatus('${d.id}', 'shipped')" style="color:#00ff00; background:none; border:none; cursor:pointer;">Approve</button>
+                            <button onclick="window.updateOrderStatus('${d.id}', 'rejected')" style="color:#ff0000; background:none; border:none; cursor:pointer;">Reject</button>
+                        </td>
+                    </tr>`;
+            });
+        });
+    }
+
+    window.updateOrderStatus = async (oid, newStatus) => {
+        await updateDoc(doc(db, "merch_orders", oid), { status: newStatus });
+        alert("Order Status Updated!");
+    };
+
+    async function setupEditor() {
+        const snap = await getDocs(collection(db, "products"));
+        const select = document.getElementById('selectP');
+        snap.forEach(d => {
+            select.innerHTML += `<option value="${d.id}">${d.data().name}</option>`;
+        });
+    }
+
+   window.updateProductDetails = async () => {
+    const id = document.getElementById('selectP').value;
+    const discount = Number(document.getElementById('editDiscount').value);
+    const stock = Number(document.getElementById('editStock').value);
+    
+    if(!id) return alert("Please select a product first!");
+
+    try {
+        const pRef = doc(db, "products", id);
+        await updateDoc(pRef, {
+            customOffer: discount,
+            stock: stock,
+            lastEdited: serverTimestamp()
+        });
+        alert("Success! Product is now updated.");
+    } catch (e) {
+        console.error(e);
+        alert("Error: Make sure you are logged in as 'shop_admin'");
+    }
+};
+
+    // 2. Real-time UTR Verification List
+    onSnapshot(collection(db, "orders"), (snap) => {
+        const list = document.getElementById('orderVerificationList');
+        list.innerHTML = "";
+        snap.forEach(d => {
+            const o = d.data();
+            if(o.status === 'pending_verification') {
+                list.innerHTML += `
+                    <div style="background:#1a1a1a; padding:15px; border:1px solid #333; margin-bottom:10px; border-radius:8px;">
+                        <div style="font-weight:bold;">${o.productName} - ₹${o.amount}</div>
+                        <div style="color:yellow; font-size:0.8rem;">UTR: ${o.utr}</div>
+                        <div style="margin-top:10px;">
+                            <button onclick="window.approveOrder('${d.id}')" style="background:#28a745; color:white; border:none; padding:5px 15px; border-radius:4px; cursor:pointer;">Verify & Ship</button>
+                            <button onclick="window.rejectOrder('${d.id}')" style="background:#dc3545; color:white; border:none; padding:5px 15px; border-radius:4px; cursor:pointer; margin-left:10px;">Reject</button>
+                        </div>
+                    </div>`;
+            }
+        });
+    });
+
+    window.approveOrder = async (id) => {
+        await updateDoc(doc(db, "orders", id), { status: "shipped" });
+        alert("Order Verified!");
+    };
+    setupEditor();
+    
+    loadIncomingOrders();
+
+    </script>
+</body>
+</html>

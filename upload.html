@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Video - MyTube</title>
+    <style>
+        :root { --main-bg: #0f0f0f; --secondary-bg: #212121; --border-color: #383838; --text-primary: #ffffff; --text-secondary: #aaaaaa; --red-accent: #ff0000; }
+        body { margin: 0; font-family: Arial, sans-serif; background-color: var(--main-bg); color: var(--text-primary); display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .upload-container { background-color: var(--secondary-bg); padding: 30px; border-radius: 12px; width: 100%; max-width: 500px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        h1 { text-align: center; margin-top: 0; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: var(--text-secondary); }
+        input[type="text"], textarea { width: 100%; background-color: #121212; border: 1px solid var(--border-color); color: var(--text-primary); padding: 10px; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+        input[type="file"] { color: var(--text-secondary); }
+        button { width: 100%; padding: 12px; background-color: var(--red-accent); border: none; border-radius: 8px; color: white; font-size: 1rem; font-weight: bold; cursor: pointer; transition: background-color 0.2s; }
+        button:disabled { background-color: #555; cursor: not-allowed; }
+        progress { width: 100%; margin-top: 15px; display: none; }
+        #message { text-align: center; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="upload-container">
+        <h1>Upload Your Video</h1>
+        <div class="form-group">
+            <label for="videoFile">Select Video File</label>
+            <input type="file" id="videoFile" accept="video/*" required>
+        </div>
+        <div class="form-group">
+            <label for="videoTitle">Title</label>
+            <input type="text" id="videoTitle" placeholder="Enter a title for your video" required>
+        </div>
+        <div class="form-group">
+            <label for="videoDescription">Description</label>
+            <textarea id="videoDescription" rows="4" placeholder="Tell viewers about your video"></textarea>
+        </div>
+        <button id="uploadBtn">Upload Video</button>
+        <progress id="uploadProgress" value="0" max="100"></progress>
+        <p id="message"></p>
+    </div>
+
+   <script type="module">
+    import { auth, db, storage } from './firebase.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+    import { collection, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const uploadBtn = document.getElementById('uploadBtn');
+    const videoFileInput = document.getElementById('videoFile');
+    const titleInput = document.getElementById('videoTitle');
+    const descriptionInput = document.getElementById('videoDescription');
+    const progressEl = document.getElementById('uploadProgress');
+    const messageEl = document.getElementById('message');
+    
+    let currentUser;
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            currentUser = user;
+        } else {
+            messageEl.textContent = 'You must be logged in to upload a video.';
+            uploadBtn.disabled = true;
+        }
+    });
+
+    uploadBtn.addEventListener('click', async () => {
+        if (!currentUser) return;
+
+        const file = videoFileInput.files[0];
+        const title = titleInput.value.trim();
+
+        if (!file || !title) {
+            messageEl.textContent = 'Please select a video file and provide a title.';
+            return;
+        }
+
+        uploadBtn.disabled = true;
+        progressEl.style.display = 'block';
+        messageEl.textContent = 'Preparing upload...';
+
+        // 1. Create the Firestore document reference first to get its ID
+        const newVideoDocRef = doc(collection(db, "videos"));
+        
+        // 2. Use the new document's ID in the file path
+        const filePath = `videos/${currentUser.uid}/${newVideoDocRef.id}-${file.name}`;
+        const storageRef = ref(storage, filePath);
+        const uploadTask = uploadBytesResumable(storageRef, file);
+
+        uploadTask.on('state_changed', 
+            (snapshot) => {
+                const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+                progressEl.value = progress;
+                messageEl.textContent = `Uploading: ${Math.round(progress)}%`;
+            }, 
+            (error) => {
+                console.error("Upload failed:", error);
+                messageEl.textContent = 'Upload failed. Please try again.';
+                uploadBtn.disabled = false;
+            }, 
+            async () => {
+                messageEl.textContent = 'Upload complete! Saving video record...';
+                const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+
+                // 3. Now, set the data for the document we created earlier
+                await setDoc(newVideoDocRef, {
+                    title: title,
+                    description: descriptionInput.value.trim(),
+                    rawStorageUrl: downloadURL,
+                    status: "uploaded", // Initial status for the Cloud Function to see
+                    userId: currentUser.uid,
+                    channelName: currentUser.displayName || 'Anonymous',
+                    uploadedAt: serverTimestamp(),
+                    views: 0
+                });
+
+                messageEl.textContent = 'Video is now processing. Redirecting...';
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+        );
+    });
+</script>
+</body>
+</html>

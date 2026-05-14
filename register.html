@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927748770903920"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name='admaven-placement' content=BqjaGrdnF>
+  <meta name="monetag" content="78ab5a50fa8707f7194a5f52189707a4">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MVS8VR4ZH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9MVS8VR4ZH');
+</script>
+
+  <title>Solo Registration</title>
+</head>
+<body>
+  <h2>Solo Tournament Registration</h2>
+  <form id="solo-form">
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="text" id="mobile" placeholder="Mobile" required>
+    <button type="submit">Register</button>
+  </form>
+
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const tournamentId = urlParams.get("id");
+    const soloForm = document.getElementById("solo-form");
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        soloForm.innerHTML = "<p>Please <a href='login.html'>login</a> to register.</p>";
+        return;
+      }
+
+      soloForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const mobile = document.getElementById("mobile").value;
+
+        const regRef = doc(db, "solo_registrations", user.uid + "_" + tournamentId);
+        const regSnap = await getDoc(regRef);
+        if (regSnap.exists()) {
+          alert("⚠️ You have already registered for this tournament!");
+          return;
+        }
+
+        await setDoc(regRef, {
+          tournamentId,
+          userId: user.uid,
+          name,
+          email,
+          mobile
+        });
+
+        alert("✅ Registered successfully!");
+        soloForm.innerHTML = "<p style='color:lightgreen'>✔ Successfully registered for this tournament.</p>";
+      });
+    });
+  </script>
+
+  <footer style="text-align:center; padding:20px; background:#000; color:#aaa; margin-top:40px;">
+  <p>
+    <a href="terms.html" style="color:#ff0057; margin:0 10px;">Terms & Conditions</a> | 
+    <a href="privacy.html" style="color:#ff0057; margin:0 10px;">Privacy Policy</a>
+  </p>
+  <p>© 2025 Variant Esports</p>
+</footer>
+<footer style="background:#111; text-align:center; padding:20px; margin-top:40px;">
+  <p style="color:#aaa; margin-bottom:10px;">Follow us on</p>
+  <div style="display:flex; justify-content:center; gap:20px;">
+    <a href="https://instagram.com/variantesports_" target="_blank" style="color:white; font-size:24px; text-decoration:none;">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://youtube.com/yourpage" target="_blank" style="color:white; font-size:24px; text-decoration:none;">
+      <i class="fab fa-youtube"></i>
+    </a>
+    <a href="https://twitter.com/variantesportz" target="_blank" style="color:white; font-size:24px; text-decoration:none;">
+      <i class="fab fa-twitter"></i>
+    </a>
+    <a href="https://discord.gg/yourpage" target="_blank" style="color:white; font-size:24px; text-decoration:none;">
+      <i class="fab fa-discord"></i>
+    </a>
+  </div>
+</footer>
+
+<!-- Add this in <head> once -->
+<script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+<script>
+    window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        preloader.style.opacity = '0';
+        preloader.style.visibility = 'hidden';
+    });
+</script>
+</body>
+</html>

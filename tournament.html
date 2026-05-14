@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Variant Esports - Tournament Details</title>
+    
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MVS8VR4ZH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9MVS8VR4ZH');
+</script>
+
+    <!-- Ad Scripts -->
+    <meta name='admaven-placement' content=BqjaGrdnF>
+    <meta name="monetag" content="78ab5a50fa8707f7194a5f52189707a4">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927748770903920" crossorigin="anonymous"></script>
+    <style>
+    :root {
+        --primary-color: #ff0057; --primary-hover: #e6004c; --dark-bg: #0d0d0d;
+        --header-bg: rgba(17, 17, 17, 0.85); --card-bg: #1a1a1a; --light-text: #eee;
+        --grey-text: #aaa; --border-color: #333; --font-heading: 'Russo One', sans-serif;
+        --font-body: 'Poppins', sans-serif; --coin-color: #ffd700;
+    }
+    body { background-color: var(--dark-bg); color: var(--light-text); font-family: var(--font-body); margin: 0; line-height: 1.6; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background-color: var(--header-bg); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+    .header-left { display: flex; align-items: center; gap: 15px; }
+    .logo img { height: 40px; cursor: pointer; }
+      .menu-btn {
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+            cursor: pointer;
+            }
+            .menu-btn:active, .menu-btn:focus {
+            background: #cc0450;
+            }
+    .sidebar { position: fixed; top: 0; left: -100%; width: 250px; height: 100%; background: #111; padding-top: 60px; transition: left 0.3s ease-in-out; z-index: 1001; }
+    .sidebar a { padding: 15px 25px; color: #fff; text-decoration: none; border-bottom: 1px solid #333; display: block; }
+    .sidebar a:hover { background-color: var(--primary-color); }
+    .sidebar.active { left: 0; }
+    .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; }
+    
+    .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+    .details-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 30px; align-items: flex-start; }
+    .poster-column img { width: 100%; border-radius: 12px; border: 1px solid var(--border-color); }
+    .info-column h1 { font-family: var(--font-heading); font-size: 2.5rem; margin: 0 0 15px; color: var(--primary-color); }
+    .info-bar { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px; padding: 15px; background: var(--card-bg); border-radius: 8px; }
+    .info-item { display: flex; align-items: center; gap: 10px; font-size: 1rem; }
+    .info-item i { color: var(--primary-color); }
+    .description-card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 20px;
+    text-align: left;
+}
+.description-card h2 {
+    font-family: var(--font-heading);
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    color: var(--light-text);
+}
+.description-card p {
+    color: var(--grey-text);
+    line-height: 1.7;
+    white-space: pre-wrap; /* This respects line breaks in your description */
+    margin: 0;
+}
+    .actions-bar { display: flex; gap: 15px; margin-bottom: 20px; }
+    .btn { padding: 12px 25px; border-radius: 8px; text-decoration: none; color: white; font-weight: 600; font-size: 1rem; transition: all 0.3s ease; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .share-btn { background: #007bff; }
+    .bracket-btn { background: var(--primary-color); }
+    .register-card { background: var(--card-bg); padding: 25px; border-radius: 12px; border: 1px solid var(--border-color); }
+    .register-card h2 { font-family: var(--font-heading); margin-top: 0; }
+    #register-form input, #register-form select { width: 100%; margin-bottom: 15px; padding: 12px; border-radius: 6px; border: 1px solid #444; background: #333; color: #fff; box-sizing: border-box; font-size: 1rem; }
+    #register-form label { display: block; margin-bottom: 5px; color: var(--grey-text); }
+    #registerBtn { width: 100%; background: var(--primary-color); justify-content: center; }
+    #registerBtn:disabled { background: #555; cursor: not-allowed; }
+    #registration-message { margin-top: 15px; font-weight: bold; text-align: center; }
+
+    footer { text-align: center; padding: 30px; margin-top: 40px; border-top: 1px solid var(--border-color); color: var(--grey-text); }
+    footer nav a { margin: 0 10px; color: var(--grey-text); text-decoration: none; transition: color 0.3s ease; }
+    footer nav a:hover { color: var(--primary-color); }
+    .social-links { display: flex; justify-content: center; gap: 25px; margin-top: 10px; }
+    .social-icon { color: white; font-size: 24px; text-decoration: none; transition: color 0.3s ease, transform 0.3s ease; }
+    .social-icon:hover { transform: scale(1.2); color: var(--primary-color); }
+
+
+    @media (max-width: 768px) {
+        .details-grid { grid-template-columns: 1fr; }
+        .info-column h1 { font-size: 2rem; }
+        .actions-bar { flex-direction: column; }
+    }
+    /* --- Preloader: Controller Assemble Animation --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader-container {
+    position: relative;
+    width: 150px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-controller {
+    font-size: 80px;
+    color: var(--light-text);
+    animation: pulse-controller 2s infinite ease-in-out 1.2s; /* Pulse starts after dots arrive */
+}
+
+.loader-dot {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0;
+    animation: move-to-controller 1.2s infinite ease-in-out;
+}
+
+.loader-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.loader-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes move-to-controller {
+    0% {
+        transform: translateX(-80px) scale(0.5);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    75% {
+        transform: translateX(0px) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0px) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse-controller {
+    0%, 100% {
+        transform: scale(1);
+        color: var(--light-text);
+    }
+    50% {
+        transform: scale(1.1);
+        color: var(--primary-color);
+    }
+}
+
+.member-search {
+    width: 100%;
+    padding: 8px !important;
+    font-size: 0.9rem !important;
+    border: 1px solid #444;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.search-container select {
+    margin-top: 0 !important;
+}
+
+.upi-copy-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #222;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+    border: 1px solid #444;
+}
+.qr-container {
+    text-align: center;
+    margin: 15px 0;
+    padding: 10px;
+    background: #fff;
+    border-radius: 8px;
+}
+.qr-container img {
+    max-width: 180px;
+    height: auto;
+}
+.pay-link {
+    display: block;
+    text-align: center;
+    background: #28a745;
+    color: white !important;
+    padding: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+   </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+            <div class="logo" onclick="window.location.href='index.html'"><img src="images/variant-logo.png" alt="Logo"/></div>
+        </div>
+        <div id="authButtons"></div>
+    </header>
+
+    <div id="sidebar" class="sidebar">
+                <span class="close-btn" id="closeSidebar">&times;</span>
+        <div id="sidebar-auth-links"></div>
+        <a href="index.html">Tournaments</a>
+        <a href="communities.html">Community</a>
+        <a href="games.html">Games</a>
+        <a href="brackets.html">Brackets</a>
+        <a href="buy-coins.html">Buy Coins</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="about.html">About</a>
+    </div>
+
+    <main class="container">
+        <div class="details-grid">
+            <div class="poster-column">
+                <img id="tournament-poster" src="" alt="Tournament Poster">
+            </div>
+            <div class="info-column">
+                <h1 id="tournament-title">Loading...</h1>
+
+                 <div class="actions-bar">
+                    <button id="shareBtn" class="btn share-btn"><i class="fas fa-share-alt"></i> Share</button>
+                    <a id="viewBracketBtn" class="btn bracket-btn" style="display: none;">View Brackets</a>
+                </div>
+                
+                <div class="info-bar">
+                    <div class="info-item"><i class="fas fa-calendar-alt"></i><span id="tournament-date">...</span></div>
+                    <div class="info-item"><i class="fas fa-gamepad"></i><span id="tournament-game">...</span></div>
+                    <div class="info-item"><i class="fas fa-trophy"></i><span id="tournament-prizepool">...</span></div>
+                    <div class="info-item"><i class="fas fa-users"></i><span id="tournament-slots">...</span></div>
+                </div>
+                            <div class="description-card">
+                    <h2>About this Tournament</h2>
+                    <p id="tournament-description"></p> 
+                </div>
+                
+
+
+                <div class="register-card" id="registration-area">
+                    <!-- Content is dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>© 2025 Variant Esports. All rights reserved.</p>
+        <nav>
+          <a href="index.html">Tournaments</a> |
+          <a href="privacy.html">Privacy</a> |
+          <a href="terms.html">Terms</a> |
+          <a href="about.html">About</a>
+        </nav>
+        <p style="color:var(--grey-text); margin-top: 15px;">Follow us on</p>
+        <div class="social-links">
+          <a href="https://instagram.com/variantesports_" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/channel/UCnrAq3XMhiF4SXt8FgaserA" target="_blank" class="social-icon"><i class="fab fa-youtube"></i></a>
+          <a href="https://twitter.com/variantesportz" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="https://discord.gg/PhbZc5MhSJ" target="_blank" class="social-icon"><i class="fab fa-discord"></i></a>
+        </div>
+    </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script type="module">
+        import { auth, db } from "./firebase.js";
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { doc, getDoc, collection, getDocs, setDoc, onSnapshot, runTransaction, increment, addDoc, serverTimestamp, query, where, arrayUnion,deleteDoc, 
+    updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const titleEl = document.getElementById("tournament-title"),
+              descEl = document.getElementById("tournament-description"),
+              posterEl = document.getElementById("tournament-poster"),
+              dateEl = document.getElementById("tournament-date"),
+              gameEl = document.getElementById("tournament-game"),
+              prizepoolEl = document.getElementById("tournament-prizepool"),
+              registrationArea = document.getElementById("registration-area"),
+              viewBracketBtn = document.getElementById("viewBracketBtn"),
+              sidebar = document.getElementById("sidebar"),
+              menuBtn = document.getElementById("menuBtn"),
+              closeSidebar = document.getElementById("closeSidebar"),
+              shareBtn = document.getElementById("shareBtn");
+
+        let tournamentData = null;
+        const urlParams = new URLSearchParams(window.location.search);
+        const tournamentId = urlParams.get('id');
+
+        menuBtn.addEventListener("click", () => sidebar.classList.add("active"));
+        closeSidebar.addEventListener("click", () => sidebar.classList.remove("active"));
+        
+        shareBtn.addEventListener("click", async () => {
+            if (navigator.share && tournamentData) {
+                await navigator.share({ title: tournamentData.title, text: tournamentData.description, url: window.location.href });
+            } else { alert("Share feature not supported."); }
+        });
+
+        async function loadTournamentDetails() {
+            if (!tournamentId) { document.body.innerHTML = "<h2>⚠️ Invalid Link</h2>"; return; }
+            const docSnap = await getDoc(doc(db, "tournaments", tournamentId));
+            if (docSnap.exists()) {
+                tournamentData = docSnap.data();
+                document.title = tournamentData.title;
+                titleEl.textContent = tournamentData.title;
+                descEl.textContent = tournamentData.description;
+                posterEl.src = tournamentData.poster || "images/variant-logo.png";
+                dateEl.textContent = tournamentData.date ? new Date(tournamentData.date).toLocaleDateString() : 'TBD';                
+                gameEl.textContent = tournamentData.game;
+                prizepoolEl.textContent = tournamentData.prizepool;
+                viewBracketBtn.href = `brackets.html?id=${tournamentId}`;
+                const totalSlots = tournamentData.maxTeams || 0;
+                document.getElementById("tournament-slots").textContent = totalSlots > 0 ? `Max Teams: ${totalSlots}` : "Open Slots";
+            }
+        }
+
+        function getPricing(data) {
+            const base = data.coinCost || 0;
+            const deadline = data.earlyBirdDate ? new Date(data.earlyBirdDate) : null;
+            if (deadline && new Date() <= deadline) {
+                const disc = data.discountPercentage || 0;
+                return { amt: Math.floor(base - (base * (disc / 100))), isSale: true, val: disc, deadline: deadline.toLocaleDateString() };
+            }
+            return { amt: base, isSale: false };
+        }
+
+       window.downloadTicket = (teamName, tournamentName, utr, playerDetails) => {
+    const { jsPDF } = window.jspdf;
+    // Professional 100mm x 150mm pass size [cite: 10]
+    const doc = jsPDF('p', 'mm', [100, 150]); 
+
+    // --- 1. THEME & BRANDING ---
+    const primaryPink = [255, 0, 87]; // Variant Branding [cite: 1, 13]
+    const darkBg = [10, 10, 10];
+    const cardBg = [22, 22, 22];
+    const white = [255, 255, 255];
+    const accentGrey = [160, 160, 160];
+
+    // --- 2. LAYOUT & CENTERED HEADER ---
+    doc.setFillColor(...darkBg);
+    doc.rect(0, 0, 100, 150, 'F');
+    
+    // Top Centered Branding Bar
+    doc.setFillColor(...primaryPink);
+    doc.rect(0, 0, 100, 25, 'F');
+
+    // Cyber Border
+    doc.setDrawColor(...primaryPink);
+    doc.setLineWidth(0.8);
+    doc.rect(2, 2, 96, 146, 'D');
+
+    // --- 3. HEADER CONTENT (RE-CENTERED) ---
+    doc.setTextColor(...white);
+    doc.setFont("courier", "bold"); 
+    doc.setFontSize(24);
+    doc.text("VARIANT", 50, 14, { align: "center" }); // Centered Title 
+    
+    doc.setFontSize(10);
+    doc.text("ESPORTS", 50, 19, { align: "center", charSpace: 4 });
+
+    doc.setTextColor(...white);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8);
+    doc.text("OFFICIAL TOURNAMENT ENTRY PASS", 50, 32, { align: "center" });
+
+    // --- 4. TOURNAMENT INFO (CENTERED LABELS) ---
+    doc.setDrawColor(40, 40, 40);
+    doc.line(10, 36, 90, 36);
+
+    // Tournament Name [cite: 3]
+    doc.setTextColor(...primaryPink);
+    doc.setFontSize(8);
+    doc.text("TOURNAMENT TITLE", 50, 42, { align: "center" });
+    doc.setTextColor(...white);
+    doc.setFontSize(12);
+    doc.text(tournamentName.toUpperCase(), 50, 48, { align: "center" });
+
+    // Team Name [cite: 5]
+    doc.setTextColor(...primaryPink);
+    doc.setFontSize(8);
+    doc.text("SQUAD NAME", 50, 58, { align: "center" });
+    doc.setTextColor(...white);
+    doc.setFontSize(16);
+    doc.text(teamName.toUpperCase(), 50, 65, { align: "center" });
+
+    // --- 5. DATA GRID (FALLBACK LOGIC) ---
+    doc.setFillColor(...cardBg);
+    doc.roundedRect(6, 75, 88, 48, 2, 2, 'F'); 
+    
+    doc.setTextColor(...primaryPink);
+    doc.setFontSize(9);
+    doc.text("REGISTERED ROSTER", 50, 82, { align: "center" });
+    doc.line(30, 84, 70, 84);
+
+    // Fix: Display "SYNCED" if players are missing, or list them if found [cite: 7, 8]
+    if (playerDetails && Array.isArray(playerDetails) && playerDetails.length > 0) {
+        doc.setFontSize(9);
+        doc.setTextColor(...white);
+        playerDetails.forEach((player, index) => {
+            const yPos = 92 + (index * 7);
+            doc.text(`${index + 1}. ${player.ign.toUpperCase()}`, 12, yPos);
+            doc.setTextColor(...accentGrey);
+            doc.text(`ID: ${player.gameUid}`, 60, yPos);
+            doc.setTextColor(...white);
+        });
+    } else {
+        doc.setTextColor(...accentGrey);
+        doc.setFontSize(10);
+        doc.text("ROSTER DATA SYNCED TO DATABASE", 50, 100, { align: "center" });
+        doc.setFontSize(8);
+        doc.text("Show this pass for verification", 50, 106, { align: "center" });
+    }
+
+    // --- 6. FOOTER DETAILS ---
+    const now = new Date();
+    doc.setTextColor(...primaryPink);
+    doc.setFontSize(7);
+    doc.text("VERIFICATION METRICS", 10, 130);
+    
+    doc.setTextColor(...accentGrey);
+    doc.setFontSize(8);
+    doc.text(`DATE: ${now.toLocaleDateString()}`, 10, 136); // Current Date [cite: 10]
+    doc.text(`TIME: ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`, 42, 136); // Current Time [cite: 12]
+    doc.text(`STATUS: CONFIRMED`, 75, 136); // Status [cite: 11]
+
+    doc.setDrawColor(...primaryPink);
+    doc.line(10, 142, 90, 142);
+    doc.setTextColor(...white);
+    doc.setFontSize(8);
+    doc.text("WWW.VARIANTESPORTS.NETLIFY.APP", 50, 146, { align: "center" }); // URL [cite: 13]
+
+    doc.save(`${teamName}_Official_Pass.pdf`);
+};
+        // --- Auth, Registration Form, and Submission Logic ---
+        onAuthStateChanged(auth, async (user) => {
+            const authButtons = document.getElementById("authButtons");
+            authButtons.innerHTML = user 
+                ? `<a href="dashboard.html" class="btn">Dashboard</a><button id="logoutBtn" class="btn">Logout</button>`
+                : `<a href="signup.html" class="btn">Sign Up</a> <a href="login.html" class="btn">Login</a>`;
+            if (user) document.getElementById('logoutBtn').onclick = () => signOut(auth);
+
+            if (!tournamentData) await loadTournamentDetails();
+            if (!tournamentData || !user) {
+                if(!user) registrationArea.innerHTML = "<h2>Please <a href='login.html'>login</a> to register.</h2>";
+                return;
+            }
+
+            // --- 1. REGISTRATION STATUS CHECKS (Soon, Closed, Full) ---
+            const regStatus = tournamentData.regStatus || "soon";
+
+            if (regStatus === "soon") {
+                const isSubscribed = tournamentData.subscribers && tournamentData.subscribers.includes(user.uid);
+                registrationArea.innerHTML = `
+                    <div style="text-align:center; padding:40px 20px; background:var(--card-bg); border:2px solid #007bff; border-radius:15px;">
+                        <i class="fas fa-hourglass-half" style="font-size: 3rem; color:#007bff; margin-bottom:15px;"></i>
+                        <h2 style="font-family:var(--font-heading); color:#007bff; margin:0;">REGISTRATIONS OPENING SOON</h2>
+                        <p style="color:var(--grey-text); margin-top:10px;">Get notified when we go live!</p>
+                        ${isSubscribed 
+                            ? `<p style="color:#06d6a0;"><i class="fas fa-check-double"></i> You are on the list!</p>` 
+                            : `<button id="notifyMeBtn" class="btn" style="background:#007bff; margin-top:15px; width:auto;"><i class="fas fa-bell"></i> Notify Me</button>`
+                        }
+                    </div>`;
+                return; 
+            }
+
+            if (regStatus === "closed") {
+                registrationArea.innerHTML = `<div style="text-align:center; padding:40px 20px; background:var(--card-bg); border:2px solid var(--primary-color); border-radius:15px;"><h2>REGISTRATIONS CLOSED</h2></div>`;
+                return;
+            }
+
+            // --- Update this specific block inside loadTournamentDetails ---
+// --- FIXED SLOTS LOGIC ---
+            const allRegsSnap = await getDocs(query(collection(db, "team_registrations"), 
+                where("tournamentId", "==", tournamentId), 
+                where("status", "==", "confirmed")));
+
+            const registeredCount = allRegsSnap.size; // This is how many teams are in
+            const maxTeams = tournamentData.maxTeams || 0;
+
+            // Update the UI counter
+            document.getElementById("tournament-slots").innerHTML = 
+                `<i class="fas fa-users"></i> ${registeredCount}/${maxTeams} Teams Registered`;
+
+            // ONLY show "Full" screen if registeredCount reaches or exceeds maxTeams
+            if (maxTeams > 0 && registeredCount >= maxTeams) {
+                registrationArea.innerHTML = `
+                    <div style="text-align:center; padding:40px 20px; background:var(--card-bg); border:2px solid #ffd700; border-radius:15px;">
+                        <i class="fas fa-users-slash" style="font-size: 3rem; color:#ffd700; margin-bottom:15px;"></i>
+                        <h2 style="font-family:var(--font-heading); color:#ffd700; margin:0;">TOURNAMENT FULL</h2>
+                        <p style="color:var(--grey-text); margin-top:10px;">All slots have been filled. Stay tuned for the next one!</p>
+                    </div>`;
+                return;
+            }
+
+            // --- 2. CHECK IF ALREADY REGISTERED ---
+            const existingRegQuery = query(collection(db, "team_registrations"), 
+                where("tournamentId", "==", tournamentId), 
+                where("allParticipants", "array-contains", user.uid));
+            const existingRegs = await getDocs(existingRegQuery);
+
+            if (!existingRegs.empty) {
+                const regData = existingRegs.docs[0].data();
+                if (regData.status === 'confirmed') {
+                    registrationArea.innerHTML = `
+                        <div style="text-align:center; padding:20px; background:#1a1a1a; border:1px solid #28a745; border-radius:12px;">
+                            <h2 style="color:#28a745;"><i class="fas fa-check-circle"></i> Registered!</h2>
+                            <button onclick="downloadTicket('${regData.teamName}', '${tournamentData.title}', 'FREE')" 
+                                    class="btn" style="background:#28a745; margin-top:10px; width:100%; justify-content:center;">
+                                <i class="fas fa-file-download"></i> DOWNLOAD PASS
+                            </button>
+                            <a href="community-details.html?id=${tournamentId}" class="btn" style="margin-top:10px; width:100%; justify-content:center;">Join Chat</a>
+                        </div>`;
+                    return;
+                }
+            }
+
+            // --- 3. FETCH USERS & FILTER REGISTERED PLAYERS ---
+            const leaderDoc = await getDoc(doc(db, "users", user.uid));
+            const savedPhone = leaderDoc.exists() ? leaderDoc.data().phone || "" : "";
+            const allUsersSnap = await getDocs(collection(db, "users"));
+            
+            const takenPlayers = new Set();
+            allRegsSnap.forEach(doc => {
+                const data = doc.data();
+                takenPlayers.add(data.leaderId);
+                if (data.allParticipants) data.allParticipants.forEach(id => takenPlayers.add(id));
+            });
+
+            const players = allUsersSnap.docs
+                .map(d => ({ uid: d.id, name: d.data().name || d.data().email }))
+                .filter(p => p.uid !== user.uid && !takenPlayers.has(p.uid)); // FILTER OUT TAKEN PLAYERS
+
+            // --- 4. GENERATE FREE FORM ---
+            // --- GENERATE FORM ---
+            registrationArea.innerHTML = `
+    <h2 style="font-family:var(--font-heading);">Squad Registration</h2>
+    
+    <div style="background:#25d366; padding:12px; border-radius:8px; margin-bottom:15px; text-align:center;">
+        <a href="${tournamentData.whatsappLink || '#'}" target="_blank" style="color:#fff; text-decoration:none; font-weight:bold; font-size:0.9rem;">
+            <i class="fab fa-whatsapp"></i> JOIN WHATSAPP COMMUNITY FOR UPDATES
+        </a>
+    </div>
+
+    <form id="register-form">
+        <label>Team Name</label><input type="text" id="team-name" required placeholder="Squad Name">
+        
+        <div style="background:rgba(40,167,69,0.1); padding:15px; border-radius:10px; margin-bottom:15px; border:1px solid #28a745;">
+            <p style="margin:0 0 5px; color:#28a745; font-weight:bold;">Leader (You)</p>
+            <input type="text" id="leader-ign" placeholder="Your In-Game Name" required style="margin-bottom:8px;">
+            <input type="text" id="leader-uid-game" placeholder="Your Game UID" required>
+        </div>
+
+        ${[1, 2, 3].map(num => `
+            <div style="background:#1a1a1a; padding:15px; border-radius:10px; margin-bottom:15px; border:1px solid #333;">
+                <p style="margin:0 0 5px; color:var(--grey-text); font-weight:bold;">Member ${num}</p>
+                <input type="text" class="member-search" placeholder="Search teammate..." data-target="member${num}" style="margin-bottom:8px;">
+                <select id="member${num}" class="member-select" required style="margin-bottom:8px;">
+                    <option value="">-- Select --</option>
+                </select>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <input type="text" id="member${num}-ign" placeholder="IGN" required>
+                    <input type="text" id="member${num}-uid" placeholder="UID" required>
+                </div>
+            </div>
+        `).join('')}
+
+        <div style="background:#111; padding:15px; border-radius:10px; margin-bottom:15px; border:1px solid #333;">
+            <p style="margin:0 0 10px; font-weight:bold; font-size:0.9rem;">Follow for Tournament Updates:</p>
+            <div style="display:flex; gap:10px;">
+                <a href="https://instagram.com/variantesports_" target="_blank" class="btn" style="background:#e1306c; flex:1; justify-content:center; margin-top:0;"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="https://youtube.com/@variantesports" target="_blank" class="btn" style="background:#ff0000; flex:1; justify-content:center; margin-top:0;"><i class="fab fa-youtube"></i> YouTube</a>
+            </div>
+        </div>
+
+        <div style="margin-bottom:20px; display:flex; align-items:center; gap:10px;">
+            <input type="checkbox" id="accept-terms" required style="width:20px; height:20px; cursor:pointer;">
+            <label for="accept-terms" style="cursor:pointer; font-size:0.85rem;">I accept the <a href="terms.html" target="_blank" style="color:var(--primary-color);">Terms & Conditions</a></label>
+        </div>
+        
+        <button type="submit" id="registerBtn" class="btn" style="background:#28a745; width:100%; justify-content:center; font-weight:bold;">CONFIRM FREE REGISTRATION</button>
+    </form>`;
+            
+
+// ADD THIS IMMEDIATELY AFTER THE HTML GENERATION
+// --- 4. PREPARE PLAYER LIST (Add this before populating dropdowns) ---
+
+            // --- 5. INITIALIZE DROPDOWNS ---
+            const memberSelects = document.querySelectorAll('.member-select');
+            const searchInputs = document.querySelectorAll('.member-search');
+
+            const populateOptions = (select, filter = "") => {
+                const cur = select.value;
+                select.innerHTML = '<option value="">-- Select --</option>';
+                // Use the filtered 'players' list we just created
+                players.filter(p => p.name.toLowerCase().includes(filter.toLowerCase())).forEach(p => {
+                    select.innerHTML += `<option value="${p.uid}">${p.name}</option>`;
+                });
+                select.value = cur;
+                preventDuplicates();
+            };
+
+            const preventDuplicates = () => {
+                const selected = Array.from(memberSelects).map(s => s.value).filter(Boolean);
+                memberSelects.forEach(select => {
+                    Array.from(select.options).forEach(opt => {
+                        if (opt.value) opt.disabled = selected.includes(opt.value) && select.value !== opt.value;
+                    });
+                });
+            };
+
+            // Fill dropdowns immediately and bind search events
+            memberSelects.forEach(s => { 
+                populateOptions(s); 
+                s.onchange = (e) => {
+                    preventDuplicates();
+                    checkTeammateStatus(e.target.value, e.target); 
+                };
+            });
+
+            searchInputs.forEach(input => {
+                input.oninput = (e) => populateOptions(document.getElementById(e.target.dataset.target), e.target.value);
+            });
+
+
+            // --- 5. SUBMISSION ---
+            document.getElementById("register-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if(!document.getElementById('accept-terms').checked) return alert("Please accept Terms & Conditions.");
+
+    const members = Array.from(document.querySelectorAll('.member-select')).map(s => s.value).filter(Boolean);
+    const teamNameValue = document.getElementById("team-name").value.trim();
+    const btn = document.getElementById('registerBtn');
+    
+    btn.disabled = true; 
+    btn.textContent = "Processing...";
+
+    try {
+        const allParticipants = [user.uid, ...members];
+        const playerDetails = [];
+
+        for (let i = 0; i < allParticipants.length; i++) {
+            const uid = allParticipants[i];
+            const uSnap = await getDoc(doc(db, "users", uid));
+            const uData = uSnap.exists() ? uSnap.data() : {};
+            
+            let ign, guid;
+            if (i === 0) {
+                // Correctly targets the Leader's IDs
+                ign = document.getElementById("leader-ign").value;
+                guid = document.getElementById("leader-uid-game").value;
+            } else {
+                // Correctly targets member1, member2, member3 IDs
+                ign = document.getElementById(`member${i}-ign`).value;
+                guid = document.getElementById(`member${i}-uid`).value;
+            }
+
+            playerDetails.push({
+                uid: uid,
+                ign: ign || "N/A",
+                gameUid: guid || "N/A",
+                phone: uData.phone || "N/A" 
+            });
+        }
+
+        const regRef = doc(collection(db, "team_registrations"));
+        await setDoc(regRef, {
+            leaderId: user.uid,
+            members,
+            allParticipants,
+            teamName: teamNameValue,
+            tournamentId,
+            tournamentName: tournamentData.title,
+            playerDetails, 
+            status: 'confirmed', 
+            registeredAt: serverTimestamp()
+        });
+
+        await updateDoc(doc(db, "communities", tournamentId), {
+            members: arrayUnion(...allParticipants)
+        });
+
+        // --- NEW: SEND NOTIFICATION TO ALL SQUAD MEMBERS ---
+const notificationData = {
+    message: `You have been registered for ${tournamentData.title}! Team: ${teamNameValue}`,
+    link: `tournament.html?id=${tournamentId}`,
+    timestamp: serverTimestamp(),
+    isRead: false,
+    type: 'registration'
+};
+
+// Send notification to the Leader
+await addDoc(collection(db, "users", user.uid, "user_notifications"), notificationData);
+
+// Send notification to all selected Teammates
+for (const memberUid of members) {
+    if (memberUid) {
+        await addDoc(collection(db, "users", memberUid, "user_notifications"), notificationData);
+    }
+}
+
+        // SUCCESS UI
+        registrationArea.innerHTML = `
+            <div style="text-align:center; padding:30px; background:var(--card-bg); border:3px solid #28a745; border-radius:15px;">
+                <i class="fas fa-check-circle" style="font-size: 5rem; color:#28a745; margin-bottom:20px;"></i>
+                <h2 style="color:#28a745;">SUCCESS!</h2>
+                <button onclick='downloadTicket("${teamNameValue}", "${tournamentData.title}", "FREE", ${JSON.stringify(playerDetails)})' 
+                        class="btn" style="background:#28a745; margin-top:20px; width:100%; justify-content:center; font-weight:700;">
+                    <i class="fas fa-file-download"></i> DOWNLOAD ENTRY PASS
+                </button>
+                <a href="community-details.html?id=${tournamentId}" class="btn" style="background:#007bff; margin-top:10px; width:100%; justify-content:center;">JOIN CHAT</a>
+            </div>`;
+
+    } catch (err) { 
+        console.error(err);
+        alert("Registration failed: " + err.message); 
+        btn.disabled = false; 
+    }
+});
+        });
+        loadTournamentDetails();
+        
+    </script>
+    <script>
+    window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        preloader.style.opacity = '0';
+        preloader.style.visibility = 'hidden';
+    });
+</script>
+</body>
+</html>

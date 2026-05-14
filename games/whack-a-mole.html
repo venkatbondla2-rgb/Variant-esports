@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whack-A-Mole - Variant Esports</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root { --primary:#ff0057; --bg:#0d0d0d; --card:#1a1a1a; }
+
+body{
+background:var(--bg);
+color:#eee;
+font-family:'Poppins',sans-serif;
+text-align:center;
+margin:0;
+padding-top:100px;
+}
+
+/* HEADER */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+background:#111;
+border-bottom:1px solid #333;
+width:100%;
+position:fixed;
+top:0;
+left:0;
+z-index:1001;
+box-sizing:border-box;
+}
+
+.logo img{height:40px;cursor:pointer;}
+
+.menu-btn{
+font-size:24px;
+cursor:pointer;
+padding:10px;
+color:#fff;
+}
+
+/* SIDEBAR */
+.sidebar{
+position:fixed;
+top:0;
+left:-100%;
+width:220px;
+height:100%;
+background:#111;
+padding-top:60px;
+transition:0.3s;
+z-index:1002;
+}
+
+.sidebar.active{left:0;}
+
+.sidebar a{
+display:block;
+padding:12px 20px;
+border-bottom:1px solid #333;
+color:#fff;
+text-decoration:none;
+}
+
+.sidebar a:hover{background:#222;}
+
+.close-btn{
+position:absolute;
+top:15px;
+right:15px;
+font-size:22px;
+cursor:pointer;
+color:#fff;
+}
+
+/* GAME */
+.game-container{
+max-width:600px;
+margin:0 auto;
+padding:20px;
+}
+
+.score-board{
+font-size:2rem;
+color:var(--primary);
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+max-width:500px;
+margin:0 auto;
+}
+
+.hole{
+background:#333;
+height:120px;
+border-radius:50%;
+position:relative;
+overflow:hidden;
+border:4px solid #222;
+box-shadow:inset 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.mole{
+width:80%;
+height:80%;
+background:#a0522d;
+border-radius:50% 50% 20% 20%;
+position:absolute;
+bottom:-100%;
+left:10%;
+transition:bottom 0.2s;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:2rem;
+}
+
+.hole.up .mole{bottom:10%;}
+
+button{
+background:var(--primary);
+color:white;
+border:none;
+padding:15px 30px;
+border-radius:8px;
+cursor:pointer;
+font-size:1.2rem;
+font-weight:bold;
+margin-top:20px;
+}
+
+/* FOOTER */
+footer{
+position:relative;
+width:100%;
+text-align:center;
+padding:15px;
+border-top:1px solid #333;
+background:#0d0d0d;
+color:#aaa;
+margin-top:40px;
+box-sizing:border-box;
+}
+
+/* AD BANNER */
+#fixed-banner{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+text-align:center;
+z-index:1000;
+}
+
+/* AD LOCK */
+#ad-lock-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.98);
+z-index:9999;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<div style="display:flex;align-items:center;gap:15px;">
+<div class="menu-btn" id="menuBtn">☰</div>
+<div class="logo" onclick="window.location.href='../index.html'">
+<img src="../images/variant-logo.png" alt="Variant Esports Logo">
+</div>
+</div>
+</header>
+
+<!-- SIDEBAR -->
+<div id="sidebar" class="sidebar">
+<span class="close-btn" id="closeSidebar">×</span>
+<a href="../dashboard.html">Dashboard</a>
+<a href="../index.html">Tournaments</a>
+<a href="../privacy.html">Privacy Policy</a>
+<a href="../terms.html">Terms & Conditions</a>
+<a href="../about.html">About</a>
+<a href="../games.html">Games</a>
+</div>
+
+<!-- AD LOCK -->
+<div id="ad-lock-overlay">
+<h2 style="color:var(--primary);font-size:2rem;">Unlock for 24 Hours!</h2>
+<p>Watch a 30s ad to play unlimited Whack-A-Mole.</p>
+
+<a href="https://omg10.com/4/9794818" target="_blank" id="unlock-btn"
+style="background:var(--primary);color:white;padding:15px 40px;text-decoration:none;border-radius:8px;font-weight:bold;">
+Watch Ad to Unlock
+</a>
+
+<div id="countdown-wrapper" style="display:none;margin-top:20px;">
+<p>Verifying... Stay on ad page.</p>
+<h3 id="countdown-timer" style="font-size:3rem;color:var(--primary);">30</h3>
+</div>
+</div>
+
+<!-- GAME -->
+<div class="game-container">
+<h1>Whack-A-Mole</h1>
+
+<div class="score-board">
+Score: <span id="score">0</span>
+</div>
+
+<div class="grid" id="grid">
+<div class="hole"><div class="mole">🐹</div></div>
+<div class="hole"><div class="mole">🐹</div></div>
+<div class="hole"><div class="mole">🐹</div></div>
+<div class="hole"><div class="mole">🐹</div></div>
+<div class="hole"><div class="mole">🐹</div></div>
+<div class="hole"><div class="mole">🐹</div></div>
+</div>
+
+<button id="start-btn">Start Game</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2025 Variant Esports. All rights reserved.</p>
+</footer>
+
+<!-- BANNER AD -->
+<div id="fixed-banner">
+<script type="text/javascript">
+atOptions={
+'key':'db71859f7c9a577a84024692db7e4a94',
+'format':'iframe',
+'height':50,
+'width':320,
+'params':{}
+};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/db71859f7c9a577a84024692db7e4a94/invoke.js"></script>
+</div>
+
+<script>
+
+const sidebar=document.getElementById("sidebar");
+document.getElementById("menuBtn").onclick=()=>sidebar.classList.add("active");
+document.getElementById("closeSidebar").onclick=()=>sidebar.classList.remove("active");
+
+/* GAME */
+const holes=document.querySelectorAll('.hole');
+const scoreBoard=document.querySelector('#score');
+const moles=document.querySelectorAll('.mole');
+const startBtn=document.querySelector('#start-btn');
+
+let lastHole;
+let timeUp=false;
+let score=0;
+
+function randomTime(min,max){
+return Math.round(Math.random()*(max-min)+min);
+}
+
+function randomHole(holes){
+const idx=Math.floor(Math.random()*holes.length);
+const hole=holes[idx];
+if(hole===lastHole) return randomHole(holes);
+lastHole=hole;
+return hole;
+}
+
+function peep(){
+const time=randomTime(500,1000);
+const hole=randomHole(holes);
+
+hole.classList.add('up');
+
+setTimeout(()=>{
+hole.classList.remove('up');
+if(!timeUp) peep();
+},time);
+}
+
+function startGame(){
+scoreBoard.textContent=0;
+timeUp=false;
+score=0;
+
+peep();
+
+setTimeout(()=>timeUp=true,15000);
+}
+
+function bonk(e){
+if(!e.isTrusted) return;
+
+score++;
+this.parentNode.classList.remove('up');
+scoreBoard.textContent=score;
+}
+
+moles.forEach(mole=>mole.addEventListener('click',bonk));
+startBtn.onclick=startGame;
+
+/* AD LOCK */
+const LOCK_KEY="variant_mole_access";
+const adOverlay=document.getElementById('ad-lock-overlay');
+const unlockBtn=document.getElementById('unlock-btn');
+const timerWrapper=document.getElementById('countdown-wrapper');
+const timerText=document.getElementById('countdown-timer');
+
+function checkAccess(){
+const lastAccess=localStorage.getItem(LOCK_KEY);
+const now=new Date().getTime();
+
+if(!lastAccess || (now-lastAccess>24*60*60*1000)){
+adOverlay.style.display="flex";
+}else{
+adOverlay.style.display="none";
+}
+}
+
+unlockBtn.onclick=()=>{
+unlockBtn.style.display="none";
+timerWrapper.style.display="block";
+
+let timeLeft=30;
+
+const itv=setInterval(()=>{
+timeLeft--;
+timerText.innerText=timeLeft;
+
+if(timeLeft<=0){
+clearInterval(itv);
+localStorage.setItem(LOCK_KEY,new Date().getTime());
+adOverlay.style.display="none";
+}
+},1000);
+};
+
+checkAccess();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <title>Variant esports - Admin Dashboard</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9MVS8VR4ZH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9MVS8VR4ZH');
+</script>
+  <style>
+    body { background: #111; color: #eee; font-family: sans-serif; margin: 0; padding: 0; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background-color: #111; border-bottom: 1px solid #333; }
+    .logo img { height: 40px; }
+    h1, h2, h3 { color: #ff0057; }
+    .container { padding: 20px; }
+    .card { background: #222; padding: 20px; border-radius: 12px; margin: 20px 0; }
+    input, select, textarea, button { padding: 10px; margin: 5px 0; border: none; border-radius: 6px; width: 100%; box-sizing: border-box; background: #333; color: #fff; }
+    button { background: #ff0057; color: #fff; cursor: pointer; transition: background 0.2s; }
+    button:hover { background: #e6004d; }
+    button:disabled { background: #555; cursor: not-allowed; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #444; padding: 12px; text-align: left; }
+    th { background: #333; }
+    img { max-height: 60px; border-radius: 6px; }
+    .sidebar { position: fixed; top: 0; left: -100%; width: 220px; height: 100%; background: #111; padding-top: 60px; transition: 0.3s; z-index: 1000; }
+    .sidebar a { display: block; padding: 12px 20px; color: #fff; text-decoration: none; border-bottom: 1px solid #333; }
+    .sidebar a:hover { background: #222; }
+    .sidebar.active { left: 0; }
+    .close-btn { position: absolute; top: 15px; right: 15px; font-size: 22px; cursor: pointer; color: #fff;}
+          .menu-btn {
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+            cursor: pointer;
+            }
+            .menu-btn:active, .menu-btn:focus {
+            background: #cc0450;
+            }
+    
+    .action-btn { width: auto; padding: 8px 12px; font-size: 0.9em; margin: 0 5px; }
+    .approve-btn { background-color: #28a745; }
+    .reject-btn { background-color: #dc3545; }
+    .edit-btn { background-color: #007bff; }
+    .qr-management input { margin-bottom: 10px; }
+
+    /* Modal Styles */
+    .modal { display: none; position: fixed; z-index: 1001; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.7); }
+    .modal-content { background-color: #222; margin: 10% auto; padding: 20px; border: 1px solid #888; width: 80%; max-width: 500px; border-radius: 12px; }
+    .modal-close { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+
+    /* --- Preloader: Controller Assemble Animation --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader-container {
+    position: relative;
+    width: 150px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-controller {
+    font-size: 80px;
+    color: var(--light-text);
+    animation: pulse-controller 2s infinite ease-in-out 1.2s; /* Pulse starts after dots arrive */
+}
+
+.loader-dot {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0;
+    animation: move-to-controller 1.2s infinite ease-in-out;
+}
+
+.loader-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.loader-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes move-to-controller {
+    0% {
+        transform: translateX(-80px) scale(0.5);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    75% {
+        transform: translateX(0px) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0px) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse-controller {
+    0%, 100% {
+        transform: scale(1);
+        color: var(--light-text);
+    }
+    50% {
+        transform: scale(1.1);
+        color: var(--primary-color);
+    }
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex; align-items:center; gap:15px;">
+      <div class="menu-btn" id="menuBtn">☰</div>
+      <div class="logo" onclick="window.location.href='index.html'"><img src="images/variant-logo.png" alt="Logo"/></div>
+    </div>
+    <button id="viewRegistrationsBtn" style="width: auto; padding: 10px 20px;">View Registrations</button>
+  </header>
+  <div id="sidebar" class="sidebar">
+        <span class="close-btn" id="closeSidebar">&times;</span>
+        <div id="sidebar-auth-links"></div>
+        <a href="index.html">Tournaments</a>
+        <a href="communities.html">Community</a>
+        <a href="games.html">Games</a>
+        <a href="brackets.html">Brackets</a>
+        <a href="buy-coins.html">Buy Coins</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="about.html">About</a>
+  </div>
+
+  <div class="container">
+    <h1>Admin Dashboard</h1>
+    
+    <div class="card">
+        <h2>Admin Info</h2>
+        <p><strong>Name:</strong> <span id="admin-name"></span></p>
+        <p><strong>Email:</strong> <span id="admin-email"></span></p>
+    </div>
+
+    <div class="card">
+        <h2>Review Payment Requests</h2>
+        <table>
+            <thead> 
+                <tr> 
+                    <th>User</th> 
+                    <th>Amount</th> 
+                    <th>UTR</th> 
+                    <th>Actions</th> 
+                </tr> 
+            </thead>
+            <tbody id="payment-requests-list"> 
+                <tr><td colspan="4">Loading requests...</td></tr> </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Manage Users</h2>
+        <table>
+            <thead> <tr> <th>User Name</th> <th>Email</th> <th>Coins</th> <th>Actions</th> </tr> </thead>
+            <tbody id="user-list"> <tr><td colspan="4">Loading users...</td></tr> </tbody>
+        </table>
+    </div>
+
+    <div class="card qr-management">
+        <h2>Manage Payment Details</h2>
+        <label for="qr-25">QR Code URL for ₹25</label> <input type="text" id="qr-25" placeholder="Image URL">
+        <label for="upi-25">UPI ID for ₹25</label> <input type="text" id="upi-25" placeholder="upi@id">
+        
+        <label for="qr-120">QR Code URL for ₹120</label> <input type="text" id="qr-120" placeholder="Image URL">
+        <label for="upi-120">UPI ID for ₹120</label> <input type="text" id="upi-120" placeholder="upi@id">
+
+        <label for="qr-240">QR Code URL for ₹240</label> <input type="text" id="qr-240" placeholder="Image URL">
+        <label for="upi-240">UPI ID for ₹240</label> <input type="text" id="upi-240" placeholder="upi@id">
+
+        <label for="qr-450">QR Code URL for ₹450</label> <input type="text" id="qr-450" placeholder="Image URL">
+        <label for="upi-450">UPI ID for ₹450</label> <input type="text" id="upi-450" placeholder="upi@id">
+
+        <button id="save-qr-btn">Save Payment Details</button>
+    </div>
+
+    <div class="card" style="border: 1px solid #28a745;">
+    <h2><i class="fas fa-link"></i> UPI Link Generator</h2>
+    <p style="font-size: 0.8rem; color: #aaa;">Use this to create links that bypass the ₹2,000 gallery limit.</p>
+    
+    <label>Recipient UPI ID</label>
+    <input type="text" id="gen-upi" placeholder="e.g., thingsmuzic-1@oksbi">
+    
+    <label>Amount (₹)</label>
+    <input type="number" id="gen-amount" placeholder="e.g., 2500">
+    
+    <button id="generateLinkBtn" style="background: #28a745;">Generate Link</button>
+    
+    <div id="link-result" style="margin-top: 15px; display: none;">
+        <label>Your Generated Link:</label>
+        <input type="text" id="final-link" readonly style="background: #111; color: #06d6a0;">
+        <button onclick="copyGeneratedLink()" style="background: #444; width: auto; padding: 5px 15px;">Copy Link</button>
+    </div>
+</div>
+
+    <div class="card">
+      <h2>Add Tournament</h2>
+      <input type="text" id="title" placeholder="Tournament Title" required>
+      <input type="text" id="game" placeholder="Game Name (e.g. BGMI, Valorant)" required>
+      <input type="date" id="date" required>
+      <input type="text" id="posterUrl" placeholder="Poster Image URL (optional)">
+      <input type="file" id="posterFile" accept="image/*">
+      <input type="text" id="prizepool" placeholder="Prize Pool (e.g. 10000)">
+      <input type="number" id="coinCost" placeholder="Entry Fee (in coins)" min="0" required>
+      <input type="number" id="maxTeams" placeholder="Max Teams (e.g., 32)" min="2">
+      <textarea id="description" placeholder="Tournament Description"></textarea>
+
+      <label>Early Bird Discount (%)</label>
+<input type="number" id="discountPercentage" placeholder="e.g., 20" min="0" max="100">
+
+<label>Early Bird Deadline</label>
+<input type="date" id="earlyBirdDate">
+<hr style="border: 0.5px solid #333; margin: 20px 0;">
+<h3><i class="fas fa-percentage"></i> Early Bird Payment Details</h3>
+<label>Early Bird UPI ID</label>
+<input type="text" id="earlyBirdUPI" placeholder="e.g., sale@upi">
+<label>Early Bird QR Image URL</label>
+<input type="text" id="earlyBirdQR" placeholder="Link to early bird QR image">
+
+<hr style="border: 0.5px solid #333; margin: 20px 0;">
+<h3><i class="fas fa-wallet"></i> Standard Payment Details</h3>
+<label>Normal UPI ID</label>
+<input type="text" id="normalUPI" placeholder="e.g., variant@upi">
+<label>Normal QR Image URL</label>
+<input type="text" id="normalQR" placeholder="Link to normal QR image">
+<label>Early Bird Pay Link (upi://pay...)</label>
+<input type="text" id="earlyBirdLink" placeholder="Paste generated Early Bird UPI link">
+
+<label>Normal Pay Link (upi://pay...)</label>
+<input type="text" id="normalLink" placeholder="Paste generated Normal UPI link">
+
+<label>Registration Window Status</label>
+<select id="regStatus">
+    <option value="soon">Opens Soon</option>
+    <option value="open">Open Now</option>
+    <option value="closed">Registration Closed</option>
+</select>
+
+      <select id="status"> <option value="upcoming">Upcoming</option> <option value="ongoing">Ongoing</option> <option value="completed">Completed</option> </select>
+      <button id="addBtn">➕ Add Tournament & Notify Users</button>
+    </div>
+
+   <div class="card">
+      <h2>Manage Live Stream</h2>
+      <select id="liveStreamTournamentSelect"></select>
+      <select id="streamTitleSelect" style="margin-top: 10px;">
+        <option value="WE ARE LIVE">Live</option>
+        <option value="LATEST TRAILER">Trailer</option>
+        <option value="LATEST VIDEO">Latest Video</option>
+        <option value="HIGHLIGHT REEL">Reel</option>
+      </select>
+      <input type="text" id="streamUrl" placeholder="Paste YouTube or Twitch Embed URL Here" required>
+      <button id="setStreamBtn">🚀 Go Live / Update Stream</button>
+      <button id="stopStreamBtn" style="background-color:#dc3545;">🛑 Stop Stream</button>
+    </div>
+
+
+    <div class="card">
+      <h2>Manage Tournaments</h2>
+      <table>
+        <thead> <tr> <th>Poster</th> <th>Title</th> <th>Game</th> <th>Date</th> <th>Prize Pool</th> <th>Status</th> <th>Actions</th> </tr> </thead>
+        <tbody id="tournament-list"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Manage Tournament Brackets</h2>
+      <select id="bracketTournamentSelect"></select>
+      <div id="bracket-creation-area" style="display:none; margin-top: 15px;">
+        <select id="bracketTypeSelect" style="margin-top: 10px;">
+          <option value="single-elimination">Single Elimination</option>
+          <option value="battle-royale">Battle Royale</option>
+        </select>
+        <div id="bracket-options"></div>
+        <button id="generateBracketBtn" style="margin-top:10px;">Generate from Registrations</button>
+        <button id="manualInputBtn" style="margin-top:10px;">Show Manual Team Input</button>
+      </div>
+      <div id="manualInputArea" style="display:none; margin-top:20px;">
+          <h3>Enter Teams Manually</h3>
+          <textarea id="manualTeamsText" placeholder="Enter one team name per line..." style="height: 150px;"></textarea>
+          <button id="createManualBracketBtn">Create Manual Bracket</button>
+      </div>
+      <div id="bracketManagementArea" style="margin-top:20px;"></div>
+    </div>
+  </div>
+
+ <div class="card">
+            <h2>Send Custom Notification</h2>
+            <form id="notification-form">
+                <input type="text" id="notificationMessage" placeholder="Notification Message" required>
+                <input type="text" id="notificationLink" placeholder="Optional Link (e.g., wallet.html)">
+                <button type="submit" id="sendNotificationBtn">Send to All Users</button>
+            </form>
+        </div>
+
+
+  <div id="editTournamentModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" id="closeTournamentModal">&times;</span>
+      <h2>Edit Tournament</h2>
+      <input type="hidden" id="edit-tournament-id">
+      <label>Title</label><input type="text" id="edit-title">
+      <label>Game</label><input type="text" id="edit-game">
+      <label>Date</label><input type="date" id="edit-date">
+      <label>Prize Pool</label><input type="text" id="edit-prizepool">
+      <label>Entry Fee (Coins)</label><input type="number" id="edit-coinCost" min="0">
+      <label>Max Teams</label><input type="number" id="edit-maxTeams" min="2">
+      <label>Description</label><textarea id="edit-description"></textarea>
+      
+      <hr style="border: 0.5px solid #333; margin: 15px 0;">
+      <h3>Edit Payment Details</h3>
+      <label>Early Bird UPI</label><input type="text" id="edit-earlyBirdUPI">
+      <label>Early Bird QR URL</label><input type="text" id="edit-earlyBirdQR">
+      <label>Normal UPI</label><input type="text" id="edit-normalUPI">
+      <label>Normal QR URL</label><input type="text" id="edit-normalQR">
+      
+      <label>Early Bird Pay Link (upi://pay...)</label>
+      <input type="text" id="edit-earlyBirdLink">
+      <label>Normal Pay Link (upi://pay...)</label>
+      <input type="text" id="edit-normalLink">
+      <label>Registration Window Status</label>
+<select id="edit-regStatus">
+    <option value="soon">Opens Soon</option>
+    <option value="open">Open Now</option>
+    <option value="closed">Registration Closed</option>
+</select>
+
+      <button id="saveTournamentChangesBtn">Save Changes</button>
+    </div>
+</div>
+
+  <div id="editUserModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" id="closeUserModal">&times;</span>
+        <h2>Edit User Coins</h2>
+        <input type="hidden" id="edit-user-id">
+        <p>User: <span id="edit-user-name"></span></p>
+        <p>Current Coins: <span id="edit-user-current-coins"></span></p>
+        <label>New Coin Balance</label>
+        <input type="number" id="edit-user-coins" min="0">
+        <button id="saveUserChangesBtn">Save Coin Balance</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Verify Team Registrations (Direct UPI)</h2>
+    <table>
+        <thead>
+            <tr><th>Team</th><th>UTR</th><th>Amount</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="pending-reg-list"></tbody>
+    </table>
+</div>
+
+
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { 
+    collection, onSnapshot, query, where, doc, updateDoc, getDoc, setDoc, 
+    runTransaction, addDoc, getDocs, deleteDoc, serverTimestamp, orderBy,
+    arrayUnion, increment 
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    const storage = getStorage();
+
+    // --- Global Elements ---
+    const sidebar = document.getElementById("sidebar");
+    const menuBtn = document.getElementById("menuBtn");
+    const closeSidebar = document.getElementById("closeSidebar");
+    const adminNameEl = document.getElementById("admin-name");
+    const adminEmailEl = document.getElementById("admin-email");
+    const viewRegistrationsBtn = document.getElementById('viewRegistrationsBtn');
+    
+    // --- Initial Setup ---
+    menuBtn.addEventListener("click", () => sidebar.classList.add("active"));
+    closeSidebar.addEventListener("click", () => sidebar.classList.remove("active"));
+    if (viewRegistrationsBtn) {
+      viewRegistrationsBtn.addEventListener('click', () => window.location.href = 'view-registrations.html');
+    }
+    
+    // --- Auth State Change ---
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        document.body.innerHTML = "<p style='text-align:center; padding: 50px;'>⚠️ Please <a href='login.html'>login</a> as admin.</p>";
+        return;
+      }
+      const uSnap = await getDoc(doc(db, "users", user.uid));
+      if (!uSnap.exists() || uSnap.data().isAdmin !== true) {
+        document.body.innerHTML = "<p style='text-align:center; padding: 50px;'>❌ Access Denied: Admins only.</p>";
+        return;
+      }
+      
+      const userData = uSnap.data();
+      adminNameEl.textContent = userData.name || "Unknown Admin";
+      adminEmailEl.textContent = userData.email || user.email;
+
+      initializePaymentManagement();
+      initializeUserManagement();
+      initializeTournamentManagement();
+      initializeLiveStreamManagement(); // Changed from LiveScore
+      initializeBracketManagement();
+      initializeCustomNotifications();
+      initializePendingRegistrations();
+
+    });
+
+    // --- UPI LINK GENERATOR LOGIC ---
+document.getElementById('generateLinkBtn').onclick = () => {
+    const upi = document.getElementById('gen-upi').value.trim();
+    const amount = document.getElementById('gen-amount').value.trim();
+    const tournamentTitle = document.getElementById('title').value.trim() || "Tournament";
+
+    if (!upi || !amount) return alert("Please enter UPI ID and Amount.");
+
+    // Format the UPI link
+    const cleanTitle = tournamentTitle.replace(/\s+/g, '_');
+    const link = `upi://pay?pa=${upi}&pn=VariantEsports&am=${amount}&cu=INR&tn=Entry_${cleanTitle}`;
+
+    document.getElementById('final-link').value = link;
+    document.getElementById('link-result').style.display = 'block';
+};
+
+window.copyGeneratedLink = () => {
+    const linkInput = document.getElementById('final-link');
+    linkInput.select();
+    navigator.clipboard.writeText(linkInput.value);
+    alert("Link copied! Now paste this into the 'Pay Link' box below.");
+};
+
+
+
+    function initializeCustomNotifications() {
+            const form = document.getElementById('notification-form');
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const sendBtn = document.getElementById('sendNotificationBtn');
+                sendBtn.disabled = true;
+                sendBtn.textContent = "Sending...";
+
+                try {
+                    const message = document.getElementById('notificationMessage').value;
+                    const link = document.getElementById('notificationLink').value;
+                    if (!message) throw new Error("Message cannot be empty.");
+
+                    const usersSnapshot = await getDocs(collection(db, "users"));
+                    if (usersSnapshot.empty) throw new Error("No users found to notify.");
+
+                    const notificationPromises = [];
+                    const notification = {
+                        message: message,
+                        link: link || null,
+                        timestamp: serverTimestamp(),
+                        isRead: false
+                    };
+                    usersSnapshot.forEach(userDoc => {
+                        notificationPromises.push(addDoc(collection(db, "users", userDoc.id, "user_notifications"), notification));
+                    });
+
+                    await Promise.all(notificationPromises);
+                    alert(`Successfully sent notification to ${usersSnapshot.size} users.`);
+                    form.reset();
+                } catch (error) {
+                    alert(`Failed to send notification: ${error.message}`);
+                } finally {
+                    sendBtn.disabled = false;
+                    sendBtn.textContent = "Send to All Users";
+                }
+            });
+        }
+
+       function initializePendingRegistrations() {
+    const listEl = document.getElementById('pending-reg-list');
+    // Query must match the collection and status saved in tournament.html
+    const q = query(collection(db, "team_registrations"), where("status", "==", "pending_verification"));
+    
+    onSnapshot(q, (snapshot) => {
+        listEl.innerHTML = snapshot.empty ? "<tr><td colspan='4'>No pending verifications.</td></tr>" : "";
+        snapshot.forEach(regDoc => {
+            const data = regDoc.data();
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${data.teamName}</td>
+                <td>${data.utr || 'N/A'}</td>
+                <td>₹${data.amountPaid}</td>
+                <td>
+                    <button class="approve-btn" onclick="approveTeam('${regDoc.id}')">Approve</button>
+                    <button class="reject-btn" onclick="rejectTeam('${regDoc.id}')">Reject</button>
+                </td>
+            `;
+            listEl.appendChild(row);
+        });
+    });
+}
+
+
+
+window.rejectTeam = async (regId) => {
+    const reason = prompt("Enter the reason for rejection (e.g., Invalid UTR):");
+    if (!reason) return; 
+
+    try {
+        const regRef = doc(db, "team_registrations", regId);
+        const regSnap = await getDoc(regRef);
+        const data = regSnap.data();
+
+        // 1. Update the registration status so it shows on tournament.html
+        await updateDoc(regRef, { 
+            status: 'rejected', 
+            rejectionReason: reason,
+            rejectedAt: serverTimestamp() 
+        });
+
+        // 2. Send notification to every teammate
+        const notificationPromises = data.allParticipants.map(pUid => {
+            const notifRef = collection(db, "users", pUid, "user_notifications");
+            return addDoc(notifRef, {
+                message: `❌ Registration for ${data.tournamentName} rejected. Reason: ${reason}`,
+                link: `tournament.html?id=${data.tournamentId}`,
+                timestamp: serverTimestamp(),
+                isRead: false
+            });
+        });
+        await Promise.all(notificationPromises);
+        
+        alert("Registration rejected and teammates notified!");
+    } catch (error) {
+        console.error("Rejection Error:", error);
+        alert("Failed to reject. Check permissions.");
+    }
+};
+// admin-dashboard.html logic update
+window.approveTeam = async (regId) => {
+    try {
+        const regRef = doc(db, "team_registrations", regId);
+        const regSnap = await getDoc(regRef);
+        if (!regSnap.exists()) throw new Error("Registration not found.");
+        const data = regSnap.data();
+
+        await runTransaction(db, async (t) => {
+            // 1. Confirm Registration
+            t.update(regRef, { status: 'confirmed' });
+
+            // 2. Grant Community Access
+            const commRef = doc(db, "communities", data.tournamentId);
+            t.update(commRef, { members: arrayUnion(...data.allParticipants) });
+
+            // 3. Notify Every Teammate (Grouped)
+            for (const pUid of data.allParticipants) {
+                const notifRef = doc(db, "users", pUid, "user_notifications", `confirmed_${data.tournamentId}`);
+                t.set(notifRef, {
+                    message: `Registration confirmed for ${data.tournamentName}!`,
+                    link: `community-details.html?id=${data.tournamentId}`,
+                    timestamp: serverTimestamp(),
+                    isRead: false,
+                    type: "confirmed_reg"
+                });
+            }
+        });
+        alert("Team approved and added to community!");
+    } catch (error) {
+        console.error("Approve failed:", error);
+        alert(`Error: ${error.message}`);
+    }
+};
+
+window.rejectTeam = async (regId) => {
+    const reason = prompt("Enter the reason for rejection:");
+    if (!reason) return; 
+
+    try {
+        // Create the reference using 'doc'
+        const regRef = doc(db, "team_registrations", regId);
+        
+        // Update the status - DO NOT DELETE the document
+        await updateDoc(regRef, { 
+            status: 'rejected', 
+            rejectionReason: reason,
+            rejectedAt: serverTimestamp() 
+        });
+        
+        alert("Status changed to Rejected. The user can now see the reason.");
+    } catch (error) {
+        console.error("Update failed:", error);
+        alert("Failed to change status. Check browser console for errors.");
+    }
+};
+    
+    
+    // --- PAYMENT MANAGEMENT (UPDATED) ---
+    function initializePaymentManagement() {
+        const paymentRequestsList = document.getElementById('payment-requests-list');
+        const saveQrBtn = document.getElementById('save-qr-btn');
+        loadPendingPayments(paymentRequestsList);
+        loadQrCodeSettings();
+        
+        // UPDATED Save Button Logic
+        saveQrBtn.addEventListener('click', async () => {
+            const paymentData = {
+                'qr_25': document.getElementById('qr-25').value, 'qr_120': document.getElementById('qr-120').value,
+                'qr_240': document.getElementById('qr-240').value, 'qr_450': document.getElementById('qr-450').value,
+                'upi_25': document.getElementById('upi-25').value, 'upi_120': document.getElementById('upi-120').value,
+                'upi_240': document.getElementById('upi-240').value, 'upi_450': document.getElementById('upi-450').value
+            };
+            await setDoc(doc(db, "app_settings", "payment_qrcodes"), paymentData, { merge: true });
+            alert("Payment Details saved!");
+        });
+
+        paymentRequestsList.addEventListener('click', async (e) => {
+            const ticketId = e.target.dataset.id; if (!ticketId) return;
+            if (e.target.classList.contains('approve-btn')) await handleApproval(ticketId);
+            else if (e.target.classList.contains('reject-btn')) {
+                await updateDoc(doc(db, "payment_tickets", ticketId), { status: "rejected" });
+                alert('Request rejected.');
+            }
+        });
+    }
+
+    // UPDATED to remove Proof column
+    function loadPendingPayments(listElement) {
+        const q = query(collection(db, "payment_tickets"), where("status", "==", "pending"));
+        onSnapshot(q, (snapshot) => {
+            // Colspan updated to 4
+            listElement.innerHTML = snapshot.empty ? `<tr><td colspan="4">No pending requests.</td></tr>` : "";
+            snapshot.forEach(docSnap => {
+                const ticket = docSnap.data();
+                const row = document.createElement('tr');
+                // Removed the proofLink and the <td> for it
+                row.innerHTML = `
+                    <td>${ticket.userName || ticket.userId.slice(0,8)}</td>
+                    <td>₹${ticket.amount} for ${ticket.coins} coins</td>
+                    <td>${ticket.utr}</td>
+                    <td>
+                        <button class="action-btn approve-btn" data-id="${docSnap.id}">Approve</button>
+                        <button class="action-btn reject-btn" data-id="${docSnap.id}">Reject</button>
+                    </td>`;
+                listElement.appendChild(row);
+            });
+        });
+    }
+
+    async function handleApproval(ticketId) {
+        const ticketRef = doc(db, "payment_tickets", ticketId);
+        try {
+            await runTransaction(db, async (t) => {
+                const ticketDoc = await t.get(ticketRef);
+                if (!ticketDoc.exists() || ticketDoc.data().status !== 'pending') throw "Ticket unavailable.";
+                const d = ticketDoc.data(); const userRef = doc(db, "users", d.userId);
+                const userDoc = await t.get(userRef);
+                const newCoins = (userDoc.data()?.coins || 0) + d.coins;
+                t.update(userRef, { coins: newCoins });
+                t.update(ticketRef, { status: "approved" });
+                t.set(doc(collection(db, "users", d.userId, "transactions")), { type: `Coin Purchase`, amount: d.coins, timestamp: new Date() });
+            });
+            alert('Payment approved!');
+        } catch (error) { console.error("Transaction failed: ", error); alert("Approval failed."); }
+    }
+
+    // UPDATED to load QR and UPI fields
+    async function loadQrCodeSettings() {
+        const docSnap = await getDoc(doc(db, "app_settings", "payment_qrcodes"));
+        if (docSnap.exists()) {
+            const d = docSnap.data();
+            document.getElementById('qr-25').value = d['qr_25'] || ''; 
+            document.getElementById('qr-120').value = d['qr_120'] || '';
+            document.getElementById('qr-240').value = d['qr_240'] || ''; 
+            document.getElementById('qr-450').value = d['qr_450'] || '';
+            
+            document.getElementById('upi-25').value = d['upi_25'] || ''; 
+            document.getElementById('upi-120').value = d['upi_120'] || '';
+            document.getElementById('upi-240').value = d['upi_240'] || ''; 
+            document.getElementById('upi-450').value = d['upi_450'] || '';
+        }
+    }
+    
+    // --- USER MANAGEMENT ---
+    function initializeUserManagement() {
+        const userListEl = document.getElementById('user-list');
+        loadUsers(userListEl);
+
+        const editUserModal = document.getElementById('editUserModal');
+        const closeUserModal = document.getElementById('closeUserModal');
+        const saveUserChangesBtn = document.getElementById('saveUserChangesBtn');
+
+        closeUserModal.onclick = () => editUserModal.style.display = 'none';
+        saveUserChangesBtn.onclick = async () => {
+            const userId = document.getElementById('edit-user-id').value;
+            const newCoins = Number(document.getElementById('edit-user-coins').value);
+            if (userId && newCoins >= 0) {
+                await updateDoc(doc(db, "users", userId), { coins: newCoins });
+                alert("User coins updated successfully!");
+                editUserModal.style.display = 'none';
+            }
+        };
+    }
+
+    function loadUsers(listElement) {
+        const q = query(collection(db, "users"), orderBy("name"));
+        onSnapshot(q, (snapshot) => {
+            if (snapshot.empty) {
+                listElement.innerHTML = `<tr><td colspan="4">No users found.</td></tr>`;
+                return;
+            }
+            listElement.innerHTML = "";
+            snapshot.forEach(docSnap => {
+                const user = docSnap.data();
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.name || 'N/A'}</td>
+                    <td>${user.email}</td>
+                    <td>${user.coins || 0}</td>
+                    <td><button class="action-btn edit-btn" onclick="window.openEditUserModal('${docSnap.id}')">Edit</button></td>
+                `;
+                listElement.appendChild(row);
+            });
+        });
+    }
+
+    window.openEditUserModal = async (userId) => {
+        const userDoc = await getDoc(doc(db, "users", userId));
+        if (userDoc.exists()) {
+            const user = userDoc.data();
+            document.getElementById('edit-user-id').value = userId;
+            document.getElementById('edit-user-name').textContent = user.name || user.email;
+            document.getElementById('edit-user-current-coins').textContent = user.coins || 0;
+            document.getElementById('edit-user-coins').value = user.coins || 0;
+            document.getElementById('editUserModal').style.display = 'block';
+        }
+    };
+
+// --- TOURNAMENT MANAGEMENT ---
+    function initializeTournamentManagement() {
+        const listEl = document.getElementById("tournament-list");
+        loadTournaments(listEl);
+        
+        // SINGLE ADD BUTTON LOGIC
+        document.getElementById("addBtn").onclick = async () => {
+            const titleEl = document.getElementById("title"), 
+                  gameEl = document.getElementById("game"), 
+                  dateEl = document.getElementById("date"), 
+                  posterUrlEl = document.getElementById("posterUrl"), 
+                  posterFileEl = document.getElementById("posterFile"), 
+                  prizepoolEl = document.getElementById("prizepool"), 
+                  coinCostEl = document.getElementById("coinCost"), 
+                  descEl = document.getElementById("description"), 
+                  statusEl = document.getElementById("status"), 
+                  maxTeams = Number(document.getElementById('maxTeams').value) || null;
+
+            // Capture all link values
+            const discountPercentage = Number(document.getElementById('discountPercentage').value) || 0;
+            const earlyBirdDate = document.getElementById('earlyBirdDate').value || null;
+            const earlyBirdUPI = document.getElementById("earlyBirdUPI").value.trim();
+            const earlyBirdQR = document.getElementById("earlyBirdQR").value.trim();
+            const normalUPI = document.getElementById("normalUPI").value.trim();
+            const normalQR = document.getElementById("normalQR").value.trim();
+            const earlyBirdLink = document.getElementById("earlyBirdLink").value.trim(); 
+            const normalLink = document.getElementById("normalLink").value.trim();      
+
+            const title = titleEl.value.trim();
+            if (!title || !gameEl.value || !dateEl.value) return alert("Fill required fields (Title, Game, Date).");
+            
+            try {
+                let poster = posterUrlEl.value;
+                if (posterFileEl.files.length > 0) {
+                    const file = posterFileEl.files[0];
+                    const storageRef = ref(storage, "tournaments/" + Date.now() + "_" + file.name);
+                    await uploadBytes(storageRef, file);
+                    poster = await getDownloadURL(storageRef);
+                }
+                
+                // 1. Create the Tournament in Firestore
+                const newTournamentRef = await addDoc(collection(db, "tournaments"), { 
+                    title, 
+                    game: gameEl.value, 
+                    date: dateEl.value, 
+                    poster: poster || null, 
+                    prizepool: formatPrizepool(prizepoolEl.value), 
+                    description: descEl.value, 
+                    status: statusEl.value, 
+                    createdAt: serverTimestamp(), 
+                    coinCost: Number(coinCostEl.value),
+                    maxTeams: maxTeams,
+                    discountPercentage: discountPercentage,
+                    earlyBirdDate: earlyBirdDate,
+                    earlyBirdUPI: earlyBirdUPI || "variant@upi",
+                    earlyBirdQR: earlyBirdQR || "",
+                    normalUPI: normalUPI || "variant@upi",
+                    normalQR: normalQR || "",
+                    earlyBirdLink: earlyBirdLink || "",
+                    normalLink: normalLink || "",
+                    regStatus: document.getElementById('regStatus').value || "soon"
+                });
+
+                // 2. Create the Community Room
+                await setDoc(doc(db, "communities", newTournamentRef.id), {
+                    tournamentId: newTournamentRef.id,
+                    tournamentTitle: title,
+                    game: gameEl.value,
+                    poster: poster || null,
+                    createdAt: serverTimestamp(),
+                    members: [] 
+                });
+
+                // 3. Notify ALL Users
+                const usersSnap = await getDocs(collection(db, "users"));
+                const notificationPromises = usersSnap.docs.map(userDoc => {
+                    return addDoc(collection(db, "users", userDoc.id, "user_notifications"), {
+                        message: `🏆 New Tournament: ${title} is now open!`,
+                        link: `tournament.html?id=${newTournamentRef.id}`,
+                        timestamp: serverTimestamp(),
+                        isRead: false
+                    });
+                });
+                await Promise.all(notificationPromises);
+
+                alert("Tournament Created and Users Notified!"); 
+                window.location.reload(); 
+            } catch (error) {
+                console.error("Creation failed:", error);
+                alert("Error: " + error.message);
+            }
+        };
+
+        // SAVE CHANGES LOGIC
+        const editModal = document.getElementById('editTournamentModal');
+        const saveChangesBtn = document.getElementById('saveTournamentChangesBtn');
+        saveChangesBtn.onclick = async () => {
+            const id = document.getElementById('edit-tournament-id').value;
+            const updatedData = {
+                title: document.getElementById('edit-title').value,
+                game: document.getElementById('edit-game').value,
+                date: document.getElementById('edit-date').value,
+                prizepool: formatPrizepool(document.getElementById('edit-prizepool').value),
+                coinCost: Number(document.getElementById('edit-coinCost').value),
+                maxTeams: Number(document.getElementById('edit-maxTeams').value) || null,
+                description: document.getElementById('edit-description').value,
+                discountPercentage: Number(document.getElementById('discountPercentage').value) || 0,
+                earlyBirdDate: document.getElementById('earlyBirdDate').value || null,
+                earlyBirdUPI: document.getElementById('edit-earlyBirdUPI').value.trim(),
+                earlyBirdQR: document.getElementById('edit-earlyBirdQR').value.trim(),
+                normalUPI: document.getElementById('edit-normalUPI').value.trim(),
+                normalQR: document.getElementById('edit-normalQR').value.trim(),
+                earlyBirdLink: document.getElementById('edit-earlyBirdLink').value.trim(),
+                normalLink: document.getElementById('edit-normalLink').value.trim(),
+                regStatus: document.getElementById('edit-regStatus').value
+            };
+
+            try {
+                await updateDoc(doc(db, "tournaments", id), updatedData);
+                alert("Tournament updated successfully!");
+                editModal.style.display = 'none';
+            } catch (error) {
+                alert("Update failed: " + error.message);
+            }
+        };
+    }
+    function loadTournaments(listElement) {
+        const q = query(collection(db, "tournaments"), orderBy("createdAt", "desc"));
+        onSnapshot(q, (snap) => {
+            listElement.innerHTML = "";
+            snap.forEach(docSnap => {
+                const data = docSnap.data();
+                const row = document.createElement("tr");
+                // Inside loadTournaments loop
+const hasSubscribers = data.subscribers && data.subscribers.length > 0;
+
+row.innerHTML = `
+    <td>${data.poster ? `<img src="${data.poster}">` : "No Poster"}</td>
+    <td>${data.title}</td><td>${data.game || "N/A"}</td><td>${data.date || "TBA"}</td>
+    <td>${formatPrizepool(data.prizepool)}</td>
+    <td>
+        <select onchange="window.updateStatus('${docSnap.id}', this.value)">
+            <option value="upcoming" ${data.status==="upcoming"?"selected":""}>Upcoming</option>
+            <option value="ongoing" ${data.status==="ongoing"?"selected":""}>Ongoing</option>
+            <option value="completed" ${data.status==="completed"?"selected":""}>Completed</option>
+        </select>
+    </td>
+    <td>
+        <button class="action-btn edit-btn" onclick="window.openEditTournamentModal('${docSnap.id}')">
+            <i class="fas fa-edit"></i>
+        </button>
+        <button class="action-btn" style="background:#007bff;" 
+                onclick="window.notifySubscribers('${docSnap.id}', '${data.title}')"
+                ${!hasSubscribers ? 'disabled style="background:#444; opacity:0.5;"' : ''}>
+            <i class="fas fa-bullhorn"></i> ${hasSubscribers ? data.subscribers.length : 0}
+        </button>
+        <button class="action-btn reject-btn" onclick="window.deleteTournament('${docSnap.id}')">
+            <i class="fas fa-trash"></i>
+        </button>
+    </td>
+`;
+                listElement.appendChild(row);
+            });
+        });
+    }
+
+    window.openEditTournamentModal = async (id) => {
+        const docSnap = await getDoc(doc(db, "tournaments", id));
+        if (docSnap.exists()) {
+            const data = docSnap.data();
+            document.getElementById('edit-tournament-id').value = id;
+            document.getElementById('edit-title').value = data.title;
+            document.getElementById('edit-game').value = data.game;
+            document.getElementById('edit-date').value = data.date;
+            document.getElementById('edit-prizepool').value = data.prizepool ? data.prizepool.replace('₹', '') : '';
+            document.getElementById('edit-coinCost').value = data.coinCost;
+            document.getElementById('edit-maxTeams').value = data.maxTeams || ''; // Loads the existing value or stays blank
+            document.getElementById('edit-description').value = data.description;
+            document.getElementById('editTournamentModal').style.display = 'block';
+            // Inside window.openEditTournamentModal
+            document.getElementById('discountPercentage').value = data.discountPercentage || 0;
+            document.getElementById('earlyBirdDate').value = data.earlyBirdDate || '';
+            document.getElementById('edit-earlyBirdUPI').value = data.earlyBirdUPI || '';
+            document.getElementById('edit-earlyBirdQR').value = data.earlyBirdQR || '';
+            document.getElementById('edit-normalUPI').value = data.normalUPI || '';
+            document.getElementById('edit-normalQR').value = data.normalQR || '';
+            document.getElementById('edit-earlyBirdLink').value = data.earlyBirdLink || '';
+            document.getElementById('edit-normalLink').value = data.normalLink || '';
+            // Add this inside openEditTournamentModal around line 660
+document.getElementById('edit-regStatus').value = data.regStatus || 'soon';
+        }
+    };
+    
+    window.deleteTournament = async (id) => { if (confirm("Delete this tournament?")) { await deleteDoc(doc(db, "tournaments", id)); } };
+    
+    window.updateStatus = async (id, newStatus) => { await updateDoc(doc(db, "tournaments", id), { status: newStatus }); };
+    
+    function formatPrizepool(value) { if (!value) return "N/A"; return value.startsWith("₹") ? value : `₹${value}`; }
+    
+    function initializeLiveStreamManagement() {
+        const selectEl = document.getElementById("liveStreamTournamentSelect");
+        const setStreamBtn = document.getElementById("setStreamBtn");
+        const stopStreamBtn = document.getElementById("stopStreamBtn");
+        const streamUrlInput = document.getElementById("streamUrl");
+        const streamTitleSelect = document.getElementById("streamTitleSelect");
+        
+        onSnapshot(collection(db, "tournaments"), (snap) => {
+            selectEl.innerHTML = '<option value="">Select a Tournament to Stream</option>';
+            snap.forEach(doc => selectEl.innerHTML += `<option value="${doc.id}">${doc.data().title}</option>`);
+        });
+
+        selectEl.addEventListener('change', async (e) => {
+            const tournamentId = e.target.value;
+            if (tournamentId) {
+                const streamDoc = await getDoc(doc(db, "live_streams", tournamentId));
+                if (streamDoc.exists()) {
+                    streamUrlInput.value = streamDoc.data().streamUrl || '';
+                    streamTitleSelect.value = streamDoc.data().streamTitle || 'WE ARE LIVE';
+                } else {
+                    streamUrlInput.value = '';
+                    streamTitleSelect.value = 'WE ARE LIVE';
+                }
+            } else {
+                streamUrlInput.value = '';
+                streamTitleSelect.value = 'WE ARE LIVE';
+            }
+        });
+
+        setStreamBtn.addEventListener("click", async () => {
+            const tournamentId = selectEl.value;
+            if (!tournamentId) return alert("Please select a tournament.");
+            const streamUrl = streamUrlInput.value.trim();
+            const streamTitle = streamTitleSelect.value;
+            if (!streamUrl) return alert("Please enter a stream embed URL.");
+
+            await setDoc(doc(db, "live_streams", tournamentId), { 
+                streamUrl, 
+                streamTitle, 
+                timestamp: serverTimestamp() 
+            });
+            alert("Live stream details have been saved!");
+        });
+
+        stopStreamBtn.addEventListener("click", async () => { 
+            const tournamentId = selectEl.value;
+            if (!tournamentId) return alert("Please select a tournament to stop its stream.");
+            if (confirm("Stop the current live stream for this tournament?")) { 
+                await deleteDoc(doc(db, "live_streams", tournamentId)); 
+                streamUrlInput.value = '';
+                streamTitleSelect.value = 'WE ARE LIVE';
+                alert("Live stream stopped."); 
+            } 
+        });
+    }
+    
+    // --- BRACKET MANAGEMENT (STABLE VERSION) ---
+   function initializeBracketManagement() {
+        const bracketTournamentSelect = document.getElementById("bracketTournamentSelect");
+        const bracketOptionsDiv = document.getElementById("bracket-options");
+        const bracketTypeSelect = document.getElementById("bracketTypeSelect");
+        
+        const generateBracketBtn = document.getElementById("generateBracketBtn");
+        const manualInputBtn = document.getElementById("manualInputBtn");
+        const manualInputArea = document.getElementById("manualInputArea");
+
+        onSnapshot(query(collection(db, "tournaments"), orderBy("createdAt", "desc")), (snap) => {
+            const currentSelection = bracketTournamentSelect.value;
+            bracketTournamentSelect.innerHTML = '<option value="">Select a Tournament</option>';
+            snap.forEach(doc => {
+                const title = doc.data().title;
+                bracketTournamentSelect.innerHTML += `<option value="${doc.id}">${title}</option>`;
+            });
+            bracketTournamentSelect.value = currentSelection;
+        });
+
+        bracketTournamentSelect.addEventListener('change', (e) => { 
+            displayBracketAdmin(e.target.value);
+        });
+        
+        bracketTypeSelect.onchange = () => { 
+            bracketOptionsDiv.innerHTML = (bracketTypeSelect.value === 'battle-royale') ? '<input type="number" id="numRoundsInput" placeholder="Number of Rounds" min="1" style="margin-top:10px;">' : '';
+        };
+        bracketTypeSelect.dispatchEvent(new Event('change'));
+        
+        manualInputBtn.onclick = () => {
+            const manualInputArea = document.getElementById("manualInputArea");
+            manualInputArea.style.display = manualInputArea.style.display === 'none' ? 'block' : 'none';
+            if(manualInputArea.style.display === 'block'){
+                manualInputArea.innerHTML = `
+                <h3>Enter Teams Manually</h3>
+                <textarea id="manualTeamsText" placeholder="Enter one team name per line..." style="height: 150px;"></textarea>
+                <button id="createManualBracketBtn">Create Manual Bracket</button>
+            `;
+                document.getElementById('createManualBracketBtn').onclick = () => {
+                    const tournamentId = bracketTournamentSelect.value;
+                    if (!tournamentId) return alert("Please select a tournament first.");
+                    
+                    const teams = document.getElementById('manualTeamsText').value.split('\n').map(t => t.trim()).filter(Boolean);
+                    
+                    if (teams.length < 2) {
+                        alert("Please enter at least two teams, one per line.");
+                        return;
+                    }
+                    const bracketType = bracketTypeSelect.value;
+                    createBracket(tournamentId, teams, bracketType);
+                };
+            }
+        };
+        
+        generateBracketBtn.onclick = async () => { 
+            const tournamentId = bracketTournamentSelect.value;
+            if (!tournamentId) return alert("Select a tournament."); 
+            const regs = await getDocs(query(collection(db, "team_registrations"), where("tournamentId", "==", tournamentId))); 
+            const participants = regs.docs.map(d => d.data().teamName).filter(Boolean); 
+            if (participants.length < 2) return alert("Not enough teams registered to generate a bracket."); 
+            const bracketType = bracketTypeSelect.value;
+            createBracket(tournamentId, participants, bracketType);
+        };
+    }
+    
+    async function createBracket(tournamentId, teams, bracketType) {
+        const bracketRef = doc(db, "brackets", tournamentId);
+        if ((await getDoc(bracketRef)).exists()) if (!confirm("A bracket already exists. Overwrite it?")) return;
+
+        let bracketData;
+        if (bracketType === "battle-royale") {
+            const numRoundsInput = document.getElementById('numRoundsInput');
+            const numRounds = Number(numRoundsInput ? numRoundsInput.value : 0);
+            if (!numRounds || numRounds < 1) return alert("Enter a valid number of rounds for Battle Royale.");
+            bracketData = { tournamentId, type: "battle-royale", participants: teams, rounds: [], totalRounds: numRounds, status: 'ongoing' };
+        } else {
+            const numTeams = Math.pow(2, Math.ceil(Math.log2(teams.length)));
+            const paddedTeams = [...teams, ...Array(numTeams - teams.length).fill(null)].sort(() => Math.random() - 0.5);
+            let matches = [];
+            // Inside the single-elimination loop (approx line 900)
+for (let i = 0; i < numTeams / 2; i++) {
+    matches.push({ 
+        id: `R1M${i+1}`, 
+        round: 1, 
+        team1: paddedTeams[i*2], 
+        team2: paddedTeams[i*2+1], 
+        score1: 0, 
+        score2: 0, 
+        winner: null, 
+        matchDate: "", // Added for scheduling
+        matchTime: "", // Added for scheduling
+        nextMatchId: `R2M${Math.floor(i/2)+1}` 
+    });
+}
+            let round = 2, matchesInRound = numTeams / 4;
+            while(matchesInRound >= 1) {
+                for(let i = 0; i < matchesInRound; i++) matches.push({ id: `R${round}M${i+1}`, round, team1: null, team2: null, score1: 0, score2: 0, winner: null, nextMatchId: (matchesInRound > 1) ? `R${round+1}M${Math.floor(i/2)+1}` : null });
+                round++; matchesInRound /= 2;
+            }
+            bracketData = { tournamentId, type: "single-elimination", matches, status: 'ongoing' };
+        }
+        await setDoc(bracketRef, bracketData);
+        alert("Bracket generated successfully!");
+        document.getElementById("manualInputArea").style.display = 'none';
+        displayBracketAdmin(tournamentId);
+    }
+    
+    function displayBracketAdmin(tournamentId) {
+        const bracketManagementArea = document.getElementById("bracketManagementArea");
+        const bracketCreationArea = document.getElementById("bracket-creation-area");
+        
+        if (!tournamentId) {
+            bracketManagementArea.innerHTML = '';
+            bracketCreationArea.style.display = 'block';
+            return;
+        }
+
+        bracketManagementArea.innerHTML = "Loading...";
+        const bracketRef = doc(db, "brackets", tournamentId);
+        onSnapshot(bracketRef, async (docSnap) => {
+            if (!docSnap.exists()) {
+                bracketManagementArea.innerHTML = "<p>No bracket exists for this tournament yet.</p>";
+                bracketCreationArea.style.display = 'block';
+                return;
+            }
+            
+            bracketCreationArea.style.display = 'none';
+            const data = docSnap.data();
+            let html = `<h3>${data.type.toUpperCase().replace('-', ' ')} Bracket Management</h3>`;
+
+            if (data.type === 'battle-royale') {
+                 for (let i = 1; i <= data.totalRounds; i++) {
+                    const roundData = data.rounds.find(r => r.roundNumber === i);
+                    html += `<h4>Enter Scores for Round ${i}</h4>`;
+                    data.participants.forEach(p => {
+                        const score = (roundData && roundData.scores && roundData.scores[p] !== undefined) ? roundData.scores[p] : '';
+                        html += `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;"><span>${p}</span><input type="number" id="score_${p.replace(/\s+/g, '_')}_r${i}" placeholder="Score" value="${score}" style="width: 50%;"></div>`;
+                    });
+                    html += `<button onclick="window.submitBattleRoyaleScores('${tournamentId}', ${i})" style="margin-top:10px;">Save Round ${i} Scores</button>`;
+                }
+                if (data.finalsBracket) {
+                html += `<h3 style="margin-top: 30px;">Manage Finals Bracket</h3>`;
+                // Inside the if (data.finalsBracket) block of displayBracketAdmin
+data.finalsBracket.matches.sort((a,b) => a.round - b.round || a.id.localeCompare(b.id)).forEach(match => {
+    html += `
+    <div style="background:#1a1a1a; padding:15px; border-radius:8px; margin-bottom:15px; border-left: 4px solid #ffd700;">
+        <h4 style="margin-top:0;">Finals Match: ${match.id}</h4>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+            <input type="date" id="${match.id}_date" value="${match.matchDate || ''}">
+            <input type="time" id="${match.id}_time" value="${match.matchTime || ''}">
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span>${match.team1 || 'TBD'}</span>
+            <input type="number" value="${match.score1}" id="${match.id}_score1" style="width:50px;">
+            <span>VS</span>
+            <input type="number" value="${match.score2}" id="${match.id}_score2" style="width:50px;">
+            <span>${match.team2 || 'TBD'}</span>
+        </div>
+        <button onclick="window.updateFinalsMatch('${tournamentId}', '${match.id}')" style="margin-top:10px; background:#ffd700; color:#000;">Save Finals Match</button>
+    </div>`;
+});
+        
+            }
+
+                if (data.rounds.length === data.totalRounds) {
+                    html += `<div style="margin-top:20px;">
+                        <h3>Create Finals Bracket</h3>
+                        <p>Create a follow-up single elimination bracket for the top qualifiers.</p>
+                        <input type="number" id="qualifierCount" placeholder="Number of teams to qualify (e.g., 4)" min="2">
+                        <button id="createFinalsBtn">Create Single Elimination Finals</button>
+                    </div>`;
+                }
+            } else { // single-elimination
+                // single-elimination loop inside displayBracketAdmin
+            data.matches.sort((a,b) => a.round - b.round || a.id.localeCompare(b.id)).forEach(match => {
+                html += `
+                <div style="background:#1a1a1a; padding:15px; border-radius:8px; margin-bottom:15px; border-left: 4px solid var(--primary-color);">
+                    <h4 style="margin-top:0;">Match: ${match.id} (Round ${match.round})</h4>
+                    
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+                        <div>
+                            <label style="font-size:0.7rem; color:#aaa;">Match Date</label>
+                            <input type="date" id="${match.id}_date" value="${match.matchDate || ''}" style="padding:5px; font-size:0.8rem;">
+                        </div>
+                        <div>
+                            <label style="font-size:0.7rem; color:#aaa;">Match Time</label>
+                            <input type="time" id="${match.id}_time" value="${match.matchTime || ''}" style="padding:5px; font-size:0.8rem;">
+                        </div>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:#222; padding:10px; border-radius:5px;">
+                        <span style="flex:1;">${match.team1 || 'TBD'}</span>
+                        <input type="number" value="${match.score1}" id="${match.id}_score1" style="width:40px; text-align:center; margin:0 5px;">
+                        <span>VS</span>
+                        <input type="number" value="${match.score2}" id="${match.id}_score2" style="width:40px; text-align:center; margin:0 5px;">
+                        <span style="flex:1; text-align:right;">${match.team2 || 'TBD'}</span>
+                    </div>
+                    
+                    <button onclick="window.updateMatch('${tournamentId}', '${match.id}')" style="width:100%; margin-top:10px; background:#28a745;">Save Match Details</button>
+                </div>`;
+            });
+            }
+            bracketManagementArea.innerHTML = html;
+
+            if (data.type === 'battle-royale' && data.rounds.length === data.totalRounds) {
+                const originalTournamentDoc = await getDoc(doc(db, "tournaments", data.tournamentId));
+                if (originalTournamentDoc.exists()) {
+                    document.getElementById('createFinalsBtn').onclick = () => createFinalsBracket(data, originalTournamentDoc.data());
+                }
+            }
+        });
+    }
+
+    window.updateFinalsMatch = async (tournamentId, matchId) => {
+    const score1 = Number(document.getElementById(`${matchId}_score1`).value);
+    const score2 = Number(document.getElementById(`${matchId}_score2`).value);
+    const mDate = document.getElementById(`${matchId}_date`) ? document.getElementById(`${matchId}_date`).value : "";
+    const mTime = document.getElementById(`${matchId}_time`) ? document.getElementById(`${matchId}_time`).value : "";
+    
+    const bracketRef = doc(db, "brackets", tournamentId);
+
+    try {
+        await runTransaction(db, async (t) => {
+            const bracketDoc = await t.get(bracketRef);
+            let bData = bracketDoc.data();
+            let fBracket = bData.finalsBracket;
+
+            const idx = fBracket.matches.findIndex(m => m.id === matchId);
+            const match = fBracket.matches[idx];
+
+            // Update scores and schedule
+            fBracket.matches[idx] = {
+                ...match,
+                score1,
+                score2,
+                matchDate: mDate,
+                matchTime: mTime,
+                winner: score1 > score2 ? match.team1 : (score2 > score1 ? match.team2 : match.winner)
+            };
+
+            // Advance winner logic
+            if (score1 !== score2 && match.nextMatchId) {
+                const winner = score1 > score2 ? match.team1 : match.team2;
+                const nextIdx = fBracket.matches.findIndex(m => m.id === match.nextMatchId);
+                if (nextIdx !== -1 && winner) {
+                    const isFirst = fBracket.matches.filter(m => m.nextMatchId === match.nextMatchId).findIndex(m => m.id === matchId) === 0;
+                    if (isFirst) fBracket.matches[nextIdx].team1 = winner;
+                    else fBracket.matches[nextIdx].team2 = winner;
+                }
+            }
+            t.update(bracketRef, { finalsBracket: fBracket });
+        });
+        alert("Finals match updated and scheduled!");
+    } catch (e) {
+        alert("Update failed: " + e.message);
+    }
+};
+    
+async function createFinalsBracket(battleRoyaleData, originalTournamentData) {
+    const qualifierCount = Number(document.getElementById('qualifierCount').value);
+    if (!qualifierCount || qualifierCount < 2) return alert("Please enter a valid number of qualifiers.");
+
+    // Calculate top qualifiers based on total scores across all rounds
+    const leaderboard = battleRoyaleData.participants.map(p => {
+        let totalScore = 0;
+        battleRoyaleData.rounds.forEach(r => {
+            totalScore += (r.scores && r.scores[p]) ? r.scores[p] : 0;
+        });
+        return { name: p, score: totalScore };
+    }).sort((a,b) => b.score - a.score);
+
+    const qualifiers = leaderboard.slice(0, qualifierCount).map(q => q.name);
+    
+    // Generate the single-elimination structure
+    const numTeams = Math.pow(2, Math.ceil(Math.log2(qualifiers.length)));
+    const paddedTeams = [...qualifiers, ...Array(numTeams - qualifiers.length).fill(null)].sort(() => Math.random() - 0.5);
+    
+    let finalsMatches = [];
+    
+    // Create Round 1 of Finals
+    for (let i = 0; i < numTeams / 2; i++) {
+        finalsMatches.push({ 
+            id: `FR1M${i+1}`, 
+            round: 1, 
+            team1: paddedTeams[i*2], 
+            team2: paddedTeams[i*2+1], 
+            score1: 0, 
+            score2: 0, 
+            winner: null,
+            matchDate: "", // Added for scheduling
+            matchTime: "", // Added for scheduling
+            nextMatchId: `FR2M${Math.floor(i/2)+1}` 
+        });
+    }
+
+    // Create Subsequent Rounds
+    let round = 2, matchesInRound = numTeams / 4;
+    while(matchesInRound >= 1) {
+        for(let i = 0; i < matchesInRound; i++) {
+            finalsMatches.push({ 
+                id: `FR${round}M${i+1}`, 
+                round, 
+                team1: null, 
+                team2: null, 
+                score1: 0, 
+                score2: 0, 
+                winner: null, 
+                matchDate: "",
+                matchTime: "",
+                nextMatchId: (matchesInRound > 1) ? `FR${round+1}M${Math.floor(i/2)+1}` : null 
+            });
+        }
+        round++; 
+        matchesInRound /= 2;
+    }
+    
+    const bracketRef = doc(db, "brackets", battleRoyaleData.tournamentId);
+
+    try {
+        await updateDoc(bracketRef, {
+            finalsBracket: {
+                type: "single-elimination",
+                matches: finalsMatches
+            }
+        });
+        alert(`Success! A ${qualifierCount}-team Finals Bracket has been generated.`);
+    } catch (error) {
+        console.error("Finals creation error:", error);
+        alert("Failed to create finals bracket: " + error.message);
+    }
+}
+        
+    
+    window.updateMatch = async (tournamentId, matchId) => {
+    const score1 = Number(document.getElementById(`${matchId}_score1`).value);
+    const score2 = Number(document.getElementById(`${matchId}_score2`).value);
+    const matchDate = document.getElementById(`${matchId}_date`).value; // New
+    const matchTime = document.getElementById(`${matchId}_time`).value; // New
+    
+    const bracketRef = doc(db, "brackets", tournamentId);
+
+    try {
+        await runTransaction(db, async (t) => {
+            const bracketDoc = await t.get(bracketRef);
+            if (!bracketDoc.exists()) throw "Bracket not found!";
+            
+            let matches = bracketDoc.data().matches;
+            const matchIndex = matches.findIndex(m => m.id === matchId);
+            if (matchIndex === -1) throw "Match not found!";
+            
+            const match = matches[matchIndex];
+            
+            // Allow saving date/time even if teams are TBD
+            matches[matchIndex] = {
+                ...match, 
+                score1, 
+                score2, 
+                matchDate, 
+                matchTime, 
+                winner: (score1 > score2 ? match.team1 : (score2 > score1 ? match.team2 : match.winner))
+            };
+            
+            // Advance winner logic
+            if (score1 !== score2 && match.nextMatchId) {
+                const winner = score1 > score2 ? match.team1 : match.team2;
+                const nextMatchIndex = matches.findIndex(m => m.id === match.nextMatchId);
+                if (nextMatchIndex !== -1 && winner !== null) {
+                    const isFirstSlot = matches.filter(m => m.nextMatchId === match.nextMatchId).findIndex(m => m.id === matchId) === 0;
+                    if (isFirstSlot) matches[nextMatchIndex].team1 = winner;
+                    else matches[nextMatchIndex].team2 = winner;
+                }
+            }
+            
+            t.update(bracketRef, { matches });
+        });
+        alert(`Match ${matchId} scheduled and updated!`);
+    } catch (e) {
+        console.error(e);
+        alert("Error updating match.");
+    }
+};
+
+    window.submitBattleRoyaleScores = async (tournamentId, roundNumber) => {
+        const bracketRef = doc(db, "brackets", tournamentId);
+        await runTransaction(db, async (t) => {
+            const docSnap = await t.get(bracketRef);
+            if (!docSnap.exists()) throw "Bracket not found!";
+            
+            const data = docSnap.data();
+            const roundScores = {};
+            data.participants.forEach(p => {
+                const scoreInput = document.getElementById(`score_${p.replace(/\s+/g, '_')}_r${roundNumber}`);
+                roundScores[p] = Number(scoreInput.value) || 0;
+            });
+            
+            let rounds = data.rounds || [];
+            const roundIndex = rounds.findIndex(r => r.roundNumber === roundNumber);
+            if (roundIndex > -1) {
+                rounds[roundIndex].scores = roundScores;
+            } else {
+                rounds.push({ roundNumber, scores: roundScores });
+            }
+            t.update(bracketRef, { rounds });
+        });
+        alert(`Round ${roundNumber} scores saved!`);
+    };
+
+// --- NOTIFY SUBSCRIBERS LOGIC ---
+window.notifySubscribers = async (id, title) => {
+    const docSnap = await getDoc(doc(db, "tournaments", id));
+    if (!docSnap.exists()) return;
+
+    const subscribers = docSnap.data().subscribers || [];
+    if (subscribers.length === 0) return alert("No subscribers for this tournament.");
+
+    const message = prompt(`Enter message for ${subscribers.length} subscribers:`, 
+                           `🔥 Registration for ${title} is NOW OPEN! Register your squad now.`);
+
+    if (!message) return;
+
+    if (confirm(`Send this notification to ${subscribers.length} users?`)) {
+        try {
+            const batch = [];
+            subscribers.forEach(uid => {
+                const notifRef = collection(db, "users", uid, "user_notifications");
+                batch.push(addDoc(notifRef, {
+                    message: message,
+                    link: `tournament.html?id=${id}`,
+                    timestamp: serverTimestamp(),
+                    isRead: false,
+                    type: "tournament_alert"
+                }));
+            });
+
+            await Promise.all(batch);
+            
+            // Optional: Clear subscriber list after notifying
+            if (confirm("Clear the subscriber list now that they have been notified?")) {
+                await updateDoc(doc(db, "tournaments", id), { subscribers: [] });
+            }
+
+            alert("Notifications sent successfully!");
+        } catch (error) {
+            console.error(error);
+            alert("Error sending notifications.");
+        }
+    }
+};
+  </script>
+   <div id="fixed-banner">
+  <script type="text/javascript">
+    atOptions = {
+      'key' : 'db71859f7c9a577a84024692db7e4a94',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+</script>
+</div>
+<script>
+    window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        preloader.style.opacity = '0';
+        preloader.style.visibility = 'hidden';
+    });
+</script>
+</body>
+</html>

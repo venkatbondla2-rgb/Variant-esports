@@ -1,0 +1,218 @@
+<div class="auction-lobby-container">
+    <style>
+        :root {
+            --primary: #ff0057;
+            --accent: #00ff87;
+            --dark-bg: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --text-main: #eeeeee;
+        }
+
+        .auction-lobby-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid #333;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h2 { 
+            color: var(--primary); 
+            font-family: 'Russo One', sans-serif; 
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(255, 0, 87, 0.3);
+        }
+
+        .lobby-btn {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        #hostBtn { background: #28a745; color: white; }
+        #hostBtn:hover { background: #218838; transform: translateY(-2px); }
+
+        #joinBtn { background: var(--primary); color: white; }
+        #joinBtn:hover { background: #e6004c; transform: translateY(-2px); }
+
+        #roomCodeInput {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            background: #222;
+            border: 2px solid #444;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        #roomCodeInput:focus { border-color: var(--primary); outline: none; }
+
+        /* Team Grid Layout */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .team-card {
+            background: #252525;
+            padding: 15px 10px;
+            border-radius: 12px;
+            border: 2px solid #333;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .team-card:hover { border-color: var(--primary); background: #333; }
+
+        .team-card.selected {
+            border: 3px solid var(--accent) !important;
+            background: rgba(0, 255, 135, 0.1) !important;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 255, 135, 0.2);
+        }
+
+        #finalEnterBtn {
+            background: linear-gradient(90deg, var(--primary), #ff4d4d);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 0, 87, 0.4);
+        }
+    </style>
+
+    <h2>IPL AUCTION 2026</h2>
+    
+    <div id="lobbyActions">
+        <button id="hostBtn" class="lobby-btn">CREATE PRIVATE ROOM</button>
+        <div style="margin: 20px 0; color: #666; font-weight: bold;">— OR —</div>
+        <input type="text" id="roomCodeInput" placeholder="ENTER 6-DIGIT CODE">
+        <button id="joinBtn" class="lobby-btn">JOIN ROOM</button>
+    </div>
+
+    <div id="teamSection" style="display:none;">
+        <h3 id="displayCode" style="color:var(--accent); font-family: 'Russo One'; margin-bottom: 5px;">CODE: -</h3>
+        <p style="color: #aaa; margin-bottom: 20px;">Pick your franchise to enter the arena</p>
+        <div id="teamGrid" class="team-grid"></div>
+        <button id="finalEnterBtn" class="lobby-btn">ENTER ARENA</button>
+    </div>
+</div>
+
+<script type="module">
+    import { db, auth } from "./firebase.js";
+    import { 
+        doc, getDoc, setDoc, updateDoc, 
+        serverTimestamp 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    let activeRoomId = null;
+    let mySelectedTeam = null;
+
+    // --- HOST ROOM ---
+    document.getElementById('hostBtn').onclick = async () => {
+        // Generate a clean 6-character alphanumeric code
+        const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+        activeRoomId = code;
+        
+        try {
+            await setDoc(doc(db, "auction_rooms", code), {
+                hostId: auth.currentUser.uid,
+                status: "active",
+                currentBid: 0,
+                timerEnd: Date.now() + 30000,
+                currentPlayerId: "p1",
+                budgets: {
+                    CSK: 120.0, MI: 120.0, RCB: 120.0, KKR: 120.0, SRH: 120.0, 
+                    GT: 120.0, LSG: 120.0, PBKS: 120.0, RR: 120.0, DC: 120.0
+                },
+                teams: {},
+                createdAt: serverTimestamp()
+            });
+            showTeams(code);
+        } catch(e) { 
+            console.error("Firebase Error:", e);
+            alert("Error creating room. Please check your internet or Firebase permissions."); 
+        }
+    };
+
+    // --- JOIN ROOM ---
+    document.getElementById('joinBtn').onclick = async () => {
+        const code = document.getElementById('roomCodeInput').value.trim().toUpperCase();
+        if (!code) return alert("Please enter a room code!");
+
+        try {
+            const snap = await getDoc(doc(db, "auction_rooms", code));
+            if(snap.exists()) {
+                activeRoomId = code;
+                showTeams(code);
+            } else { 
+                alert("Room not found! Check the code with your friend."); 
+            }
+        } catch(e) {
+            alert("Error joining room. Ensure you are logged in.");
+        }
+    };
+
+    function showTeams(code) {
+        document.getElementById('lobbyActions').style.display = 'none';
+        document.getElementById('teamSection').style.display = 'block';
+        document.getElementById('displayCode').innerText = `CODE: ${code}`;
+        
+        const teams = ["CSK", "MI", "RCB", "KKR", "SRH", "GT", "LSG", "PBKS", "RR", "DC"];
+        const grid = document.getElementById('teamGrid');
+        grid.innerHTML = "";
+        
+        teams.forEach(t => {
+            const div = document.createElement('div');
+            div.className = 'team-card';
+            div.innerText = t;
+            div.onclick = () => {
+                document.querySelectorAll('.team-card').forEach(c => c.classList.remove('selected'));
+                div.classList.add('selected');
+                mySelectedTeam = t; 
+                console.log("Franchise Selected:", mySelectedTeam);
+            };
+            grid.appendChild(div);
+        });
+    }
+
+    document.getElementById('finalEnterBtn').onclick = async () => {
+        if(!mySelectedTeam) return alert("You must select a franchise first!");
+        
+        try {
+            const roomRef = doc(db, "auction_rooms", activeRoomId);
+            const roomSnap = await getDoc(roomRef);
+            const roomData = roomSnap.data();
+
+            // Check if team is already taken by someone else
+            if (roomData.teams && roomData.teams[mySelectedTeam]) {
+                return alert("This team is already taken! Please pick another one.");
+            }
+
+            await updateDoc(roomRef, {
+                [`teams.${mySelectedTeam}`]: auth.currentUser.uid
+            });
+            
+            window.location.href = `auction-room.html?id=${activeRoomId}&team=${mySelectedTeam}`;
+        } catch (e) {
+            alert("Error finalizing selection. Please try again.");
+        }
+    };
+</script>

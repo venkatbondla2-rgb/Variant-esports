@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <title>Variant Esports - Competitive Gaming Tournaments</title>
+    <meta name="description" content="Join Variant Esports for exciting online gaming tournaments. Compete in your favorite games like BGMI and Valorant, view live brackets, and win amazing prizes. Your premier destination for esports.">
+    <meta name="keywords" content="esports, gaming tournaments, competitive gaming, variant esports, online gaming, bgmi tournaments, valorant tournaments, esports india">
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <meta name="google-site-verification" content="1AJcBf2YPFmM5ehA-q3kRwtEYEtbSXDr316zCK4nJLA" />
+
+    <link rel="manifest" href="/manifest.json">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MVS8VR4ZH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9MVS8VR4ZH');
+</script>
+<meta name="cd13f8b427d0051dbcb41d7408d7c96ec2b8b1c8" content="cd13f8b427d0051dbcb41d7408d7c96ec2b8b1c8" />
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta name="monetag" content="78ab5a50fa8707f7194a5f52189707a4">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927748770903920" crossorigin="anonymous"></script>
+   
+    <style>
+        /* --- 1. Global Setup & Variables --- */
+        :root {
+            --primary-color: #ff0057;
+            --primary-hover: #e6004c;
+            --dark-bg: #0d0d0d;
+            --header-bg: rgba(17, 17, 17, 0.85);
+            --card-bg: #1a1a1a;
+            --light-text: #eee;
+            --grey-text: #aaa;
+            --border-color: #333;
+            --font-heading: 'Russo One', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --status-upcoming: #3a86ff;
+            --status-ongoing: #06d6a0;
+            --status-completed: #8d99ae;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            font-family: var(--font-body);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- 2. Header & Navigation --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-left, .header-center, .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo img { height: 40px; cursor: pointer; }
+
+              .menu-btn {
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+            cursor: pointer;
+            }
+            .menu-btn:active, .menu-btn:focus {
+            background: #cc0450;
+            }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #222;
+            color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: var(--font-body);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #444;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .btn.btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .btn.btn-primary:hover {
+            background-color: var(--primary-hover);
+            border-color: var(--primary-hover);
+        }
+
+        /* --- 3. Sidebar --- */
+        .sidebar {
+            position: fixed;
+            top: 0; left: -100%;
+            width: 250px; height: 100%;
+            background: #111;
+            padding-top: 60px;
+            transition: left 0.3s ease-in-out;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar a {
+            padding: 15px 25px;
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 1px solid #333;
+            transition: background 0.2s;
+        }
+        .sidebar a:hover { background: var(--primary-color); }
+        .sidebar.active { left: 0; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; }
+
+        /* --- 4. Main Content --- */
+        main { text-align: center; padding: 40px 20px; }
+
+        h1, h2 { font-family: var(--font-heading); }
+        h1 { font-size: 2.8rem; margin-bottom: 20px; color: var(--light-text); }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px auto;
+            max-width: 600px;
+        }
+
+        .filter-bar input, .filter-bar select {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 1rem;
+            background-color: #222;
+            color: var(--grey-text);
+            width: 45%;
+            font-family: var(--font-body);
+        }
+
+        /* --- 5. Tournament Grid & Cards --- */
+        .tournament-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: visible;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+        
+        .card .card-image-container {
+            width: 100%;
+            height: 160px;
+            overflow: hidden;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        .card-content { padding: 15px; transition: opacity 0.3s ease; }
+        .card-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 5px; }
+        .card-sub { font-size: 0.9rem; color: var(--grey-text); margin-bottom: 10px; }
+        .card-prize { font-weight: bold; color: #0f0; }
+
+        .card-status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            margin-top: 10px;
+        }
+        .status-upcoming { background-color: var(--status-upcoming); }
+        .status-ongoing { background-color: var(--status-ongoing); }
+        .status-completed { background-color: var(--status-completed); }
+        
+        .card-countdown {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-family: var(--font-heading);
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+        }
+
+        /* --- NEW POSTER POP-UP ON HOVER --- */
+        .poster-popup {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 120%;
+            transform: translate(-50%, -10%) scale(0.8);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+            pointer-events: none;
+        }
+        .poster-popup img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .card:hover .poster-popup {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -5%) scale(1);
+        }
+        .card:hover .card-content, .card:hover .card-image-container img {
+            opacity: 0.2;
+        }
+
+        /* --- 6. Banner Carousel --- */
+        /* --- Optimized Banner Carousel --- */
+.banner-carousel {
+    width: 100%;
+    padding: 40px 0;
+    overflow: hidden;
+    overflow-x: hidden;
+    position: relative;
+    background: linear-gradient(to bottom, #000, #0d0d0d);
+}
+
+.banner-track {
+    display: flex;
+    gap: 20px;
+    padding: 0 50px; /* Gives a peek at next/prev cards */
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    height: 320px;
+}
+
+.banner {
+    min-width: 240px; /* Fixed width like the reference image */
+    height: 100%;
+    position: relative;
+    flex-shrink: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.banner:hover {
+    transform: translateY(-10px);
+    transform: scale(1.03);
+    box-shadow: 0 10px 30px rgba(255, 0, 87, 0.3);
+    border-color: var(--primary-color);
+}
+
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    color: #fff;
+    pointer-events: none;
+}
+
+.banner-title {
+    font-size: 1.1rem;
+    font-family: var(--font-heading);
+    margin-bottom: 10px;
+}
+
+.register-btn {
+    pointer-events: auto;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+        .carousel-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        .carousel-dots span {
+            width: 10px; height: 10px; background: #888; border-radius: 50%; cursor: pointer; transition: background 0.3s;
+        }
+        .carousel-dots .active { background: var(--primary-color); }
+
+       #liveStreamCard {
+            display: none;
+            margin: 30px auto 40px auto;
+            width: 100%;
+            max-width: 900px;
+        }
+        #liveStreamCard h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+        .live-indicator {
+            display: none; /* Hidden by default */
+            width: 14px;
+            height: 14px;
+            background-color: red;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 0 20px rgba(255, 0, 87, 0.3);
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(255, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+        }
+        /* --- 8. Notification System --- */
+        .notification-wrapper { position: relative; }
+        #notificationBell {
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--light-text);
+            transition: color 0.3s ease;
+        }
+        #notificationBell:hover { color: var(--primary-color); }
+        #notificationDot {
+            position: absolute; top: -5px; right: -5px; background: red; color: white;
+            font-size: 12px; border-radius: 50%; display: none; z-index: 1002;
+            width: 18px; height: 18px; line-height: 18px; text-align: center; font-weight: bold;
+        }
+        #notificationDropdown {
+            display: none; position: fixed; right: 20px; top: 70px; background: #1a1a1a;
+            border: 1px solid var(--border-color); border-radius: 8px; width: 320px;
+            max-height: 400px; overflow-y: auto; z-index: 1001;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        #notificationDropdown.active {
+            display: block;
+}
+        .notification-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 18px; border-bottom: 1px solid var(--border-color);
+            color: var(--light-text); cursor: pointer; transition: background-color 0.3s ease;
+        }
+        .notification-item.unread { background-color: #2a2a3a; font-weight: 700; }
+        .notification-item:hover { background-color: #3a3a5a; }
+        .notification-message { flex-grow: 1; margin-right: 10px; }
+        .notification-close-btn {
+            background: transparent; border: none; color: var(--grey-text);
+            font-size: 20px; cursor: pointer; transition: color 0.2s ease;
+        }
+        .notification-close-btn:hover { color: var(--primary-color); }
+
+        /* --- 9. Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 1px solid var(--border-color);
+            color: var(--grey-text);
+        }
+        footer nav a {
+            margin: 0 10px;
+            color: var(--grey-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        footer nav a:hover { color: var(--primary-color); }
+        .follow-us { margin-top: 20px; margin-bottom: 10px; }
+        .social-links { display: flex; justify-content: center; gap: 25px; }
+        .social-icon {
+            color: white;
+            font-size: 24px;
+            transition: color 0.3s ease, transform 0.3s ease;
+            text-decoration: none;
+        }
+        .social-icon:hover { transform: scale(1.2); }
+        .instagram:hover { color: #E4405F; }
+        .youtube:hover { color: #FF0000; }
+        .twitter:hover { color: #1DA1F2; }
+        .discord:hover { color: #7289DA; }
+
+        /* --- 10. Responsive Design --- */
+        @media (max-width: 768px) {
+            header { padding: 10px 20px; }
+            .header-center { display: none; }
+            .tournament-grid { grid-template-columns: 1fr; }
+            .card { width: 95%; margin: 0 auto; }
+            h1 { font-size: 2rem; }
+            .filter-bar { flex-direction: column; align-items: center; }
+            .filter-bar input, .filter-bar select { width: 90%; }
+            #notificationDropdown {
+                width: 90%; right: 5%; left: 5%; transform: none;
+            }
+            
+            .live-score-card {
+                width: 80%;
+                max-width: none;
+                padding: 10px;
+                margin: 20px auto;
+            }
+            .match-details {
+                flex-direction: column;
+                gap: 5px;
+            }
+            .score-box {
+                font-size: 2rem;
+            }
+             .banner-carousel {
+        padding: 20px 0;
+            }
+
+            .banner-track {
+                padding: 0;
+                gap: 0;
+            }
+
+            .banner {
+                min-width: 100%;
+                max-width: 100%;
+                margin: 0 auto;
+            }
+                }
+/* --- Preloader: Controller Assemble Animation --- */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader-container {
+    position: relative;
+    width: 150px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-controller {
+    font-size: 80px;
+    color: var(--light-text);
+    animation: pulse-controller 2s infinite ease-in-out 1.2s; /* Pulse starts after dots arrive */
+}
+
+.loader-dot {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    opacity: 0;
+    animation: move-to-controller 1.2s infinite ease-in-out;
+}
+
+.loader-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.loader-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* --- Navigation Buttons --- */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--primary-color);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-btn:hover { background: var(--primary-color); box-shadow: 0 0 15px var(--primary-color); }
+.prev { left: 15px; }
+.next { right: 15px; }
+
+/* --- Infinite Track Styling --- */
+.banner-track {
+    display: flex;
+    gap: 20px;
+    padding: 0 50px;
+    will-change: transform;
+    /* transition is handled in JS for infinite effect */
+}
+
+@keyframes move-to-controller {
+    0% {
+        transform: translateX(-80px) scale(0.5);
+        opacity: 0;
+    }
+    25% {
+        opacity: 1;
+    }
+    75% {
+        transform: translateX(0px) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0px) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse-controller {
+    0%, 100% {
+        transform: scale(1);
+        color: var(--light-text);
+    }
+    50% {
+        transform: scale(1.1);
+        color: var(--primary-color);
+    }
+}
+    </style>
+</head>
+<body>
+    <div id="preloader">
+    <div class="loader-container">
+        <div class="loader-dot"></div>
+        <div class="loader-dot"></div>
+        <div class="loader-dot"></div>
+        <i class="fas fa-gamepad loader-controller"></i>
+    </div>
+</div>
+    <header>
+        <div class="header-left">
+            <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+            <div class="logo" onclick="window.location.href='index.html'">
+                <img src="images/variant-logo.png" alt="Variant Esports Logo" />
+            </div>
+        </div>
+<audio id="notifSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+
+        <div class="header-center" id="authHeaderButtons">
+            <button class="btn" onclick="window.location.href='signup.html'">Sign Up</button>
+            <button class="btn btn-primary" onclick="window.location.href='login.html'">Login</button>
+        </div>
+        <div class="header-right">
+            <div class="notification-wrapper">
+                <i id="notificationBell" class="fas fa-bell"></i>
+                <span id="notificationDot"></span>
+                <div id="notificationDropdown"></div>
+            </div>
+            <div>
+                <button class="btn" onclick="window.location.href='wallet.html'">Wallet</button>
+            </div>
+        </div>
+
+        <button id="installApp" class="btn">Install App</button>
+    </header>
+
+    <div id="sidebar" class="sidebar">
+        <span class="close-btn" id="closeSidebar">&times;</span>
+        
+        <div id="sidebar-auth-links"></div> 
+        
+        <a href="index.html">Tournaments</a>
+        <a href="communities.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="wallet.html">Wallet</a>
+        <a href="games.html">Games</a>
+        <a href="brackets.html">Brackets</a>
+        <a href="buy-coins.html">Buy Coins</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="about.html">About</a>
+
+    </div>
+
+    <div class="banner-carousel">
+    <button class="carousel-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+    <button class="carousel-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+    
+    <div class="banner-track" id="bannerTrack"></div>
+    <div class="carousel-dots" id="carouselDots"></div>
+</div>
+
+
+    <main>
+
+        <div id="liveStreamCard">
+             <h2><span class="live-indicator"></span><span id="stream-title-text">WE ARE LIVE</span></h2>
+            <div class="video-container">
+                <iframe id="liveStreamFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+        
+        <h1>Find Your Challenge</h1>
+        <div class="filter-bar">
+            <input type="text" id="searchInput" placeholder="Search tournaments..." />
+            <select id="statusFilter">
+                <option value="all">All Statuses</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="ongoing">Ongoing</option>
+                <option value="completed">Completed</option>
+            </select>
+        </div>
+        <div class="tournament-grid" id="tournamentList">
+            </div>
+            <script async="async" data-cfasync="false" src="//pl27524544.effectivegatecpm.com/0e4cbaa9e3e367c10262406ee9f0750f/invoke.js"></script>
+<div id="container-0e4cbaa9e3e367c10262406ee9f0750f"></div>
+    </main>
+
+    <footer>
+        <p>© 2025 Variant Esports. All rights reserved.</p>
+        <nav>
+            <a href="index.html">Tournaments</a> |
+            <a href="privacy.html">Privacy</a> |
+            <a href="terms.html">Terms</a> |
+            <a href="about.html">About</a>
+        </nav>
+        <p class="follow-us">Follow us on</p>
+        <div class="social-links">
+            <a href="https://instagram.com/variantesports_" target="_blank" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/channel/UCnrAq3XMhiF4SXt8FgaserA" target="_blank" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+            <a href="https://twitter.com/variantesportz" target="_blank" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://discord.gg/PhbZc5MhSJ" target="_blank" class="social-icon discord"><i class="fab fa-discord"></i></a>
+        </div>
+    </footer>
+
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="ad-helper.js"></script>
+
+    <script type="module">
+        import { auth, db } from "./firebase.js";
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { doc, getDoc, collection, getDocs, onSnapshot, query, orderBy, limit, deleteDoc, updateDoc, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const tournamentList = document.getElementById("tournamentList");
+        const searchInput = document.getElementById("searchInput");
+        const statusFilter = document.getElementById("statusFilter");
+        const sidebar = document.getElementById("sidebar");
+        const menuBtn = document.getElementById("menuBtn");
+        const closeSidebar = document.getElementById("closeSidebar");
+        const notificationBell = document.getElementById("notificationBell");
+        const notificationDropdown = document.getElementById("notificationDropdown");
+        const notificationDot = document.getElementById("notificationDot");
+        const bannerCarousel = document.querySelector('.banner-carousel');
+        const bannerTrack = document.getElementById("bannerTrack");
+        const dotsContainer = document.getElementById("carouselDots");
+        const liveScoreCard = document.getElementById("liveScoreCard");
+
+        const cardWidth = 240;
+        const gap = 20;
+
+        let tournaments = [];
+        let slideWidth = 0;
+
+        menuBtn.addEventListener("click", () => sidebar.classList.add("active"));
+        closeSidebar.addEventListener("click", () => sidebar.classList.remove("active"));
+        document.querySelectorAll("#sidebar a").forEach(link => {
+            link.addEventListener("click", () => sidebar.classList.remove("active"));
+        });
+
+        onAuthStateChanged(auth, (user) => {
+            const sidebarAuthLinks = document.getElementById('sidebar-auth-links');
+            const authHeaderButtons = document.getElementById("authHeaderButtons");
+
+            sidebarAuthLinks.innerHTML = "";
+            if (user) {
+                authHeaderButtons.style.display = 'none';
+                sidebarAuthLinks.innerHTML = `<a href="dashboard.html">Dashboard</a>
+                <a href="#" id="logoutLink">Logout</a>`;
+                document.getElementById("logoutLink").addEventListener("click", async () => {
+                    await signOut(auth);
+                    window.location.href = "index.html";
+                });
+                initializeNotifications(user);
+            } else {
+                authHeaderButtons.style.display = 'flex';
+                notificationBell.style.display = 'none';
+                sidebarAuthLinks.innerHTML = `<a href="signup.html">Sign Up</a><a href="login.html">Login</a>`;
+            }
+        });
+
+        function formatPrizepool(value) {
+            if (!value || value.trim() === "") return "TBD";
+            return value.startsWith("₹") ? value : `₹${value}`;
+        }
+        
+        function clearCountdowns() {
+    activeCountdowns.forEach(interval => {
+        clearInterval(interval);
+        interval = null;
+    });
+    activeCountdowns = [];
+}
+
+        function renderTournaments() {
+            clearCountdowns(); 
+            const searchTerm = searchInput.value.toLowerCase();
+            const filterValue = statusFilter.value;
+            tournamentList.innerHTML = "";
+
+            const filtered = tournaments.filter(t => {
+                const matchesSearch = t.title.toLowerCase().includes(searchTerm);
+                const matchesStatus = (filterValue === "all") || (t.status === filterValue);
+                return matchesSearch && matchesStatus;
+            });
+
+            if (filtered.length === 0) {
+                tournamentList.innerHTML = "<p>No tournaments found matching your criteria.</p>";
+                return;
+            }
+
+            filtered.forEach(t => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.onclick = () => window.location.href = `tournament.html?id=${t.id}`;
+                
+                const statusClass = (t.status || 'upcoming').toLowerCase();
+
+                card.innerHTML = `
+                    <div class="poster-popup">
+                        <img src="${t.poster || 'images/default-poster.png'}" alt="Poster for ${t.title}" />
+                    </div>
+                    <div class="card-image-container">
+                        <img src="${t.poster || 'images/default-poster.png'}" alt="${t.title}" />
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">${t.title}</div>
+                        <div class="card-sub">🎮 ${t.game}</div>
+                        <div class="card-prize">💰 ${formatPrizepool(t.prizepool)}</div>
+                        <div class="card-sub">👥 ${t.maxTeams ? t.maxTeams + ' Total Slots' : 'Open Registration'}</div>
+                        <div class="card-status status-${statusClass}">${t.status || "Upcoming"}</div>
+                        <div class="card-countdown" id="countdown-${t.id}"></div>
+                    </div>
+                `;
+                tournamentList.appendChild(card);
+                
+                const countdownEl = document.getElementById(`countdown-${t.id}`);
+                if (t.status === 'upcoming' && t.date) {
+                    const tournamentDate = new Date(t.date).getTime();
+                    if (!isNaN(tournamentDate)) {
+                        const interval = setInterval(() => {
+                            const now = new Date().getTime();
+                            const distance = tournamentDate - now;
+
+                            if (distance < 0) {
+                                clearInterval(interval);
+                                countdownEl.innerHTML = "Tournament has started!";
+                                return;
+                            }
+
+                            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                            countdownEl.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+                        }, 1000);
+                        activeCountdowns.push(interval);
+                    }
+                } else {
+                   countdownEl.style.display = 'none'; 
+                }
+            });
+        }
+       function initializeLiveStream() {
+            const liveStreamCard = document.getElementById("liveStreamCard");
+            const liveStreamFrame = document.getElementById("liveStreamFrame");
+            const liveStreamTitle = document.getElementById("stream-title-text");
+            const liveIndicator = document.querySelector('.live-indicator');
+
+            const q = query(collection(db, "live_streams"), orderBy("timestamp", "desc"), limit(1));
+
+            onSnapshot(q, (snapshot) => {
+                if (snapshot.empty) {
+                    liveStreamCard.style.display = "none";
+                    liveStreamFrame.src = "";
+                } else {
+                    const streamData = snapshot.docs[0].data();
+                    liveStreamTitle.textContent = streamData.streamTitle || 'WE ARE LIVE';
+                    liveIndicator.style.display = streamData.streamTitle === 'WE ARE LIVE' ? 'inline-block' : 'none';
+                    
+                    if (liveStreamFrame.src !== streamData.streamUrl) {
+                        liveStreamFrame.src = streamData.streamUrl;
+                    }
+                    liveStreamCard.style.display = "block";
+                }
+            });
+        }
+
+        async function loadTournaments() {
+            const snapshot = await getDocs(query(collection(db, "tournaments"), orderBy("createdAt", "desc")));
+            tournaments = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            renderTournaments();
+        }
+
+        searchInput.addEventListener("input", renderTournaments);
+        statusFilter.addEventListener("change", renderTournaments);
+        
+// --- 3. Infinite Loop & Manual Control Logic (Restored & Fixed) ---
+let currentBannerIndex = 0;
+let isMoving = false;
+let bannerInterval;
+let banners = []; 
+let activeCountdowns = [];
+
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const track = document.getElementById('bannerTrack');
+const dots = document.getElementById('carouselDots');
+
+// Manual Navigation
+if (nextBtn) {
+    nextBtn.onclick = () => {
+        if (isMoving) return;
+        stopAutoSlide();
+        moveNext();
+        startAutoSlide();
+    };
+}
+
+if (prevBtn) {
+    prevBtn.onclick = () => {
+        if (isMoving) return;
+        stopAutoSlide();
+        movePrev();
+        startAutoSlide();
+    };
+}
+
+function moveNext() {
+    isMoving = true;
+    currentBannerIndex++;
+    updateCarousel();
+}
+
+function movePrev() {
+    isMoving = true;
+    currentBannerIndex--;
+    updateCarousel();
+}
+
+function updateCarousel() {
+    const bannerElement = document.querySelector('.banner');
+    if (!bannerElement) return;
+
+    const cardWidth = bannerElement.offsetWidth;
+    const gap = 0; // no gap in mobile
+    const totalStep = cardWidth + gap;
+
+    track.style.transition = "transform 0.6s cubic-bezier(0.23, 1, 0.32, 1)";
+    track.style.transform = `translateX(-${currentBannerIndex * totalStep}px)`;
+
+    track.addEventListener('transitionend', () => {
+        isMoving = false;
+
+        if (currentBannerIndex >= banners.length) {
+            track.style.transition = "none";
+            currentBannerIndex = 0;
+            track.style.transform = `translateX(0px)`;
+        }
+
+        if (currentBannerIndex < 0) {
+            track.style.transition = "none";
+            currentBannerIndex = banners.length - 1;
+            track.style.transform = `translateX(-${currentBannerIndex * totalStep}px)`;
+        }
+    }, { once: true });
+
+    updateDots();
+}
+
+function updateDots() {
+    const allDots = dots.querySelectorAll("span");
+    if (allDots.length === 0) return;
+    const activeIdx = ((currentBannerIndex % banners.length) + banners.length) % banners.length;
+    allDots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === activeIdx);
+    });
+}
+
+async function loadBanners() {
+    try {
+        const q = query(collection(db, "tournaments"), where("status", "==", "upcoming"), limit(10));
+        const snapshot = await getDocs(q);
+        if (snapshot.empty) {
+            if(document.querySelector('.banner-carousel')) document.querySelector('.banner-carousel').style.display = 'none';
+            return;
+        }
+        banners = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        track.innerHTML = '';
+        dots.innerHTML = '';
+        banners.forEach((t, i) => {
+            renderBannerCard(t, t.id);
+            const dot = document.createElement("span");
+            if (i === 0) dot.classList.add("active");
+            dots.appendChild(dot);
+        });
+        const clones = banners.slice(0, 4);
+        clones.forEach(t => renderBannerCard(t, t.id));
+        startAutoSlide();
+    } catch (error) { console.error("Banner Error:", error); }
+}
+
+function renderBannerCard(t, id) {
+    const bannerDiv = document.createElement("div");
+    bannerDiv.className = "banner";
+    bannerDiv.innerHTML = `
+        <img src="${t.poster || 'images/default-poster.png'}" alt="${t.title}">
+        <div class="banner-overlay">
+            <div class="banner-title">${t.title}</div>
+            <button class="register-btn" onclick="window.location.href='tournament.html?id=${id}'">Register</button>
+        </div>`;
+    track.appendChild(bannerDiv);
+}
+
+function startAutoSlide() {
+    if (banners.length <= 1) return;
+    clearInterval(bannerInterval);
+    bannerInterval = setInterval(moveNext, 4000);
+}
+
+function stopAutoSlide() { clearInterval(bannerInterval); }
+
+// --- Notification Toggle Fix ---
+notificationBell.onclick = (e) => {
+    e.stopPropagation();
+    notificationDropdown.classList.toggle("active");
+};
+
+document.onclick = (e) => {
+    if (!notificationDropdown.contains(e.target) && e.target !== notificationBell) {
+        notificationDropdown.classList.remove("active");
+    }
+};
+
+
+        function initializeLiveScores() {
+            onSnapshot(collection(db, "live_scores"), (snapshot) => {
+                if (snapshot.empty) {
+                    liveScoreCard.style.display = "none";
+                    return;
+                }
+                const latestScore = snapshot.docs.sort((a,b) => b.data().timestamp - a.data().timestamp)[0].data();
+                liveScoreCard.style.display = "block";
+                document.getElementById("team1-name").textContent = latestScore.team1Name || "Team 1";
+                document.getElementById("team1-score").textContent = latestScore.score1 || "0";
+                document.getElementById("team2-name").textContent = latestScore.team2Name || "Team 2";
+                document.getElementById("team2-score").textContent = latestScore.score2 || "0";
+            });
+        }
+        
+        let firstLoad = true; // DO NOT move this inside the function
+
+function initializeNotifications(user) {
+    notificationBell.style.display = "block";
+    
+    // Request Browser Permission for Popups
+    if (Notification.permission !== "granted" && Notification.permission !== "denied") {
+        Notification.requestPermission();
+    }
+
+    const notificationsQuery = query(
+        collection(db, "users", user.uid, "user_notifications"), 
+        orderBy("timestamp", "desc")
+    );
+    
+    onSnapshot(notificationsQuery, (snapshot) => {
+        notificationDropdown.innerHTML = '';
+        let unreadCount = 0;
+        let playAlert = false;
+
+        // Detect NEW notifications
+        snapshot.docChanges().forEach((change) => {
+            if (change.type === "added" && !firstLoad) {
+                const data = change.doc.data();
+                if (!data.isRead) {
+                    playAlert = true;
+                    // System Popup
+                    if (Notification.permission === "granted") {
+                        new Notification("Variant Esports", { 
+                            body: data.message,
+                            icon: "images/favicon.png" 
+                        });
+                    }
+                }
+            }
+        });
+
+        if (snapshot.empty) {
+            notificationDropdown.innerHTML = `<p style="padding:15px;text-align:center;color:#aaa;">No notifications yet.</p>`;
+        } else {
+           snapshot.forEach((notificationDoc) => {
+    const notification = notificationDoc.data();
+    if (!notification.isRead) unreadCount++;
+    
+    const item = document.createElement('div');
+    item.className = `notification-item ${!notification.isRead ? 'unread' : ''}`;
+    item.dataset.docId = notificationDoc.id;
+
+    // CUSTOM LOGIC: If it's a chat notification and count is > 1, show "X+ messages"
+    let displayText = notification.message;
+    if (notification.type === "community_chat" && notification.unreadCount > 1) {
+        displayText = `${notification.unreadCount}+ messages in ${notification.communityName || 'Community'}`;
+    }
+
+    item.innerHTML = `
+        <div class="notification-message">${displayText}</div>
+        <button class="notification-close-btn">&times;</button>`;
+    notificationDropdown.appendChild(item);
+});
+        }
+
+        // Play Sound
+        if (playAlert) {
+            const sound = document.getElementById("notifSound");
+            if (sound) {
+                sound.play().catch(err => console.log("Sound blocked by browser policy until user clicks once."));
+            }
+        }
+
+        notificationDot.textContent = unreadCount;
+        notificationDot.style.display = unreadCount > 0 ? 'flex' : 'none';
+        
+        firstLoad = false; // Mark that we've finished the initial data pull
+    });
+}
+               
+        
+        notificationDropdown.addEventListener('click', async (e) => {
+            const target = e.target;
+            const notificationItem = target.closest('.notification-item');
+            if (!notificationItem) return;
+
+            const docId = notificationItem.dataset.docId;
+            const user = auth.currentUser;
+            if (!docId || !user) return;
+            
+            const notificationDocRef = doc(db, "users", user.uid, "user_notifications", docId);
+
+            if (target.classList.contains('notification-close-btn')) {
+                e.stopPropagation();
+                await deleteDoc(notificationDocRef);
+            } else {
+                await updateDoc(notificationDocRef, { isRead: true });
+                const notificationData = await getDoc(notificationDocRef);
+                if (notificationData.exists() && notificationData.data().link) {
+                    window.location.href = notificationData.data().link;
+                }
+            }
+        });
+
+        
+
+        
+
+        loadTournaments();
+        loadBanners();
+        initializeLiveScores();
+         initializeLiveStream();
+    </script>
+  <script>
+    window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        preloader.style.opacity = '0';
+        preloader.style.visibility = 'hidden';
+    });
+</script>
+<div class="ad-mobile-footer" style="position:fixed; bottom:0; width:100%; text-align:center; z-index:999;">
+  <script type="text/javascript">
+	atOptions = {
+		'key' : 'db71859f7c9a577a84024692db7e4a94',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//offensivefountainrabbit.com/db71859f7c9a577a84024692db7e4a94/invoke.js"></script>
+</div>
+<style>
+  @media (min-width: 601px) { .ad-mobile-footer { display: none; } }
+</style>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js")
+  .then(() => console.log("Service Worker Registered"));
+}
+</script>
+
+<script>
+let deferredPrompt;
+const installBtn = document.getElementById("installApp");
+
+installBtn.style.display = "none";
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = "block";
+});
+
+installBtn.addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+
+  deferredPrompt.prompt();
+  const choiceResult = await deferredPrompt.userChoice;
+
+  if (choiceResult.outcome === "accepted") {
+    console.log("User installed the app");
+  }
+
+  deferredPrompt = null;
+  installBtn.style.display = "none";
+});
+</script>
+</body>
+</html>

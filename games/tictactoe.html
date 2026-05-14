@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name='admaven-placement' content=BqjaGrdnF>
+  <meta name="monetag" content="78ab5a50fa8707f7194a5f52189707a4">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927748770903920"
+     crossorigin="anonymous"></script>
+  <title>Tic Tac Toe - Variant Esports</title>
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <script type="module" src="../firebase.js"></script>
+  
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9927748770903920"
+     crossorigin="anonymous"></script>
+     <script type="text/javascript" data-cfasync="false">
+/*<![CDATA[/* */
+(function(){var w=window,f="ca6ecbf05bc53490c8b9059abf23ece5",k=[["siteId",708*932+383-580-774+4574626],["minBid",0],["popundersPerIP","0"],["delayBetween",0],["default",false],["defaultPerDay",0],["topmostLayer","auto"]],a=["d3d3LnByZW1pdW12ZXJ0aXNpbmcuY29tL1kvc3VuZGVyc2NvcmUtbWluLmpz","ZDJqMDQyY2oxNDIxd2kuY2xvdWRmcm9udC5uZXQvWGVmcGhQL2l2Sy9ndHdpZy5taW4uY3Nz","d3d3Lm5mamZ5eWFtLmNvbS9VUk0vdHVuZGVyc2NvcmUtbWluLmpz","d3d3LmpldHh1bHVrLmNvbS9BSUZQL0UvbXR3aWcubWluLmNzcw=="],r=-1,y,z,c=function(){clearTimeout(z);r++;if(a[r]&&!(1782442741000<(new Date).getTime()&&1<r)){y=w.document.createElement("script");y.type="text/javascript";y.async=!0;var p=w.document.getElementsByTagName("script")[0];y.src="https://"+atob(a[r]);y.crossOrigin="anonymous";y.onerror=c;y.onload=function(){clearTimeout(z);w[f.slice(0,16)+f.slice(0,16)]||c()};z=setTimeout(c,5E3);p.parentNode.insertBefore(y,p)}};if(!w[f]){try{Object.freeze(w[f]=k)}catch(e){}c()}})();
+/*]]>/* */
+</script>
+  <style>
+    /* ---------- General Page ---------- */
+    body {
+      background: #111;
+      color: #eee;
+      font-family: sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      min-height: 100vh;
+      overflow-y: auto;
+      padding-top: 80px; /* Added padding to body instead of main */
+    }
+
+    h1 {
+      color: #ff0057;
+      margin: 0 0 10px;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #111;
+      border-bottom: 1px solid #333;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1001;
+    }
+    .logo img { height: 40px; cursor: pointer; }
+    .menu-btn { font-size: 24px; cursor: pointer; padding: 10px; color: #fff; }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 220px;
+      height: 100%;
+      background: #111;
+      padding-top: 60px;
+      transition: 0.3s;
+      /* CORRECTED Z-INDEX */
+      z-index: 1002;
+    }
+    .sidebar.active { left: 0; }
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      border-bottom: 1px solid #333;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .sidebar a:hover { background: #222; }
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    /* ---------- Container ---------- */
+    .container {
+      max-width: 450px;
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      width: 100%;
+      margin: 20px auto 120px;
+    }
+
+    /* ---------- Scoreboard ---------- */
+    .scoreboard {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px;
+      margin-bottom: 15px;
+      background: #222;
+      border-radius: 10px;
+    }
+    .scoreboard div {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #eee;
+    }
+    .scoreboard span {
+      color: #ff0057;
+      margin-left: 5px;
+    }
+
+    /* ---------- Game Board ---------- */
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      grid-template-rows: repeat(3, 100px);
+      gap: 6px;
+      justify-content: center;
+      margin: 20px auto;
+    }
+    .cell {
+      width: 100px;
+      height: 100px;
+      background: #ecf0f1;
+      color: #2c3e50;
+      font-size: 2.5rem;
+      font-weight: bold;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.3s;
+    }
+    .cell:hover:not(.taken) { transform: scale(1.08); }
+    .cell.taken { pointer-events: none; }
+
+    /* ---------- Status Bar ---------- */
+    #status {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      color: #ccc;
+    }
+    #status.winner { color: #27ae60; font-weight: bold; }
+    #status.draw { color: #e74c3c; font-weight: bold; }
+
+    /* ---------- Buttons ---------- */
+    .button-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    button {
+      background: #3498db;
+      color: #fff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover { background: #2980b9; }
+    .danger { background: #e74c3c; }
+    .danger:hover { background: #c0392b; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      position: relative;
+      bottom: auto;
+      width: 100%;
+      text-align: center;
+      padding: 15px;
+      border-top: 1px solid #333;
+      background: #0d0d0d;
+      color: #aaa;
+      margin-top: 40px;
+    }
+    footer a {
+      margin: 0 8px;
+      color: #aaa;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    footer a:hover { color: #ff4747; }
+    footer .social-icons {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    footer .social-icons a {
+      color: white;
+      font-size: 20px;
+    }
+    footer .social-icons a:hover { color: #ff4747; }
+
+    /* ---------- Animations ---------- */
+    @keyframes pop {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.25); background-color: #2ecc71; }
+      100% { transform: scale(1); }
+    }
+    .win-animate { animation: pop 0.6s ease forwards; }
+     #fixed-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 1000;
+}
+ #fixed-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 1000;
+}
+  </style>
+</head>
+<body>
+
+  <div id="ad-lock-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:9999; display:none; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding: 20px;">
+    <h2 style="font-family:'Russo One', sans-serif; color:#ff0057; font-size: 2rem;">Unlock Unlimited Play!</h2>
+    <p style="color:#eee; margin-bottom:20px; font-size: 1.1rem;">Click below to watch a short ad and play for 24 hours.</p>
+    
+    <a href="https://omg10.com/4/9794818" target="_blank" id="unlock-btn" style="background:#ff0057; color:white; padding:15px 40px; text-decoration:none; border-radius:8px; font-weight:bold; font-size: 1.2rem; display: inline-block;">Watch Ad to Unlock</a>
+    
+    <div id="countdown-wrapper" style="display:none; margin-top:20px;">
+        <p style="color:#aaa;">Validating access... Stay on the ad page.</p>
+        <h3 style="color:#ff0057; font-size: 2.5rem;" id="countdown-timer">30</h3>
+        <p style="color:#666;">Seconds remaining</p>
+    </div>
+</div>
+
+  <header>
+    <div style="display:flex; align-items:center; gap:15px;">
+      <div class="menu-btn" id="menuBtn">☰</div>
+      <div class="logo" onclick="window.location.href='../index.html'">
+        <img src="../images/variant-logo.png" alt="Variant Esports Logo" />
+      </div>
+    </div>
+  </header>
+
+  <div id="sidebar" class="sidebar">
+    <span class="close-btn" id="closeSidebar">×</span>
+    <a href="../dashboard.html" id="dashboardLink">Dashboard</a>
+    <a href="../index.html">Tournaments</a>
+    <a href="../privacy.html">Privacy Policy</a>
+    <a href="../terms.html">Terms & Conditions</a>
+    <a href="../about.html">About</a>
+    <a href="../games.html">Games</a>
+  </div>
+
+  <main class="container">
+    <h1>Tic Tac Toe</h1>
+
+    <div class="scoreboard">
+      <div>X Wins: <span id="xWins">0</span></div>
+      <div>O Wins: <span id="oWins">0</span></div>
+      <div>Draws: <span id="draws">0</span></div>
+    </div>
+
+    <div class="game-board" id="gameBoard"></div>
+    <p id="status">Player X's turn</p>
+
+    <div class="button-group">
+      <button id="reset-button">Reset Game</button>
+      <button id="reset-scores" class="danger">Reset Scores</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Variant Esports. All rights reserved.</p>
+    <a href="../index.html">Tournaments</a> | 
+    <a href="../privacy.html">Privacy</a> | 
+    <a href="../terms.html">Terms</a> | 
+    <a href="../about.html">About</a>
+    <div class="social-icons">
+      <a href="https://instagram.com/variantesports_" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://youtube.com/yourpage" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://twitter.com/variantesportz" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://discord.gg/yourpage" target="_blank"><i class="fab fa-discord"></i></a>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { auth, db } from "../firebase.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // --- 24-Hour Ad Access Logic ---
+    const LOCK_KEY = "variant_ttt_access";
+    const adOverlay = document.getElementById('ad-lock-overlay');
+    const unlockBtn = document.getElementById('unlock-btn');
+    const countdownWrapper = document.getElementById('countdown-wrapper');
+    const countdownTimer = document.getElementById('countdown-timer');
+
+    function checkAccess() {
+        const lastAccess = localStorage.getItem(LOCK_KEY);
+        const now = new Date().getTime();
+        const twentyFourHours = 24 * 60 * 60 * 1000;
+
+        if (!lastAccess || (now - lastAccess > twentyFourHours)) {
+            adOverlay.style.display = "flex";
+        } else {
+            adOverlay.style.display = "none";
+        }
+    }
+
+    unlockBtn.onclick = () => {
+        // Hide button, show timer
+        unlockBtn.style.display = "none";
+        countdownWrapper.style.display = "block";
+
+        let timeLeft = 30;
+        const interval = setInterval(() => {
+            timeLeft--;
+            countdownTimer.innerText = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(interval);
+                // Save unlock time
+                localStorage.setItem(LOCK_KEY, new Date().getTime());
+                alert("Game Unlocked! You have unlimited access for 24 hours.");
+                adOverlay.style.display = "none";
+            }
+        }, 1000);
+    };
+
+    // Sidebar Logic
+    const sidebar = document.getElementById("sidebar");
+    const menuBtn = document.getElementById("menuBtn");
+    const closeSidebar = document.getElementById("closeSidebar");
+
+    menuBtn.addEventListener("click", () => sidebar.classList.add("active"));
+    closeSidebar.addEventListener("click", () => sidebar.classList.remove("active"));
+
+    // Tic Tac Toe Game Logic
+    const board = document.getElementById("gameBoard");
+    const statusDisplay = document.getElementById("status");
+    const resetButton = document.getElementById("reset-button");
+    const resetScoresBtn = document.getElementById("reset-scores");
+
+    const xWinsEl = document.getElementById("xWins");
+    const oWinsEl = document.getElementById("oWins");
+    const drawsEl = document.getElementById("draws");
+
+    let currentPlayer = "X";
+    let gameState = Array(9).fill("");
+    let gameActive = true;
+    let scores = { X: 0, O: 0, D: 0 };
+    let winningCells = [];
+
+    const WIN_COMBINATIONS = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+    ];
+
+    function createBoard() {
+        board.innerHTML = "";
+        gameState.forEach((_, i) => {
+            const cell = document.createElement("div");
+            cell.className = "cell";
+            cell.dataset.index = i;
+            cell.onclick = handleCellClick;
+            board.appendChild(cell);
+        });
+    }
+
+    function handleCellClick(e) {
+        const index = e.target.dataset.index;
+        if (gameState[index] !== "" || !gameActive) return;
+
+        gameState[index] = currentPlayer;
+        e.target.textContent = currentPlayer;
+        e.target.classList.add("taken");
+
+        if (checkWinner()) {
+            statusDisplay.textContent = `Player ${currentPlayer} Wins! 🎉`;
+            statusDisplay.className = "winner";
+            animateWinningCells();
+            gameActive = false;
+            updateScore(currentPlayer);
+            // COIN AWARD FUNCTION REMOVED
+            return;
+        }
+
+        if (!gameState.includes("")) {
+            statusDisplay.textContent = "It's a Draw! 🤝";
+            statusDisplay.className = "draw";
+            gameActive = false;
+            updateScore("D");
+            return;
+        }
+
+        currentPlayer = currentPlayer === "X" ? "O" : "X";
+        statusDisplay.textContent = `Player ${currentPlayer}'s turn`;
+    }
+
+    function checkWinner() {
+        return WIN_COMBINATIONS.some(combo => {
+            const [a,b,c] = combo;
+            if (gameState[a] && gameState[a] === gameState[b] && gameState[a] === gameState[c]) {
+                winningCells = combo;
+                return true;
+            }
+            return false;
+        });
+    }
+
+    function animateWinningCells() {
+        winningCells.forEach((idx, i) => {
+            const cell = board.children[idx];
+            setTimeout(() => {
+                cell.style.backgroundColor = "#27ae60";
+                cell.classList.add("win-animate");
+            }, i * 200);
+        });
+    }
+
+    function updateScore(result) {
+        if(result === "X") { scores.X++; xWinsEl.textContent = scores.X; }
+        else if(result === "O") { scores.O++; oWinsEl.textContent = scores.O; }
+        else { scores.D++; drawsEl.textContent = scores.D; }
+    }
+
+    function resetGame() {
+        gameState = Array(9).fill("");
+        currentPlayer = "X";
+        gameActive = true;
+        statusDisplay.textContent = "Player X's turn";
+        statusDisplay.className = "";
+        createBoard();
+    }
+
+    resetButton.onclick = resetGame;
+    resetScoresBtn.onclick = () => {
+        scores = { X: 0, O: 0, D: 0 };
+        xWinsEl.textContent = 0; oWinsEl.textContent = 0; drawsEl.textContent = 0;
+        resetGame();
+    };
+
+    // Initial load
+    checkAccess();
+    createBoard();
+</script>
+<!-- banner ad -->
+     <div id="fixed-banner">
+  <script type="text/javascript">
+    atOptions = {
+      'key' : 'db71859f7c9a577a84024692db7e4a94',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script type="text/javascript" src="//www.highperformanceformat.com/db71859f7c9a577a84024692db7e4a94/invoke.js"></script>
+</div>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Chat - Variant Esports</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9MVS8VR4ZH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9MVS8VR4ZH');
+</script>
+    <style>
+        :root {
+            --primary-color: #ff0057; --dark-bg: #0d0d0d; --card-bg: #1a1a1a;
+            --light-text: #eee; --grey-text: #aaa; --border-color: #333;
+            --font-heading: 'Russo One', sans-serif; --font-body: 'Poppins', sans-serif;
+        }
+        body { background-color: var(--dark-bg); color: var(--light-text); font-family: var(--font-body); margin: 0; display: flex; flex-direction: column; height: 100vh; }
+        header { display: flex; justify-content:space-between; align-items: center; padding: 15px 30px; background-color: rgba(17, 17, 17, 0.85); border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .header-right { display: none; } /* Hidden by default, shown on mobile */
+        .logo img { height: 40px; cursor: pointer; }
+        .menu-btn {
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+            cursor: pointer;
+            }
+            .menu-btn:active, .menu-btn:focus {
+            background: #cc0450;
+            }
+
+        h1 { font-family: var(--font-heading); font-size: 1.8rem; margin: 0; }
+        .sidebar { position: fixed; top: 0; left: -100%; width: 250px; height: 100%; background: #111; padding-top: 60px; transition: left 0.3s ease-in-out; z-index: 1001; }
+        .sidebar a { padding: 15px 25px; color: #fff; text-decoration: none; border-bottom: 1px solid #333; display: block; }
+        .sidebar a:hover { background: var(--primary-color); }
+        .sidebar.active { left: 0; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; }
+        .chat-layout { display: flex; flex-grow: 1; overflow: hidden; position: relative; }
+        .member-list { width: 280px; background: var(--card-bg); border-right: 1px solid var(--border-color); padding: 20px; overflow-y: auto; flex-shrink: 0; }
+        .member-list h2 { font-family: var(--font-heading); font-size: 1.2rem; margin-top: 0; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        .member-count-display { color: var(--grey-text); font-weight: bold; margin-bottom: 20px; }
+        .member-item { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .member-item i { color: var(--primary-color); }
+        .chat-area { flex-grow: 1; display: flex; flex-direction: column; }
+        .chat-messages { flex-grow: 1; padding: 20px; overflow-y: auto; }
+        .message { margin-bottom: 15px; display: flex; flex-direction: column; }
+        .message .sender { font-size: 0.8rem; color: var(--grey-text); margin-bottom: 5px; }
+        .message .text { background: #333; padding: 10px 15px; border-radius: 12px; max-width: 70%; }
+        .message.own { align-items: flex-end; }
+        .message.own .text { background: var(--primary-color); color: white; }
+        .chat-input { padding: 20px; border-top: 1px solid var(--border-color); display: flex; gap: 10px; }
+        .chat-input input { flex-grow: 1; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff; font-size: 1rem; }
+        .chat-input button { padding: 12px 20px; border-radius: 8px; background: var(--primary-color); color: white; border: none; cursor: pointer; }
+        
+        @media (max-width: 768px) {
+            .header-right { display: block;  } /* Show members button on mobile */
+            .member-list {
+                position: fixed;
+                top: 73px; /* Height of header */
+                right: -100%; /* Hidden by default */
+                width: 250px;
+                height: calc(100% - 73px);
+                z-index: 1000;
+                transition: right 0.3s ease-in-out;
+                border-right: none;
+            }
+            .member-list.active {
+                right: 0; /* Slide in */
+            }
+            h1 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+            <div class="logo" onclick="window.location.href='index.html'">
+                <img src="images/variant-logo.png" alt="Variant Esports Logo" />
+            </div>
+            <h1 id="community-title">Loading...</h1>
+        </div>
+       <button class="menu-btn" id="membersBtn" title="View Members">
+  <i class="fas fa-users"></i>
+</button>
+
+    </header>
+
+    <div id="sidebar" class="sidebar">
+        <span class="close-btn" id="closeSidebar">&times;</span>
+        
+        <div id="sidebar-auth-links"></div> 
+        
+        <a href="index.html">Tournaments</a>
+        <a href="communities.html">Community</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="wallet.html">Wallet</a>
+        <a href="games.html">Games</a>
+        <a href="brackets.html">Brackets</a>
+        <a href="buy-coins.html">Buy Coins</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="about.html">About</a>
+    </div>
+
+    <div class="chat-layout">
+        <aside class="member-list" id="memberList">
+            <span class="close-btn" id="closeMembers" style="display:none;">&times;</span>
+            <h2>Members</h2>
+            <div id="member-count-display" class="member-count-display"></div>
+            <div id="member-list-container"></div>
+        </aside>
+        <main class="chat-area">
+            <div id="chat-messages" class="chat-messages"></div>
+            <form id="chat-form" class="chat-input">
+                <input type="text" id="message-input" placeholder="Type a message..." required autocomplete="off">
+                <button type="submit">Send</button>
+            </form>
+        </main>
+    </div>
+
+    <script type="module">
+        import { auth, db } from "./firebase.js";
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { doc, getDoc, collection, onSnapshot, addDoc, query, orderBy, serverTimestamp, setDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        const communityTitleEl = document.getElementById('community-title');
+        const memberListContainer = document.getElementById('member-list-container');
+        const memberCountDisplay = document.getElementById('member-count-display');
+        const chatMessagesEl = document.getElementById('chat-messages');
+        const chatForm = document.getElementById('chat-form');
+        const messageInput = document.getElementById('message-input');
+        const sidebar = document.getElementById("sidebar");
+        const menuBtn = document.getElementById("menuBtn");
+        const closeSidebar = document.getElementById("closeSidebar");
+        const sidebarAuthLinks = document.getElementById('sidebar-auth-links');
+        
+        // --- NEW: Mobile Members List Logic ---
+        const membersBtn = document.getElementById("membersBtn");
+        const memberList = document.getElementById("memberList");
+        const closeMembersBtn = document.getElementById("closeMembers");
+        
+        membersBtn.addEventListener("click", () => memberList.classList.toggle("active"));
+        closeMembersBtn.addEventListener("click", () => memberList.classList.remove("active"));
+        if(window.innerWidth <= 768) {
+            closeMembersBtn.style.display = 'block';
+        }
+
+        menuBtn.addEventListener("click", () => sidebar.classList.add("active"));
+        closeSidebar.addEventListener("click", () => sidebar.classList.remove("active"));
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const communityId = urlParams.get('id');
+
+        let currentUser = null;
+        let currentUserName = "Anonymous";
+
+        if (!communityId) {
+            document.body.innerHTML = "<h1>No Community ID provided.</h1>";
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                sidebarAuthLinks.innerHTML = `<a href="dashboard.html">Dashboard</a><a href="#" id="logoutLinkSidebar">Logout</a>`;
+                document.getElementById("logoutLinkSidebar").addEventListener("click", () => signOut(auth));
+                
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                if (userDoc.exists()) {
+                    currentUserName = userDoc.data().name;
+                }
+                const isAdmin = userDoc.exists() && userDoc.data().isAdmin;
+                
+                const communityDocRef = doc(db, "communities", communityId);
+                const communityDoc = await getDoc(communityDocRef);
+
+                if (communityDoc.exists() && (communityDoc.data().members.includes(user.uid) || isAdmin)) {
+                    loadCommunityDetails(communityDoc.data());
+                    listenForMessages();
+                } else {
+                    document.body.innerHTML = "<h1>You are not authorized to view this community.</h1>";
+                }
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        async function loadCommunityDetails(communityData) {
+            communityTitleEl.textContent = communityData.tournamentTitle;
+            memberListContainer.innerHTML = "";
+            const memberCount = communityData.members ? communityData.members.length : 0;
+            memberCountDisplay.textContent = `${memberCount} Total Members`;
+
+            for (const memberId of communityData.members) {
+                const userDoc = await getDoc(doc(db, "users", memberId));
+                if (userDoc.exists()) {
+                    const memberItem = document.createElement('div');
+                    memberItem.className = 'member-item';
+                    memberItem.innerHTML = `<i class="fas fa-user-circle"></i> <span>${userDoc.data().name}</span>`;
+                    memberListContainer.appendChild(memberItem);
+                }
+            }
+        }
+
+        function listenForMessages() {
+            const messagesQuery = query(collection(db, "communities", communityId, "messages"), orderBy("timestamp"));
+            onSnapshot(messagesQuery, (snapshot) => {
+                chatMessagesEl.innerHTML = "";
+                snapshot.forEach(doc => {
+                    const message = doc.data();
+                    const messageEl = document.createElement('div');
+                    messageEl.className = 'message';
+                    if (message.senderId === currentUser.uid) {
+                        messageEl.classList.add('own');
+                    }
+                    messageEl.innerHTML = `
+                        <div class="sender">${message.senderName}</div>
+                        <div class="text">${message.text}</div>
+                    `;
+                    chatMessagesEl.appendChild(messageEl);
+                });
+                chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+            });
+        }
+        async function notifyMembersOfNewMessage(messageText) {
+    const communityDocRef = doc(db, "communities", communityId);
+    const communitySnap = await getDoc(communityDocRef);
+    
+    if (!communitySnap.exists()) return;
+    
+    const data = communitySnap.data();
+    const members = data.members || [];
+    const tournamentTitle = data.tournamentTitle || "Community";
+
+    // Loop through all members and update their notification document
+    members.forEach(async (memberId) => {
+        if (memberId === currentUser.uid) return; // Skip the person who sent the message
+
+        // Use a fixed ID like 'msg_COMMUNITYID' so messages group together
+        const notifRef = doc(db, "users", memberId, "user_notifications", `msg_${communityId}`);
+        
+        await setDoc(notifRef, {
+            message: `New messages in ${tournamentTitle}`,
+            link: `community-details.html?id=${communityId}`,
+            timestamp: serverTimestamp(),
+            isRead: false,
+            type: "community_chat", // Custom type for your index.html logic
+            communityId: communityId,
+            communityName: tournamentTitle,
+            unreadCount: increment(1) // This adds 1 to the existing count
+        }, { merge: true });
+    });
+}
+
+        chatForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const messageText = messageInput.value.trim();
+    
+    if (messageText && currentUser) {
+        // 1. Send the message to the chat
+        await addDoc(collection(db, "communities", communityId, "messages"), {
+            text: messageText,
+            senderId: currentUser.uid,
+            senderName: currentUserName,
+            timestamp: serverTimestamp()
+        });
+
+        // 2. Trigger the grouped notifications for other members
+        notifyMembersOfNewMessage(messageText);
+
+        messageInput.value = "";
+    }
+});
+    </script>
+</body>
+</html>
+
